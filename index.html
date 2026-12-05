@@ -1,0 +1,1631 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>إدارة الطلاب</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>:root{
+  --bg:#f2f5f7;
+  --card:#ffffff;
+  --ink:#0f1c26;
+  --muted:#6b7c8c;
+  --line:#e3e9ee;
+  --brand:#0f766e;
+  --brand-dark:#0b5d57;
+  --brand-soft:#e6f4f2;
+  --green:#15803d;
+  --green-soft:#e7f6ec;
+  --red:#b91c1c;
+  --red-soft:#fdeaea;
+  --amber:#b45309;
+  --amber-soft:#fdf1e0;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(15,28,38,.05),0 10px 24px -12px rgba(15,28,38,.18);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Cairo","Tajawal","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.55;padding-bottom:calc(74px + env(safe-area-inset-bottom));
+}
+body.no-nav{padding-bottom:0}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font-family:inherit;font-size:1rem;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:var(--brand);text-decoration:none}
+.hide{display:none!important}
+
+/* ---------- شريط علوي ---------- */
+.appbar{
+  position:sticky;top:0;z-index:20;background:var(--bg);
+  padding:calc(10px + env(safe-area-inset-top)) 16px 8px;
+  display:flex;align-items:center;gap:10px;
+}
+.appbar h1{font-size:1.22rem;font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iconbtn{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:var(--card);box-shadow:var(--shadow);font-size:1.15rem;flex:none;
+}
+.iconbtn.plain{background:transparent;box-shadow:none}
+
+.wrap{padding:0 16px 20px;max-width:640px;margin:0 auto}
+.stack>*+*{margin-top:12px}
+
+/* ---------- كروت ---------- */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+.card.tight{padding:10px 14px}
+.row{display:flex;align-items:center;gap:12px}
+.row.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.muted{color:var(--muted);font-size:.86rem}
+.tiny{font-size:.78rem}
+.ellip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bold{font-weight:700}
+.center{text-align:center}
+
+.avatar{
+  width:44px;height:44px;border-radius:14px;background:var(--brand-soft);color:var(--brand-dark);
+  display:grid;place-items:center;font-weight:700;font-size:1.05rem;flex:none;
+}
+.avatar.sm{width:34px;height:34px;border-radius:11px;font-size:.9rem}
+
+/* ---------- أزرار ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:48px;padding:0 18px;border-radius:14px;font-weight:700;font-size:1rem;
+  background:var(--brand);color:#fff;
+}
+.btn:active{transform:scale(.985)}
+.btn.block{display:flex;width:100%}
+.btn.ghost{background:var(--brand-soft);color:var(--brand-dark)}
+.btn.grey{background:#eef2f5;color:var(--ink)}
+.btn.danger{background:var(--red-soft);color:var(--red)}
+.btn.sm{height:38px;padding:0 14px;font-size:.9rem;border-radius:11px}
+.btn:disabled{opacity:.55}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+
+.fab{
+  position:fixed;left:16px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:30;
+  width:56px;height:56px;border-radius:20px;background:var(--brand);color:#fff;
+  font-size:1.8rem;line-height:1;display:grid;place-items:center;
+  box-shadow:0 12px 24px -8px rgba(15,118,110,.6);
+}
+
+/* ---------- مدخلات ---------- */
+.field{margin-bottom:12px}
+.field label{display:block;font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:6px}
+.input,textarea.input,select.input{
+  width:100%;height:50px;padding:0 14px;border-radius:13px;border:1.5px solid var(--line);
+  background:#fff;outline:none;
+}
+textarea.input{height:auto;padding:12px 14px;min-height:76px;resize:vertical}
+.input:focus{border-color:var(--brand)}
+.input::placeholder{color:#9aa9b6}
+
+.search{
+  display:flex;align-items:center;gap:8px;background:var(--card);border-radius:14px;
+  padding:0 14px;height:48px;box-shadow:var(--shadow);margin-bottom:12px;
+}
+.search input{border:0;outline:none;background:none;flex:1;min-width:0}
+
+/* ---------- قوائم ---------- */
+.list{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.item{display:flex;align-items:center;gap:12px;padding:13px 14px;width:100%;text-align:right;background:none;border:0}
+.item+.item{border-top:1px solid var(--line)}
+.item:active{background:#f7fafb}
+.item .chev{color:#b8c4ce;font-size:1.1rem;flex:none}
+
+/* ---------- شارات ---------- */
+.badge{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 9px;border-radius:8px;font-size:.78rem;font-weight:700}
+.badge.present{background:var(--green-soft);color:var(--green)}
+.badge.absent{background:var(--red-soft);color:var(--red)}
+.badge.excused{background:var(--amber-soft);color:var(--amber)}
+.badge.none{background:#eef2f5;color:var(--muted)}
+.badge.grade{background:var(--brand-soft);color:var(--brand-dark)}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;letter-spacing:.5px;color:var(--muted)}
+
+/* ---------- إحصائيات ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--card);border-radius:14px;padding:12px 10px;text-align:center;box-shadow:var(--shadow)}
+.stat .n{font-size:1.35rem;font-weight:800;line-height:1.2}
+.stat .l{font-size:.75rem;color:var(--muted)}
+.stat.green .n{color:var(--green)}
+.stat.red .n{color:var(--red)}
+.stat.amber .n{color:var(--amber)}
+
+/* ---------- شريط سفلي ---------- */
+.nav{
+  position:fixed;right:0;left:0;bottom:0;z-index:40;background:#fff;
+  border-top:1px solid var(--line);display:flex;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.nav button{
+  flex:1;padding:8px 0 6px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  color:#8b9aa8;font-size:.7rem;font-weight:600;
+}
+.nav button .ic{font-size:1.25rem;line-height:1}
+.nav button.on{color:var(--brand)}
+
+/* ---------- سجل / شيت ---------- */
+.backdrop{position:fixed;inset:0;background:rgba(9,20,28,.45);z-index:60;display:flex;align-items:flex-end}
+.sheet{
+  width:100%;max-height:88vh;overflow:auto;background:#fff;
+  border-radius:22px 22px 0 0;padding:8px 16px calc(20px + env(safe-area-inset-bottom));
+  animation:up .18s ease-out;
+}
+@keyframes up{from{transform:translateY(18px);opacity:.6}to{transform:none;opacity:1}}
+.sheet .grab{width:44px;height:4px;border-radius:4px;background:#dfe6eb;margin:8px auto 14px}
+.sheet h2{font-size:1.05rem;font-weight:800;margin-bottom:12px}
+
+.toast{
+  position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));right:50%;transform:translateX(50%);
+  background:#12232e;color:#fff;padding:11px 18px;border-radius:12px;font-size:.9rem;
+  z-index:90;opacity:0;pointer-events:none;transition:opacity .2s;max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1}
+
+/* ---------- شاشة الدخول ---------- */
+.auth{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding:28px 22px calc(28px + env(safe-area-inset-bottom));
+  background:linear-gradient(170deg,#0f766e 0%,#0b5d57 45%,#0a3f3b 100%);
+  color:#fff;
+}
+.auth .brandmark{font-size:2.6rem;margin-bottom:6px}
+.auth h1{font-size:1.5rem;font-weight:800;margin-bottom:4px}
+.auth .sub{color:#c9e6e2;font-size:.92rem;margin-bottom:22px}
+.auth .card{color:var(--ink)}
+.auth .linkbtn{color:#c9e6e2;font-size:.86rem;text-align:center;width:100%;padding:12px 0 0}
+.auth .err{background:#fff;color:var(--red);border-radius:12px;padding:10px 12px;font-size:.86rem;margin-bottom:12px}
+
+.empty{text-align:center;padding:34px 16px;color:var(--muted)}
+.empty .big{font-size:2rem;margin-bottom:8px;opacity:.5}
+
+.seg{display:inline-flex;background:#eef2f5;border-radius:11px;padding:3px;gap:2px}
+.seg button{height:32px;padding:0 9px;border-radius:9px;font-size:.78rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.seg button.on.present{background:var(--green);color:#fff}
+.seg button.on.absent{background:var(--red);color:#fff}
+.seg button.on.excused{background:var(--amber);color:#fff}
+
+.gradebox{display:flex;align-items:center;gap:4px;background:#f6f8fa;border-radius:10px;padding:0 8px;height:34px;flex:none}
+.gradebox input{width:46px;border:0;background:none;outline:none;font-weight:700;text-align:center;font-size:.9rem}
+.gradebox span{font-size:.7rem;color:var(--muted)}
+
+.wa{color:#25d366;font-size:1.15rem}
+.divider{height:1px;background:var(--line);margin:14px 0}
+.hint{background:var(--brand-soft);color:var(--brand-dark);border-radius:12px;padding:11px 13px;font-size:.84rem;line-height:1.5}
+.warn{background:var(--amber-soft);color:var(--amber);border-radius:12px;padding:11px 13px;font-size:.84rem}
+
+.linkbtn svg{display:inline-block;vertical-align:-3px;margin-left:5px}
+.item .row svg,.btn svg{flex:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast"></div>
+<div id="modal" class="hide"></div>
+<script>'use strict';
+
+/* ============================================================
+   الإعدادات
+   ============================================================ */
+const BUILTIN = { url: 'https://gkayccrqlkqvcszswanx.supabase.co', key: 'sb_publishable_DQuMAig3p06Iyjyvd1JV9g_t3cyidvD' };   // يتيمه تحطها هنا لو عايز الملف يبقى جاهز
+const LS = { cfg: 'sm.cfg.v1', token: 'sm.token.v1', data: 'sm.data.v1', mode: 'sm.mode.v1' };
+
+function getCfg() {
+  if (BUILTIN.url) return { mode: 'cloud', url: BUILTIN.url.trim(), key: BUILTIN.key.trim() };
+  try {
+    const c = JSON.parse(localStorage.getItem(LS.cfg) || 'null');
+    if (c && c.url) return { mode: 'cloud', url: String(c.url).trim(), key: String(c.key || '').trim() };
+  } catch (e) { }
+  return { mode: 'local' };
+}
+function setCfg(url, key) {
+  localStorage.setItem(LS.cfg, JSON.stringify({ url: String(url).trim(), key: String(key).trim() }));
+  localStorage.removeItem(LS.mode);
+}
+function clearCfg() {
+  localStorage.removeItem(LS.cfg);
+  localStorage.setItem(LS.mode, 'local');
+}
+
+/* إعداد جاي في الرابط: #cfg=... */
+(function readCfgFromUrl() {
+  if (!location.hash || location.hash.length < 3) return;
+  let hash = location.hash.replace(/^#/, '');
+  try { hash = decodeURIComponent(hash); } catch (e) { }
+  const m = hash.match(/cfg=([^&]+)/);
+  if (!m) return;
+  try {
+    const raw = decodeURIComponent(escape(atob(m[1])));
+    const i = raw.indexOf('|');
+    if (i > 0) setCfg(raw.slice(0, i), raw.slice(i + 1));
+    history.replaceState(null, '', location.pathname + location.search);
+  } catch (e) { }
+})();
+
+/* ============================================================
+   أدوات صغيرة
+   ============================================================ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
+}
+function uid() {
+  if (crypto.randomUUID) return crypto.randomUUID();
+  return 'id-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+}
+function num(v) {
+  if (v == null || v === '') return '';
+  const n = Number(v);
+  return isNaN(n) ? String(v) : (Math.round(n * 100) / 100).toString();
+}
+function fmtDate(iso) {
+  if (!iso) return '';
+  const d = new Date(String(iso).slice(0, 10) + 'T00:00:00');
+  if (isNaN(d)) return String(iso);
+  return d.toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long' });
+}
+function todayISO() {
+  const d = new Date();
+  const p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+function initials(name) {
+  const t = String(name || '').trim();
+  return t ? t[0] : '؟';
+}
+const STATUS_AR = { present: 'حاضر', absent: 'غائب', excused: 'معذور' };
+
+/* رسائل الأخطاء */
+const ERR = {
+  bad_credentials: 'اليوزر أو الباسورد غلط',
+  too_many_attempts: 'محاولات كتير غلط. استنى 10 دقايق وجرب تاني',
+  weak_password: 'الباسورد لازم 6 حروف أو أكتر',
+  bad_username: 'اكتب اسم يوزر صحيح',
+  bad_name: 'اكتب الاسم',
+  bad_status: 'حالة غير معروفة',
+  username_taken: 'اسم اليوزر ده متاخد',
+  code_taken: 'الكود ده مستخدم لطالب تاني',
+  owner_only: 'الحاجة دي للمستخدم الأساسي بس',
+  cannot_delete_self: 'مش ممكن تحذف حسابك انت',
+  unauthorized: 'الجلسة انتهت، سجّل الدخول تاني',
+  already_initialized: 'النظام متظبط خلاص',
+  not_found: 'مش موجود',
+  offline: 'مش قادر أوصل للسيرفر. اتأكد من النت',
+  noconfig: 'الإعدادات مش مظبوطة'
+};
+function errText(e) {
+  const raw = String((e && e.message) || e || '');
+  for (const k in ERR) if (raw.indexOf(k) !== -1) return ERR[k];
+  if (/Failed to fetch|NetworkError|load failed/i.test(raw)) return ERR.offline;
+  return 'حصلت مشكلة: ' + raw.slice(0, 120);
+}
+
+/* واتساب */
+function waNumber(phone) {
+  let d = String(phone || '').replace(/\D/g, '');
+  if (!d) return '';
+  if (d.startsWith('00')) d = d.slice(2);
+  else if (d.startsWith('0')) d = '20' + d.slice(1);
+  return d;
+}
+function studentMessage(st) {
+  const s = S.stats[st.id] || {};
+  const total = (s.present || 0) + (s.absent || 0) + (s.excused || 0);
+  const L = [];
+  L.push('أهلاً ' + st.name + ' 👋');
+  L.push('ده ملخص حالتك:');
+  L.push('• الكود: ' + st.code);
+  if (total > 0) {
+    L.push('• الحضور: ' + (s.present || 0) + ' من ' + total);
+    if (s.absent) L.push('• الغياب: ' + s.absent);
+    if (s.excused) L.push('• بعذر: ' + s.excused);
+  } else {
+    L.push('• الحضور: لسه محصلش تسجيل');
+  }
+  if (s.last_grade != null) {
+    L.push('• آخر درجة: ' + num(s.last_grade) + (s.last_grade_date ? ' (محاضرة ' + fmtDate(s.last_grade_date) + ')' : ''));
+  }
+  return L.join('\n');
+}
+function openWhatsApp(st) {
+  const n = waNumber(st.phone);
+  if (!n) {
+    toast('مفيش رقم واتساب مسجل للطالب ده');
+    return;
+  }
+  const url = 'https://wa.me/' + n + '?text=' + encodeURIComponent(studentMessage(st));
+  window.open(url, '_blank');
+}
+
+/* ============================================================
+   التخزين المحلي (وضع التجربة على الجهاز)
+   ============================================================ */
+const Local = {
+  read() {
+    try {
+      const d = JSON.parse(localStorage.getItem(LS.data) || 'null');
+      if (d && d.users) return d;
+    } catch (e) { }
+    return { users: [], students: [], groups: [], group_students: [], lectures: [], attendance: [], session: null, seq: 1001 };
+  },
+  write(d) { localStorage.setItem(LS.data, JSON.stringify(d)); },
+  hash(pw) {
+    let h = 5381;
+    const s = 'sm::' + pw;
+    for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+    return 'h' + (h >>> 0).toString(36);
+  },
+  me(d) {
+    const u = d.users.find(x => x.id === d.session);
+    if (!u) throw new Error('unauthorized');
+    return u;
+  }
+};
+
+/* ============================================================
+   طبقة البيانات: كل الوصول للبيانات من هنا وبس
+   ============================================================ */
+const api = {
+  mode() { return getCfg().mode; },
+
+  async _rpc(fn, params) {
+    const cfg = getCfg();
+    if (cfg.mode !== 'cloud') throw new Error('noconfig');
+    let res;
+    try {
+      res = await fetch(cfg.url.replace(/\/+$/, '') + '/rest/v1/rpc/' + fn, {
+        method: 'POST',
+        headers: {
+          'apikey': cfg.key,
+          'Authorization': 'Bearer ' + cfg.key,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(params || {})
+      });
+    } catch (e) { throw new Error('offline'); }
+    const text = await res.text();
+    let data = null;
+    if (text) { try { data = JSON.parse(text); } catch (e) { data = text; } }
+    if (!res.ok) {
+      const msg = (data && (data.message || data.hint || data.error_description)) || text || ('HTTP ' + res.status);
+      throw new Error(msg);
+    }
+    return data;
+  },
+
+  async status() {
+    if (this.mode() === 'local') return { ok: true, initialized: Local.read().users.length > 0, local: true };
+    return this._rpc('app_status');
+  },
+
+  async bootstrap(username, password, display) {
+    if (this.mode() === 'local') {
+      const d = Local.read();
+      if (d.users.length) throw new Error('already_initialized');
+      if (!password || password.length < 6) throw new Error('weak_password');
+      const u = { id: uid(), username: username.trim(), pass: Local.hash(password), display_name: display || username, is_owner: true, created_at: new Date().toISOString() };
+      d.users.push(u); d.session = u.id; Local.write(d);
+      return { token: u.id, user: this._pub(u) };
+    }
+    const r = await this._rpc('app_bootstrap', { p_username: username, p_password: password, p_display: display || '' });
+    localStorage.setItem(LS.token, r.token);
+    return r;
+  },
+
+  async login(username, password) {
+    if (this.mode() === 'local') {
+      const d = Local.read();
+      const u = d.users.find(x => x.username.toLowerCase() === username.trim().toLowerCase());
+      if (!u || u.pass !== Local.hash(password)) throw new Error('bad_credentials');
+      d.session = u.id; Local.write(d);
+      return { token: u.id, user: this._pub(u) };
+    }
+    const r = await this._rpc('app_login', { p_username: username, p_password: password });
+    localStorage.setItem(LS.token, r.token);
+    return r;
+  },
+
+  async logout() {
+    if (this.mode() === 'local') {
+      const d = Local.read(); d.session = null; Local.write(d);
+      return;
+    }
+    const t = localStorage.getItem(LS.token);
+    localStorage.removeItem(LS.token);
+    if (t) { try { await this._rpc('app_logout', { p_token: t }); } catch (e) { } }
+  },
+
+  token() { return this.mode() === 'local' ? (Local.read().session || null) : localStorage.getItem(LS.token); },
+
+  async snapshot() {
+    if (this.mode() === 'local') {
+      const d = Local.read();
+      const me = Local.me(d);
+      return {
+        user: this._pub(me),
+        users: d.users.map(u => this._pub(u)),
+        students: d.students.slice(),
+        groups: d.groups.slice(),
+        group_students: d.group_students.slice(),
+        lectures: d.lectures.slice().sort((a, b) => (b.lecture_date + b.created_at).localeCompare(a.lecture_date + a.created_at)),
+        stats: this._stats(d),
+        lecture_stats: this._lecStats(d)
+      };
+    }
+    return this._rpc('app_snapshot', { p_token: this.token() });
+  },
+
+  _pub(u) { return { id: u.id, username: u.username, display_name: u.display_name, is_owner: !!u.is_owner }; },
+
+  _stats(d) {
+    const out = {};
+    d.attendance.forEach(a => {
+      const s = out[a.student_id] || (out[a.student_id] = { present: 0, absent: 0, excused: 0, total: 0, last_grade: null, last_grade_date: null });
+      if (a.status === 'present') s.present++;
+      if (a.status === 'absent') s.absent++;
+      if (a.status === 'excused') s.excused++;
+      s.total++;
+    });
+    d.attendance.forEach(a => {
+      if (a.grade == null) return;
+      const lec = d.lectures.find(l => l.id === a.lecture_id);
+      const s = out[a.student_id];
+      if (!s || !lec) return;
+      if (!s.last_grade_date || lec.lecture_date > s.last_grade_date) {
+        s.last_grade = a.grade; s.last_grade_date = lec.lecture_date;
+      }
+    });
+    return out;
+  },
+  _lecStats(d) {
+    const out = {};
+    d.attendance.forEach(a => {
+      const s = out[a.lecture_id] || (out[a.lecture_id] = { present: 0, absent: 0, excused: 0, graded: 0 });
+      if (a.status === 'present') s.present++;
+      if (a.status === 'absent') s.absent++;
+      if (a.status === 'excused') s.excused++;
+      if (a.grade != null) s.graded++;
+    });
+    return out;
+  },
+
+  async saveStudent(st) {
+    if (this.mode() === 'local') {
+      const d = Local.read(); Local.me(d);
+      if (!st.name || !st.name.trim()) throw new Error('bad_name');
+      let row;
+      if (!st.id) {
+        let code = (st.code || '').trim();
+        if (!code) { code = 'STU-' + d.seq; d.seq++; }
+        if (d.students.some(x => x.code.toLowerCase() === code.toLowerCase())) throw new Error('code_taken');
+        row = { id: uid(), code, name: st.name.trim(), phone: (st.phone || '').trim(), notes: st.notes || '', created_at: new Date().toISOString() };
+        d.students.push(row);
+      } else {
+        row = d.students.find(x => x.id === st.id);
+        if (!row) throw new Error('not_found');
+        const code = (st.code || row.code).trim();
+        if (d.students.some(x => x.id !== row.id && x.code.toLowerCase() === code.toLowerCase())) throw new Error('code_taken');
+        row.code = code; row.name = st.name.trim();
+        row.phone = (st.phone || '').trim(); row.notes = st.notes || '';
+      }
+      Local.write(d);
+      return row;
+    }
+    return this._rpc('app_save_student', {
+      p_token: this.token(), p_id: st.id || null, p_name: st.name,
+      p_phone: st.phone || '', p_code: st.code || null, p_notes: st.notes || ''
+    });
+  },
+
+  async deleteStudent(id) {
+    if (this.mode() === 'local') {
+      const d = Local.read(); Local.me(d);
+      d.students = d.students.filter(x => x.id !== id);
+      d.group_students = d.group_students.filter(x => x.student_id !== id);
+      d.attendance = d.attendance.filter(x => x.student_id !== id);
+      Local.write(d); return;
+    }
+    await this._rpc('app_delete_student', { p_token: this.token(), p_id: id });
+  },
+
+  async saveGroup(g) {
+    if (this.mode() === 'local') {
+      const d = Local.read(); Local.me(d);
+      if (!g.name || !g.name.trim()) throw new Error('bad_name');
+      let row;
+      if (!g.id) {
+        row = { id: uid(), name: g.name.trim(), notes: g.notes || '', created_at: new Date().toISOString() };
+        d.groups.push(row);
+      } else {
+        row = d.groups.find(x => x.id === g.id);
+        if (!row) throw new Error('not_found');
+        row.name = g.name.trim(); row.notes = g.notes || '';
+      }
+      Local.write(d); return row;
+    }
+    return this._rpc('app_save_group', { p_token: this.token(), p_id: g.id || null, p_name: g.name, p_notes: g.notes || '' });
+  },
+
+  async deleteGroup(id) {
+    if (this.mode() === 'local') {
+      const d = Local.read(); Local.me(d);
+      d.groups = d.groups.filter(x => x.id !== id);
+      d.group_students = d.group_students.filter(x => x.group_id !== id);
+      d.lectures.forEach(l => { if (l.group_id === id) l.group_id = null; });
+      Local.write(d); return;
+    }
+    await this._rpc('app_delete_group', { p_token: this.token(), p_id: id });
+  },
+
+  async setGroupStudents(gid, ids) {
+    if (this.mode() === 'local') {
+      const d = Local.read(); Local.me(d);
+      d.group_students = d.group_students.filter(x => x.group_id !== gid);
+      ids.forEach(sid => d.group_students.push({ group_id: gid, student_id: sid }));
+      Local.write(d); return;
+    }
+    await this._rpc('app_set_group_students', { p_token: this.token(), p_group_id: gid, p_student_ids: ids });
+  },
+
+  async saveLecture(l) {
+    if (this.mode() === 'local') {
+      const d = Local.read(); Local.me(d);
+      if (!l.title || !l.title.trim()) throw new Error('bad_name');
+      let row;
+      if (!l.id) {
+        row = { id: uid(), group_id: l.group_id || null, title: l.title.trim(), lecture_date: l.lecture_date || todayISO(), created_at: new Date().toISOString() };
+        d.lectures.push(row);
+      } else {
+        row = d.lectures.find(x => x.id === l.id);
+        if (!row) throw new Error('not_found');
+        row.title = l.title.trim(); row.group_id = l.group_id || null;
+        row.lecture_date = l.lecture_date || row.lecture_date;
+      }
+      Local.write(d); return row;
+    }
+    return this._rpc('app_save_lecture', {
+      p_token: this.token(), p_id: l.id || null, p_group_id: l.group_id || null,
+      p_title: l.title, p_date: l.lecture_date || null
+    });
+  },
+
+  async deleteLecture(id) {
+    if (this.mode() === 'local') {
+      const d = Local.read(); Local.me(d);
+      d.lectures = d.lectures.filter(x => x.id !== id);
+      d.attendance = d.attendance.filter(x => x.lecture_id !== id);
+      Local.write(d); return;
+    }
+    await this._rpc('app_delete_lecture', { p_token: this.token(), p_id: id });
+  },
+
+  async lectureAttendance(lid) {
+    if (this.mode() === 'local') {
+      const d = Local.read(); Local.me(d);
+      const lec = d.lectures.find(x => x.id === lid);
+      if (!lec) throw new Error('not_found');
+      const ids = lec.group_id
+        ? d.group_students.filter(g => g.group_id === lec.group_id).map(g => g.student_id)
+        : d.students.map(s => s.id);
+      return d.students.filter(s => ids.indexOf(s.id) !== -1)
+        .sort((a, b) => a.code.localeCompare(b.code))
+        .map(s => {
+          const a = d.attendance.find(x => x.lecture_id === lid && x.student_id === s.id);
+          return { student_id: s.id, code: s.code, name: s.name, phone: s.phone, status: a ? a.status : null, grade: a ? a.grade : null };
+        });
+    }
+    return this._rpc('app_lecture_attendance', { p_token: this.token(), p_lecture_id: lid });
+  },
+
+  async setAttendance(lid, sid, status, grade) {
+    if (this.mode() === 'local') {
+      const d = Local.read(); Local.me(d);
+      const i = d.attendance.findIndex(x => x.lecture_id === lid && x.student_id === sid);
+      if (status === null) {
+        if (i !== -1) d.attendance.splice(i, 1);
+      } else if (i === -1) {
+        d.attendance.push({ lecture_id: lid, student_id: sid, status, grade: grade == null ? null : Number(grade) });
+      } else {
+        d.attendance[i].status = status;
+        if (grade !== undefined) d.attendance[i].grade = grade == null ? null : Number(grade);
+      }
+      Local.write(d); return;
+    }
+    await this._rpc('app_set_attendance', {
+      p_token: this.token(), p_lecture_id: lid, p_student_id: sid,
+      p_status: status, p_grade: grade == null || grade === '' ? null : Number(grade)
+    });
+  },
+
+  async setGrade(lid, sid, grade) {
+    if (this.mode() === 'local') {
+      const d = Local.read(); Local.me(d);
+      let i = d.attendance.findIndex(x => x.lecture_id === lid && x.student_id === sid);
+      if (i === -1) { d.attendance.push({ lecture_id: lid, student_id: sid, status: 'present', grade: Number(grade) }); }
+      else { d.attendance[i].grade = grade == null || grade === '' ? null : Number(grade); }
+      Local.write(d); return;
+    }
+    await this._rpc('app_set_grade', {
+      p_token: this.token(), p_lecture_id: lid, p_student_id: sid,
+      p_grade: grade == null || grade === '' ? null : Number(grade)
+    });
+  },
+
+  async studentHistory(sid) {
+    if (this.mode() === 'local') {
+      const d = Local.read(); Local.me(d);
+      return d.attendance.filter(a => a.student_id === sid).map(a => {
+        const l = d.lectures.find(x => x.id === a.lecture_id) || {};
+        return { lecture_id: a.lecture_id, title: l.title || '—', lecture_date: l.lecture_date, group_id: l.group_id, status: a.status, grade: a.grade };
+      }).sort((a, b) => String(b.lecture_date).localeCompare(String(a.lecture_date)));
+    }
+    return this._rpc('app_student_history', { p_token: this.token(), p_student_id: sid });
+  },
+
+  async saveUser(u) {
+    if (this.mode() === 'local') {
+      const d = Local.read(); const me = Local.me(d);
+      if (!me.is_owner) throw new Error('owner_only');
+      if (!u.username || !u.username.trim()) throw new Error('bad_username');
+      const name = u.username.trim();
+      if (d.users.some(x => x.id !== u.id && x.username.toLowerCase() === name.toLowerCase())) throw new Error('username_taken');
+      if (!u.id) {
+        if (!u.password || u.password.length < 6) throw new Error('weak_password');
+        const row = { id: uid(), username: name, pass: Local.hash(u.password), display_name: u.display_name || name, is_owner: false, created_at: new Date().toISOString() };
+        d.users.push(row); Local.write(d); return this._pub(row);
+      }
+      const row = d.users.find(x => x.id === u.id);
+      if (!row) throw new Error('not_found');
+      row.username = name;
+      if (u.display_name) row.display_name = u.display_name;
+      if (u.password) {
+        if (u.password.length < 6) throw new Error('weak_password');
+        row.pass = Local.hash(u.password);
+      }
+      Local.write(d); return this._pub(row);
+    }
+    return this._rpc('app_save_user', {
+      p_token: this.token(), p_id: u.id || null, p_username: u.username,
+      p_password: u.password || '', p_display: u.display_name || ''
+    });
+  },
+
+  async deleteUser(id) {
+    if (this.mode() === 'local') {
+      const d = Local.read(); const me = Local.me(d);
+      if (!me.is_owner) throw new Error('owner_only');
+      if (id === me.id) throw new Error('cannot_delete_self');
+      d.users = d.users.filter(x => x.id !== id);
+      Local.write(d); return;
+    }
+    await this._rpc('app_delete_user', { p_token: this.token(), p_id: id });
+  },
+
+  async changePassword(oldPw, newPw) {
+    if (this.mode() === 'local') {
+      const d = Local.read(); const me = Local.me(d);
+      if (me.pass !== Local.hash(oldPw)) throw new Error('bad_credentials');
+      if (!newPw || newPw.length < 6) throw new Error('weak_password');
+      me.pass = Local.hash(newPw); Local.write(d); return;
+    }
+    await this._rpc('app_change_password', { p_token: this.token(), p_old: oldPw, p_new: newPw });
+  }
+};
+
+/* ============================================================
+   الحالة والتنقل
+   ============================================================ */
+const S = {
+  user: null, users: [], students: [], groups: [], groupStudents: [],
+  lectures: [], stats: {}, lectureStats: {}, lectureRows: []
+};
+
+const Nav = {
+  stack: [{ v: 'home' }],
+  go(v, params) { this.stack.push({ v, p: params || {} }); render(); window.scrollTo(0, 0); },
+  reset(v, params) { this.stack = [{ v, p: params || {} }]; render(); window.scrollTo(0, 0); },
+  back() {
+    if (this.stack.length > 1) { this.stack.pop(); render(); window.scrollTo(0, 0); }
+    else this.reset('home');
+  },
+  cur() { return this.stack[this.stack.length - 1]; }
+};
+
+async function loadAll() {
+  const d = await api.snapshot();
+  S.user = d.user;
+  S.users = d.users || [];
+  S.students = d.students || [];
+  S.groups = d.groups || [];
+  S.groupStudents = d.group_students || [];
+  S.lectures = d.lectures || [];
+  S.stats = d.stats || {};
+  S.lectureStats = d.lecture_stats || {};
+}
+
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function openSheet(html) {
+  const root = $('#modal');
+  root.innerHTML = '<div class="backdrop" data-close="1"><div class="sheet" data-stop="1"><div class="grab"></div>' + html + '</div></div>';
+  root.classList.remove('hide');
+  document.body.style.overflow = 'hidden';
+}
+function closeSheet() {
+  $('#modal').classList.add('hide');
+  $('#modal').innerHTML = '';
+  document.body.style.overflow = '';
+}
+function confirmSheet(title, text, okText, onOk, danger) {
+  openSheet(
+    '<h2>' + esc(title) + '</h2>' +
+    '<p class="muted" style="margin-bottom:16px">' + esc(text) + '</p>' +
+    '<div class="btn-row"><button class="btn ' + (danger ? 'danger' : '') + ' grow" data-ok="1">' + esc(okText) + '</button>' +
+    '<button class="btn grey" data-cancel="1">إلغاء</button></div>'
+  );
+  $('#modal [data-ok]').onclick = async () => {
+    const b = $('#modal [data-ok]');
+    b.disabled = true;
+    try { await onOk(); closeSheet(); } catch (e) { b.disabled = false; toast(errText(e)); }
+  };
+  $('#modal [data-cancel]').onclick = closeSheet;
+}
+
+
+/* أيقونات SVG (بدل الإيموجي عشان تظهر على كل الأجهزة) */
+const ICONS = {
+  home: 'M3 10.6 12 3l9 7.6V20a1.4 1.4 0 0 1-1.4 1.4H14v-6.6h-4v6.6H4.4A1.4 1.4 0 0 1 3 20z',
+  users: 'M16.5 21v-1.8a4 4 0 0 0-4-4h-5a4 4 0 0 0-4 4V21M10 11.2a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2M21.5 21v-1.8a4 4 0 0 0-3-3.87M16.5 4.1a3.6 3.6 0 0 1 0 6.98',
+  cal: 'M4 6.5A1.5 1.5 0 0 1 5.5 5h13A1.5 1.5 0 0 1 20 6.5v12A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5zM8 3v4M16 3v4M4 10h16',
+  folder: 'M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 19 18H5a1.5 1.5 0 0 1-1.5-1.5z',
+  user: 'M12 12.2a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4.5 21v-1a5.5 5.5 0 0 1 5.5-5.5h4a5.5 5.5 0 0 1 5.5 5.5v1',
+  chat: 'M21 11.6c0 4-4 7.2-9 7.2-1.1 0-2.2-.15-3.2-.43L4 20l1.3-3.3C4.1 15.4 3 13.6 3 11.6 3 7.6 7 4.4 12 4.4s9 3.2 9 7.2',
+  pencil: 'M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17z',
+  phone: 'M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5',
+  lock: 'M6 10.5h12V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zM8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5',
+  chevR: 'M9 5l7 7-7 7',
+  cap: 'M12 3.6 2.4 8.2 12 12.8l9.6-4.6zM6 11.3v4c0 1.7 2.7 3 6 3s6-1.3 6-3v-4',
+  gear: 'M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1v.2a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-2.8-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.5 15h-.2a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.1-2.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 10 4.5v-.2a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.8 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.8h.2a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.4.9'
+};
+function ico(name, size) {
+  const s = size || 20;
+  return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block">' +
+    '<path d="' + ICONS[name] + '"/></svg>';
+}
+
+/* ============================================================
+   مساعدات عرض
+   ============================================================ */
+function groupName(id) {
+  const g = S.groups.find(x => x.id === id);
+  return g ? g.name : 'عام';
+}
+function studentById(id) { return S.students.find(s => s.id === id); }
+function groupMembers(gid) { return S.groupStudents.filter(x => x.group_id === gid).map(x => x.student_id); }
+function lecturesOfGroup(gid) { return S.lectures.filter(l => l.group_id === gid); }
+function statusBadge(st) {
+  if (!st) return '<span class="badge none">—</span>';
+  return '<span class="badge ' + st + '">' + STATUS_AR[st] + '</span>';
+}
+
+/* ============================================================
+   الشاشات - الجزء الأول
+   ============================================================ */
+
+function appbar(title, right, back) {
+  return '<div class="appbar">' +
+    (back ? '<button class="iconbtn plain" data-act="back" aria-label="رجوع">' + ico('chevR', 22) + '</button>' : '') +
+    '<h1>' + esc(title) + '</h1>' + (right || '') + '</div>';
+}
+function navBar(v) {
+  const items = [
+    ['home', 'home', 'الرئيسية'],
+    ['students', 'users', 'الطلاب'],
+    ['lectures', 'cal', 'المحاضرات'],
+    ['groups', 'folder', 'المجموعات'],
+    ['account', 'user', 'حسابي']
+  ];
+  return '<div class="nav">' + items.map(i =>
+    '<button data-act="nav" data-v="' + i[0] + '" class="' + (v === i[0] ? 'on' : '') + '">' +
+    '<span class="ic">' + ico(i[1], 23) + '</span><span>' + i[2] + '</span></button>'
+  ).join('') + '</div>';
+}
+
+/* ---------------- الدخول ---------------- */
+function vLogin() {
+  const err = S.loginErr ? '<div class="err">' + esc(S.loginErr) + '</div>' : '';
+  const localNote = api.mode() === 'local'
+    ? '<div class="hint" style="margin-top:14px">انت شغال <b>وضع التجربة</b> — البيانات بتتسجل على الجهاز ده بس. لما تجهز، اربطه بقاعدة بيانات من الإعدادات.</div>'
+    : '';
+  return '<div class="auth">' +
+    '<div class="brandmark" style="color:#fff">' + ico('cap', 46) + '</div>' +
+    '<h1>إدارة الطلاب</h1>' +
+    '<div class="sub">سجّل الطلاب والمحاضرات والحضور والدرجات في مكان واحد</div>' +
+    '<div class="card">' + err +
+    '<form data-form="login">' +
+    '<div class="field"><label>اسم المستخدم</label><input class="input" name="username" autocapitalize="none" autocomplete="username" placeholder="اسم اليوزر"></div>' +
+    '<div class="field"><label>الباسورد</label><input class="input" name="password" type="password" autocomplete="current-password" placeholder="••••••••"></div>' +
+    '<button class="btn block" type="submit">دخول</button>' +
+    '</form>' +
+    (S.init === false ? '<button class="linkbtn" data-act="firstrun">أول مرة؟ اعمل حساب المدير</button>' : '') +
+    '</div>' +
+    '<button class="linkbtn" data-act="setup">' + ico('gear', 16) + ' إعدادات الاتصال بقاعدة البيانات</button>' +
+    localNote +
+    '</div>';
+}
+
+/* ---------------- أول مرة ---------------- */
+function vFirstRun() {
+  const err = S.loginErr ? '<div class="err">' + esc(S.loginErr) + '</div>' : '';
+  return '<div class="auth">' +
+    '<div class="brandmark" style="color:#fff">' + ico('cap', 46) + '</div>' +
+    '<h1>أهلاً بيك</h1>' +
+    '<div class="sub">اعمل حساب المدير الأساسي. الحساب ده بس هو اللي يقدر يعمل يوزرات تانية.</div>' +
+    '<div class="card">' + err +
+    '<form data-form="firstrun">' +
+    '<div class="field"><label>اسمك</label><input class="input" name="display" placeholder="مثال: أ. عمر"></div>' +
+    '<div class="field"><label>اسم المستخدم</label><input class="input" name="username" autocapitalize="none" placeholder="مثال: admin"></div>' +
+    '<div class="field"><label>الباسورد (6 حروف على الأقل)</label><input class="input" name="password" type="password" placeholder="••••••••"></div>' +
+    '<div class="field"><label>تأكيد الباسورد</label><input class="input" name="password2" type="password" placeholder="••••••••"></div>' +
+    '<button class="btn block" type="submit">إنشاء الحساب</button>' +
+    '</form></div>' +
+    '<button class="linkbtn" data-act="setup">' + ico('gear', 16) + ' إعدادات الاتصال بقاعدة البيانات</button>' +
+    '</div>';
+}
+
+/* ---------------- الإعدادات ---------------- */
+function vSetup() {
+  const cfg = getCfg();
+  const url = cfg.mode === 'cloud' ? cfg.url : '';
+  const key = cfg.mode === 'cloud' ? cfg.key : '';
+  return appbar('إعدادات الاتصال', '', !!S.user) +
+    '<div class="wrap stack">' +
+    '<div class="hint">الخطوات: اعمل مشروع مجاني على <b>supabase.com</b>، شغّل ملف <b>schema.sql</b> في SQL Editor، وبعدين هات من Settings ← API الرابط والمفتاح وحطهم هنا.</div>' +
+    '<div class="card">' +
+    '<div class="field"><label>Project URL</label><input class="input" id="cfgUrl" dir="ltr" placeholder="https://xxxx.supabase.co" value="' + esc(url) + '"></div>' +
+    '<div class="field"><label>anon public key</label><textarea class="input" id="cfgKey" dir="ltr" placeholder="eyJhbGci...">' + esc(key) + '</textarea></div>' +
+    '<div class="btn-row"><button class="btn grow" data-act="cfg-test">اختبار الاتصال</button>' +
+    '<button class="btn ghost" data-act="cfg-save">حفظ</button></div>' +
+    '<div id="cfgResult" style="margin-top:12px"></div>' +
+    '</div>' +
+    '<div class="card">' +
+    '<div class="bold" style="margin-bottom:6px">وضع التجربة</div>' +
+    '<div class="muted tiny" style="margin-bottom:12px">بيانات على الجهاز بس — للتجربة قبل ما تظبط السيرفر.</div>' +
+    '<button class="btn grey block" data-act="cfg-local">استخدام وضع التجربة</button>' +
+    '</div>' +
+    '<div class="card">' +
+    '<div class="bold" style="margin-bottom:6px">رابط جاهز للأجهزة التانية</div>' +
+    '<div class="muted tiny" style="margin-bottom:12px">بيخلي أي جهاز يفتح التطبيق بإعدادات جاهزة، من غير ما تكتب الرابط والمفتاح تاني.</div>' +
+    '<button class="btn ghost block" data-act="cfg-share">نسخ الرابط</button>' +
+    '</div>' +
+    '</div>';
+}
+
+/* ---------------- الرئيسية ---------------- */
+function vHome() {
+  const name = (S.user && (S.user.display_name || S.user.username)) || '';
+  const stCount = S.students.length;
+  const noPhone = S.students.filter(s => !waNumber(s.phone)).length;
+  const recent = S.lectures.slice(0, 3);
+  return appbar('إدارة الطلاب') +
+    '<div class="wrap stack">' +
+    '<div class="card" style="background:linear-gradient(135deg,#0f766e,#0b5d57);color:#fff">' +
+    '<div class="row between">' +
+    '<div class="grow"><div style="color:#bfe3df;font-size:.85rem">أهلاً بيك</div>' +
+    '<div style="font-weight:800;font-size:1.2rem">' + esc(name) + '</div></div>' +
+    '<div class="avatar" style="background:rgba(255,255,255,.18);color:#fff">' + esc(initials(name)) + '</div>' +
+    '</div></div>' +
+    '<div class="stats">' +
+    '<div class="stat"><div class="n">' + stCount + '</div><div class="l">طالب</div></div>' +
+    '<div class="stat"><div class="n">' + S.lectures.length + '</div><div class="l">محاضرة</div></div>' +
+    '<div class="stat"><div class="n">' + S.groups.length + '</div><div class="l">مجموعة</div></div>' +
+    '</div>' +
+    '<div class="btn-row">' +
+    '<button class="btn grow" data-act="add-student">+ طالب جديد</button>' +
+    '<button class="btn ghost grow" data-act="add-lecture">+ محاضرة</button>' +
+    '</div>' +
+    (noPhone && stCount ? '<button class="card tight row between" data-act="students-nophone" style="width:100%;text-align:right">' +
+      '<span class="muted">طلاب من غير رقم واتساب</span>' +
+      '<span class="badge none">' + noPhone + '</span></button>' : '') +
+    '<div>' +
+    '<div class="row between" style="margin:6px 2px 8px"><div class="bold">آخر المحاضرات</div>' +
+    '<button class="muted tiny" data-act="nav" data-v="lectures">الكل ›</button></div>' +
+    (recent.length ? '<div class="list">' + recent.map(l => {
+      const s = S.lectureStats[l.id] || { present: 0, absent: 0 };
+      return '<button class="item" data-act="open-lecture" data-id="' + l.id + '">' +
+        '<div class="avatar sm">' + ico('cal', 19) + '</div>' +
+        '<div class="grow"><div class="bold ellip">' + esc(l.title) + '</div>' +
+        '<div class="muted tiny">' + esc(groupName(l.group_id)) + ' • ' + fmtDate(l.lecture_date) + '</div></div>' +
+        '<div class="muted tiny">' + (s.present || 0) + ' حاضر</div>' +
+        '<span class="chev">›</span></button>';
+    }).join('') + '</div>'
+      : '<div class="empty"><div class="big">' + ico('cal', 38) + '</div>مفيش محاضرات لسه</div>') +
+    '</div></div>';
+}
+
+/* ---------------- الطلاب ---------------- */
+function vStudents(filter) {
+  const q = (filter || '').trim().toLowerCase();
+  const rows = S.students.filter(s => !q ||
+    s.name.toLowerCase().indexOf(q) !== -1 ||
+    String(s.code).toLowerCase().indexOf(q) !== -1 ||
+    String(s.phone).indexOf(q) !== -1);
+  return appbar('الطلاب (' + S.students.length + ')',
+    '<button class="iconbtn" data-act="add-student">+</button>') +
+    '<div class="wrap">' +
+    '<div class="search">🔍<input id="q" placeholder="دوّر بالاسم أو الكود أو الرقم" value="' + esc(filter || '') + '"></div>' +
+    '<div id="studentList">' + studentListHTML(rows) + '</div>' +
+    '</div>' +
+    '<button class="fab" data-act="add-student">+</button>';
+}
+function studentListHTML(rows) {
+  if (!rows.length) {
+    return '<div class="empty"><div class="big">' + ico('users', 38) + '</div>مفيش طلاب هنا<br><span class="tiny">اضغط + لتسجيل أول طالب</span></div>';
+  }
+  return '<div class="list">' + rows.map(s => {
+    const st = S.stats[s.id] || {};
+    const grade = st.last_grade != null ? '<span class="badge grade">' + num(st.last_grade) + '</span>' : '';
+    return '<button class="item" data-act="open-student" data-id="' + s.id + '">' +
+      '<div class="avatar">' + esc(initials(s.name)) + '</div>' +
+      '<div class="grow"><div class="bold ellip">' + esc(s.name) + '</div>' +
+      '<div class="muted tiny ellip"><span class="code">' + esc(s.code) + '</span>' +
+      (s.phone ? ' • ' + esc(s.phone) : ' • مفيش رقم') + '</div></div>' +
+      grade + '<span class="chev">›</span></button>';
+  }).join('') + '</div>';
+}
+
+/* ---------------- صفحة الطالب ---------------- */
+function vStudent(id) {
+  const s = studentById(id);
+  if (!s) return appbar('الطالب', '', true) + '<div class="wrap"><div class="empty">الطالب مش موجود</div></div>';
+  const st = S.stats[s.id] || {};
+  const total = (st.present || 0) + (st.absent || 0) + (st.excused || 0);
+  const groups = S.groups.filter(g => groupMembers(g.id).indexOf(s.id) !== -1);
+  return appbar('بيانات الطالب', '<button class="iconbtn" data-act="edit-student" data-id="' + s.id + '">✏️</button>', true) +
+    '<div class="wrap stack">' +
+    '<div class="card">' +
+    '<div class="row">' +
+    '<div class="avatar" style="width:56px;height:56px;border-radius:18px;font-size:1.3rem">' + esc(initials(s.name)) + '</div>' +
+    '<div class="grow"><div class="bold" style="font-size:1.15rem">' + esc(s.name) + '</div>' +
+    '<div class="row" style="gap:6px;margin-top:2px"><span class="code">' + esc(s.code) + '</span>' +
+    (s.phone ? '<span class="muted tiny" dir="ltr">' + esc(s.phone) + '</span>' : '') + '</div></div></div>' +
+    (groups.length ? '<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:12px">' +
+      groups.map(g => '<span class="badge grade">' + esc(g.name) + '</span>').join('') + '</div>' : '') +
+    (s.notes ? '<div class="divider"></div><div class="muted" style="font-size:.9rem">' + esc(s.notes) + '</div>' : '') +
+    '</div>' +
+    '<div class="stats">' +
+    '<div class="stat green"><div class="n">' + (st.present || 0) + '</div><div class="l">حاضر</div></div>' +
+    '<div class="stat red"><div class="n">' + (st.absent || 0) + '</div><div class="l">غايب</div></div>' +
+    '<div class="stat amber"><div class="n">' + (st.excused || 0) + '</div><div class="l">بعذر</div></div>' +
+    '</div>' +
+    '<div class="card tight row between">' +
+    '<div><div class="muted tiny">آخر درجة</div>' +
+    '<div class="bold" style="font-size:1.1rem">' + (st.last_grade != null ? num(st.last_grade) : '—') + '</div></div>' +
+    '<div class="center"><div class="muted tiny">عدد المحاضرات</div><div class="bold" style="font-size:1.1rem">' + total + '</div></div>' +
+    '<div class="center"><div class="muted tiny">نسبة الحضور</div><div class="bold" style="font-size:1.1rem">' +
+    (total ? Math.round((st.present || 0) / total * 100) + '%' : '—') + '</div></div>' +
+    '</div>' +
+    '<button class="btn block" data-act="wa" data-id="' + s.id + '">' + ico('chat', 21) + ' إرسال البيانات على واتساب</button>' +
+    '<div class="btn-row">' +
+    (s.phone ? '<a class="btn grey grow" href="tel:' + esc(s.phone) + '">' + ico('phone', 20) + ' اتصال</a>' : '') +
+    '<button class="btn danger grow" data-act="del-student" data-id="' + s.id + '">حذف الطالب</button>' +
+    '</div>' +
+    '<div><div class="bold" style="margin:6px 2px 8px">سجل المحاضرات</div><div id="hist"><div class="muted tiny">جاري التحميل...</div></div></div>' +
+    '</div>';
+}
+function historyHTML(rows) {
+  if (!rows || !rows.length) return '<div class="empty"><div class="big">' + ico('cal', 38) + '</div>مفيش تسجيل حضور لسه</div>';
+  return '<div class="list">' + rows.map(r =>
+    '<div class="item"><div class="grow"><div class="bold ellip">' + esc(r.title) + '</div>' +
+    '<div class="muted tiny">' + fmtDate(r.lecture_date) + ' • ' + esc(groupName(r.group_id)) + '</div></div>' +
+    (r.grade != null ? '<span class="badge grade">' + num(r.grade) + '</span>' : '') +
+    statusBadge(r.status) + '</div>'
+  ).join('') + '</div>';
+}
+
+/* ============================================================
+   الشاشات - الجزء الثاني
+   ============================================================ */
+
+/* ---------------- المحاضرات ---------------- */
+function vLectures() {
+  const f = S.lecFilter || 'all';
+  const chips = [['all', 'الكل']].concat([['general', 'عام']], S.groups.map(g => [g.id, g.name]));
+  const list = S.lectures.filter(l => f === 'all' ? true : (f === 'general' ? !l.group_id : l.group_id === f));
+  return appbar('المحاضرات', '<button class="iconbtn" data-act="add-lecture">+</button>') +
+    '<div class="wrap">' +
+    '<div class="row" style="gap:8px;overflow-x:auto;padding-bottom:10px;-webkit-overflow-scrolling:touch">' +
+    chips.map(c => '<button class="badge ' + (f === c[0] ? 'grade' : 'none') + '" data-act="lec-filter" data-v="' + c[0] + '" style="height:34px;flex:none">' + esc(c[1]) + '</button>').join('') +
+    '</div>' +
+    (list.length ? '<div class="list">' + list.map(l => {
+      const s = S.lectureStats[l.id] || {};
+      return '<button class="item" data-act="open-lecture" data-id="' + l.id + '">' +
+        '<div class="avatar sm">' + ico('cal', 19) + '</div>' +
+        '<div class="grow"><div class="bold ellip">' + esc(l.title) + '</div>' +
+        '<div class="muted tiny">' + esc(groupName(l.group_id)) + ' • ' + fmtDate(l.lecture_date) + '</div></div>' +
+        '<div class="center"><div class="bold tiny" style="color:var(--green)">' + (s.present || 0) + '</div>' +
+        '<div class="muted" style="font-size:.65rem">حاضر</div></div>' +
+        '<div class="center"><div class="bold tiny" style="color:var(--red)">' + (s.absent || 0) + '</div>' +
+        '<div class="muted" style="font-size:.65rem">غايب</div></div>' +
+        '</button>';
+    }).join('') + '</div>'
+      : '<div class="empty"><div class="big">' + ico('cal', 38) + '</div>مفيش محاضرات هنا<br><span class="tiny">اضغط + لتسجيل محاضرة</span></div>') +
+    '</div>' +
+    '<button class="fab" data-act="add-lecture">+</button>';
+}
+
+/* ---------------- محاضرة ---------------- */
+function vLecture(id) {
+  const l = S.lectures.find(x => x.id === id);
+  if (!l) return appbar('المحاضرة', '', true) + '<div class="wrap"><div class="empty">المحاضرة مش موجودة</div></div>';
+  return appbar(l.title, '<button class="iconbtn" data-act="edit-lecture" data-id="' + l.id + '">✏️</button>', true) +
+    '<div class="wrap stack">' +
+    '<div class="card tight row between">' +
+    '<div><div class="muted tiny">' + esc(groupName(l.group_id)) + '</div>' +
+    '<div class="bold">' + fmtDate(l.lecture_date) + '</div></div>' +
+    '<div id="lecSummary" class="row" style="gap:6px"></div>' +
+    '</div>' +
+    '<div class="hint">دوس على حاضر أو غايب لكل طالب. الدرجة بتتسجل لوحدها أول ما تكتبها.</div>' +
+    '<div id="attList"><div class="muted tiny center" style="padding:20px">جاري التحميل...</div></div>' +
+    '<button class="btn danger block" data-act="del-lecture" data-id="' + l.id + '">حذف المحاضرة</button>' +
+    '</div>';
+}
+function attRowsHTML(rows) {
+  if (!rows.length) {
+    return '<div class="empty"><div class="big">' + ico('users', 38) + '</div>المجموعة دي مفيش فيها طلاب<br><span class="tiny">ضيف طلاب للمجموعة الأول</span></div>';
+  }
+  return '<div class="list">' + rows.map(r =>
+    '<div class="item" style="flex-wrap:wrap" data-row="' + r.student_id + '">' +
+    '<div class="row grow" style="gap:10px">' +
+    '<div class="avatar sm">' + esc(initials(r.name)) + '</div>' +
+    '<div class="grow"><div class="bold ellip">' + esc(r.name) + '</div>' +
+    '<div class="muted tiny code">' + esc(r.code) + '</div></div>' +
+    (waNumber(r.phone) ? '<button class="iconbtn plain wa" data-act="wa" data-id="' + r.student_id + '" aria-label="واتساب">' + ico('chat', 21) + '</button>' : '') +
+    '</div>' +
+    '<div class="row between" style="width:100%;margin-top:8px;gap:8px">' +
+    '<div class="seg">' +
+    '<button data-act="att" data-status="present" data-lid="' + r.lecture_id + '" data-sid="' + r.student_id + '" class="' + (r.status === 'present' ? 'on present' : '') + '">حاضر</button>' +
+    '<button data-act="att" data-status="absent" data-lid="' + r.lecture_id + '" data-sid="' + r.student_id + '" class="' + (r.status === 'absent' ? 'on absent' : '') + '">غايب</button>' +
+    '<button data-act="att" data-status="excused" data-lid="' + r.lecture_id + '" data-sid="' + r.student_id + '" class="' + (r.status === 'excused' ? 'on excused' : '') + '">بعذر</button>' +
+    '</div>' +
+    '<div class="gradebox"><input type="number" inputmode="decimal" step="0.5" min="0" placeholder="—" value="' + (r.grade != null ? num(r.grade) : '') + '" data-grade="1" data-lid="' + r.lecture_id + '" data-sid="' + r.student_id + '"><span>درجة</span></div>' +
+    '</div></div>'
+  ).join('') + '</div>';
+}
+function attSummaryHTML(rows) {
+  const p = rows.filter(r => r.status === 'present').length;
+  const a = rows.filter(r => r.status === 'absent').length;
+  const e = rows.filter(r => r.status === 'excused').length;
+  return '<span class="badge present">' + p + ' حاضر</span>' +
+    '<span class="badge absent">' + a + ' غايب</span>' +
+    (e ? '<span class="badge excused">' + e + ' بعذر</span>' : '');
+}
+
+/* ---------------- المجموعات ---------------- */
+function vGroups() {
+  return appbar('المجموعات', '<button class="iconbtn" data-act="add-group">+</button>') +
+    '<div class="wrap">' +
+    (S.groups.length ? '<div class="list">' + S.groups.map(g => {
+      const n = groupMembers(g.id).length;
+      const ln = lecturesOfGroup(g.id).length;
+      return '<button class="item" data-act="open-group" data-id="' + g.id + '">' +
+        '<div class="avatar sm">' + ico('folder', 19) + '</div>' +
+        '<div class="grow"><div class="bold ellip">' + esc(g.name) + '</div>' +
+        '<div class="muted tiny">' + n + ' طالب • ' + ln + ' محاضرة</div></div>' +
+        '<span class="chev">›</span></button>';
+    }).join('') + '</div>'
+      : '<div class="empty"><div class="big">' + ico('folder', 38) + '</div>مفيش مجموعات لسه<br><span class="tiny">اعمل مجموعة وضيف فيها طلاب ومحاضرات</span></div>') +
+    '</div>' +
+    '<button class="fab" data-act="add-group">+</button>';
+}
+
+function vGroup(id) {
+  const g = S.groups.find(x => x.id === id);
+  if (!g) return appbar('المجموعة', '', true) + '<div class="wrap"><div class="empty">المجموعة مش موجودة</div></div>';
+  const members = groupMembers(g.id).map(studentById).filter(Boolean);
+  const lecs = lecturesOfGroup(g.id);
+  return appbar(g.name, '<button class="iconbtn" data-act="edit-group" data-id="' + g.id + '">✏️</button>', true) +
+    '<div class="wrap stack">' +
+    (g.notes ? '<div class="card tight muted">' + esc(g.notes) + '</div>' : '') +
+    '<div class="row between" style="margin:4px 2px 0">' +
+    '<div class="bold">الطلاب (' + members.length + ')</div>' +
+    '<button class="btn sm ghost" data-act="group-pick" data-id="' + g.id + '">إضافة / تعديل</button></div>' +
+    (members.length ? '<div class="list">' + members.map(s =>
+      '<button class="item" data-act="open-student" data-id="' + s.id + '">' +
+      '<div class="avatar sm">' + esc(initials(s.name)) + '</div>' +
+      '<div class="grow"><div class="bold ellip">' + esc(s.name) + '</div>' +
+      '<div class="muted tiny code">' + esc(s.code) + '</div></div>' +
+      '<span class="chev">›</span></button>').join('') + '</div>'
+      : '<div class="card center muted tiny">مفيش طلاب في المجموعة</div>') +
+    '<div class="row between" style="margin:10px 2px 0">' +
+    '<div class="bold">المحاضرات (' + lecs.length + ')</div>' +
+    '<button class="btn sm ghost" data-act="add-lecture" data-group="' + g.id + '">+ محاضرة</button></div>' +
+    (lecs.length ? '<div class="list">' + lecs.map(l => {
+      const s = S.lectureStats[l.id] || {};
+      return '<button class="item" data-act="open-lecture" data-id="' + l.id + '">' +
+        '<div class="avatar sm">' + ico('cal', 19) + '</div>' +
+        '<div class="grow"><div class="bold ellip">' + esc(l.title) + '</div>' +
+        '<div class="muted tiny">' + fmtDate(l.lecture_date) + '</div></div>' +
+        '<div class="muted tiny">' + (s.present || 0) + '/' + members.length + '</div>' +
+        '<span class="chev">›</span></button>';
+    }).join('') + '</div>'
+      : '<div class="card center muted tiny">مفيش محاضرات في المجموعة</div>') +
+    '<button class="btn danger block" data-act="del-group" data-id="' + g.id + '">حذف المجموعة</button>' +
+    '</div>';
+}
+
+/* ---------------- المستخدمون ---------------- */
+function vUsers() {
+  return appbar('المستخدمون', '<button class="iconbtn" data-act="add-user">+</button>', true) +
+    '<div class="wrap stack">' +
+    '<div class="hint">كل المستخدمين بيشوفوا ويعدّلوا على كل الطلاب والمحاضرات. المستخدم الأساسي بس هو اللي يقدر يعمل يوزر جديد.</div>' +
+    '<div class="list">' + S.users.map(u =>
+      '<button class="item" data-act="edit-user" data-id="' + u.id + '">' +
+      '<div class="avatar sm">' + esc(initials(u.display_name || u.username)) + '</div>' +
+      '<div class="grow"><div class="bold ellip">' + esc(u.display_name || u.username) + '</div>' +
+      '<div class="muted tiny" dir="ltr" style="text-align:right">' + esc(u.username) + '</div></div>' +
+      (u.is_owner ? '<span class="badge grade">الأساسي</span>' : '') +
+      '<span class="chev">›</span></button>').join('') + '</div>' +
+    '</div>';
+}
+
+/* ---------------- حسابي ---------------- */
+function vAccount() {
+  const name = S.user.display_name || S.user.username;
+  return appbar('حسابي') +
+    '<div class="wrap stack">' +
+    '<div class="card row">' +
+    '<div class="avatar" style="width:54px;height:54px;border-radius:18px;font-size:1.25rem">' + esc(initials(name)) + '</div>' +
+    '<div class="grow"><div class="bold">' + esc(name) + '</div>' +
+    '<div class="muted tiny" dir="ltr" style="text-align:right">' + esc(S.user.username) + '</div></div>' +
+    (S.user.is_owner ? '<span class="badge grade">الأساسي</span>' : '') +
+    '</div>' +
+    '<div class="list">' +
+    (S.user.is_owner ? '<button class="item" data-act="nav" data-v="users"><div class="grow bold row" style="gap:8px">' + ico('users', 19) + ' المستخدمون</div><span class="chev">›</span></button>' : '') +
+    '<button class="item" data-act="chpw"><div class="grow bold row" style="gap:8px">' + ico('lock', 19) + ' تغيير الباسورد</div><span class="chev">›</span></button>' +
+    '<button class="item" data-act="setup"><div class="grow bold row" style="gap:8px">' + ico('gear', 19) + ' إعدادات الاتصال</div>' +
+    '<span class="muted tiny">' + (api.mode() === 'local' ? 'وضع التجربة' : 'متصل') + '</span></button>' +
+    '</div>' +
+    '<button class="btn grey block" data-act="logout">تسجيل الخروج</button>' +
+    '<div class="center muted tiny" style="margin-top:10px">إدارة الطلاب — نسخة 1.0</div>' +
+    '</div>';
+}
+
+/* ============================================================
+   النماذج (شيتات)
+   ============================================================ */
+function openStudentForm(id) {
+  const s = id ? studentById(id) : null;
+  openSheet(
+    '<h2>' + (s ? 'تعديل الطالب' : 'طالب جديد') + '</h2>' +
+    '<form data-form="student" data-id="' + (s ? s.id : '') + '">' +
+    '<div class="field"><label>الاسم *</label><input class="input" name="name" value="' + esc(s ? s.name : '') + '" placeholder="اسم الطالب"></div>' +
+    '<div class="field"><label>رقم الواتساب</label><input class="input" name="phone" dir="ltr" inputmode="tel" value="' + esc(s ? s.phone : '') + '" placeholder="01xxxxxxxxx"></div>' +
+    '<div class="field"><label>الكود</label><input class="input" name="code" dir="ltr" value="' + esc(s ? s.code : '') + '" placeholder="سيبها فاضية والنظام يعمل كود"></div>' +
+    '<div class="field"><label>ملاحظات</label><textarea class="input" name="notes" placeholder="اختياري">' + esc(s ? s.notes : '') + '</textarea></div>' +
+    '<button class="btn block" type="submit">حفظ</button>' +
+    '</form>'
+  );
+  setTimeout(() => { const i = $('#modal input[name=name]'); if (i) i.focus(); }, 60);
+}
+
+function openLectureForm(id, gid) {
+  const l = id ? S.lectures.find(x => x.id === id) : null;
+  const sel = l ? l.group_id : (gid || '');
+  openSheet(
+    '<h2>' + (l ? 'تعديل المحاضرة' : 'محاضرة جديدة') + '</h2>' +
+    '<form data-form="lecture" data-id="' + (l ? l.id : '') + '">' +
+    '<div class="field"><label>عنوان المحاضرة *</label><input class="input" name="title" value="' + esc(l ? l.title : '') + '" placeholder="مثال: محاضرة 5 - الوحدة التانية"></div>' +
+    '<div class="field"><label>التاريخ</label><input class="input" type="date" name="date" value="' + esc(l ? String(l.lecture_date).slice(0, 10) : todayISO()) + '"></div>' +
+    '<div class="field"><label>المجموعة</label><select class="input" name="group">' +
+    '<option value="">عام (كل الطلاب)</option>' +
+    S.groups.map(g => '<option value="' + g.id + '"' + (sel === g.id ? ' selected' : '') + '>' + esc(g.name) + '</option>').join('') +
+    '</select></div>' +
+    '<button class="btn block" type="submit">حفظ</button>' +
+    '</form>'
+  );
+  setTimeout(() => { const i = $('#modal input[name=title]'); if (i) i.focus(); }, 60);
+}
+
+function openGroupForm(id) {
+  const g = id ? S.groups.find(x => x.id === id) : null;
+  openSheet(
+    '<h2>' + (g ? 'تعديل المجموعة' : 'مجموعة جديدة') + '</h2>' +
+    '<form data-form="group" data-id="' + (g ? g.id : '') + '">' +
+    '<div class="field"><label>اسم المجموعة *</label><input class="input" name="name" value="' + esc(g ? g.name : '') + '" placeholder="مثال: مجموعة السبت"></div>' +
+    '<div class="field"><label>ملاحظات</label><textarea class="input" name="notes" placeholder="اختياري">' + esc(g ? g.notes : '') + '</textarea></div>' +
+    '<button class="btn block" type="submit">حفظ</button>' +
+    '</form>'
+  );
+  setTimeout(() => { const i = $('#modal input[name=name]'); if (i) i.focus(); }, 60);
+}
+
+function openUserForm(id) {
+  const u = id ? S.users.find(x => x.id === id) : null;
+  openSheet(
+    '<h2>' + (u ? 'تعديل المستخدم' : 'مستخدم جديد') + '</h2>' +
+    '<form data-form="user" data-id="' + (u ? u.id : '') + '">' +
+    '<div class="field"><label>الاسم</label><input class="input" name="display" value="' + esc(u ? u.display_name : '') + '" placeholder="مثال: أ. محمد"></div>' +
+    '<div class="field"><label>اسم المستخدم *</label><input class="input" name="username" autocapitalize="none" dir="ltr" value="' + esc(u ? u.username : '') + '" placeholder="username"></div>' +
+    '<div class="field"><label>' + (u ? 'باسورد جديد (سيبه فاضي لو مش عايز تغيره)' : 'الباسورد *') + '</label>' +
+    '<input class="input" name="password" type="password" placeholder="6 حروف على الأقل"></div>' +
+    '<button class="btn block" type="submit">حفظ</button>' +
+    '</form>' +
+    (u && !u.is_owner ? '<button class="btn danger block" style="margin-top:8px" data-act="del-user" data-id="' + u.id + '">حذف المستخدم</button>' : '')
+  );
+}
+
+function openGroupPicker(gid) {
+  const g = S.groups.find(x => x.id === gid);
+  const have = groupMembers(gid);
+  openSheet(
+    '<h2>طلاب ' + esc(g.name) + '</h2>' +
+    '<div class="search" style="box-shadow:none;background:#f4f7f9">🔍<input id="pickQ" placeholder="دوّر بالاسم"></div>' +
+    '<div id="pickList" style="max-height:52vh;overflow:auto">' +
+    S.students.map(s =>
+      '<label class="item" style="gap:10px;cursor:pointer" data-name="' + esc(s.name.toLowerCase() + ' ' + s.code.toLowerCase()) + '">' +
+      '<input type="checkbox" data-pick="' + s.id + '"' + (have.indexOf(s.id) !== -1 ? ' checked' : '') + ' style="width:20px;height:20px;accent-color:#0f766e">' +
+      '<div class="grow"><div class="bold ellip">' + esc(s.name) + '</div><div class="muted tiny code">' + esc(s.code) + '</div></div>' +
+      '</label>').join('') +
+    '</div>' +
+    '<button class="btn block" style="margin-top:12px" data-act="pick-save" data-id="' + gid + '">حفظ (' + S.students.length + ' طالب)</button>'
+  );
+}
+
+function openPasswordForm() {
+  openSheet(
+    '<h2>تغيير الباسورد</h2>' +
+    '<form data-form="chpw">' +
+    '<div class="field"><label>الباسورد الحالي</label><input class="input" name="old" type="password"></div>' +
+    '<div class="field"><label>الباسورد الجديد</label><input class="input" name="new" type="password" placeholder="6 حروف على الأقل"></div>' +
+    '<button class="btn block" type="submit">تغيير</button>' +
+    '</form>'
+  );
+}
+
+/* ============================================================
+   التنقل والعرض
+   ============================================================ */
+const VIEWS = {
+  login: vLogin, firstrun: vFirstRun, setup: vSetup, home: vHome,
+  students: vStudents, student: vStudent, lectures: vLectures, lecture: vLecture,
+  groups: vGroups, group: vGroup, users: vUsers, account: vAccount
+};
+const AUTH_VIEWS = ['login', 'firstrun', 'setup'];
+
+function render() {
+  const cur = Nav.cur();
+  const v = cur.v, p = cur.p || {};
+  if (AUTH_VIEWS.indexOf(v) === -1 && !S.user && v !== 'setup') { Nav.reset('login'); return; }
+  if (v === 'users' && S.user && !S.user.is_owner) { Nav.reset('home'); return; }
+  const html = (VIEWS[v] || vHome)(p.id, p);
+  $('#app').innerHTML = html + (AUTH_VIEWS.indexOf(v) === -1 ? navBar(v) : '');
+  document.body.classList.toggle('no-nav', AUTH_VIEWS.indexOf(v) !== -1);
+  afterRender(v, p);
+}
+
+async function afterRender(v, p) {
+  if (v === 'student' && p.id) {
+    try {
+      const rows = await api.studentHistory(p.id);
+      const el = $('#hist');
+      if (el) el.innerHTML = historyHTML(rows);
+    } catch (e) { const el = $('#hist'); if (el) el.innerHTML = '<div class="warn">' + esc(errText(e)) + '</div>'; }
+  }
+  if (v === 'lecture' && p.id) {
+    try {
+      const rows = await api.lectureAttendance(p.id);
+      rows.forEach(r => r.lecture_id = p.id);
+      S.lectureRows = rows;
+      const el = $('#attList');
+      if (el) el.innerHTML = attRowsHTML(rows);
+      const s = $('#lecSummary');
+      if (s) s.innerHTML = attSummaryHTML(rows);
+    } catch (e) { const el = $('#attList'); if (el) el.innerHTML = '<div class="warn">' + esc(errText(e)) + '</div>'; }
+  }
+}
+
+async function go(v, p) {
+  if (S.dirty) { S.dirty = false; try { await loadAll(); } catch (e) { } }
+  Nav.go(v, p || {});
+}
+async function goBack() {
+  if (S.dirty) { S.dirty = false; try { await loadAll(); } catch (e) { } }
+  Nav.back();
+}
+
+/* ============================================================
+   الأحداث
+   ============================================================ */
+document.addEventListener('click', async (e) => {
+  const bd = e.target.closest('[data-close]');
+  if (bd && e.target === bd) { closeSheet(); return; }
+  const a = e.target.closest('[data-act]');
+  if (!a) return;
+  const act = a.dataset.act;
+  const id = a.dataset.id;
+  try {
+    switch (act) {
+      case 'nav': await go(a.dataset.v); break;
+      case 'back': await goBack(); break;
+      case 'firstrun': S.loginErr = ''; Nav.reset('firstrun'); break;
+      case 'setup': Nav.go('setup'); break;
+      case 'logout': await doLogout(); break;
+
+      case 'open-student': await go('student', { id }); break;
+      case 'add-student': openStudentForm(null); break;
+      case 'edit-student': openStudentForm(id); break;
+      case 'del-student':
+        confirmSheet('حذف الطالب', 'هيتحذف الطالب وكل سجل الحضور والدرجات بتاعه. مش ممكن ترجع تاني.', 'احذف', async () => {
+          await api.deleteStudent(id); await loadAll(); await goBack(); toast('اتحذف');
+        }, true);
+        break;
+      case 'students-nophone': await go('students'); break;
+      case 'wa': { const s = studentById(id); if (s) openWhatsApp(s); break; }
+
+      case 'add-lecture': openLectureForm(null, a.dataset.group || null); break;
+      case 'edit-lecture': openLectureForm(id); break;
+      case 'del-lecture':
+        confirmSheet('حذف المحاضرة', 'هتتحذف المحاضرة وكل الحضور والدرجات المسجلة فيها.', 'احذف', async () => {
+          await api.deleteLecture(id); await loadAll(); Nav.reset('lectures'); toast('اتحذفت');
+        }, true);
+        break;
+      case 'open-lecture': await go('lecture', { id }); break;
+      case 'lec-filter': S.lecFilter = a.dataset.v; render(); break;
+
+      case 'att': {
+        const lid = a.dataset.lid, sid = a.dataset.sid, status = a.dataset.status;
+        const row = S.lectureRows.find(r => r.student_id === sid);
+        if (!row) break;
+        row.status = status;
+        $$('.seg button', a.closest('.item')).forEach(b => b.classList.remove('on', 'present', 'absent', 'excused'));
+        a.classList.add('on', status);
+        const sum = $('#lecSummary'); if (sum) sum.innerHTML = attSummaryHTML(S.lectureRows);
+        S.dirty = true;
+        try { await api.setAttendance(lid, sid, status, row.grade); }
+        catch (err) { toast(errText(err)); }
+        break;
+      }
+
+      case 'add-group': openGroupForm(null); break;
+      case 'edit-group': openGroupForm(id); break;
+      case 'open-group': await go('group', { id }); break;
+      case 'group-pick': openGroupPicker(id); break;
+      case 'pick-save': {
+        const gid = id;
+        const ids = $$('#pickList [data-pick]').filter(c => c.checked).map(c => c.dataset.pick);
+        await api.setGroupStudents(gid, ids);
+        closeSheet(); await loadAll(); render(); toast('اتحفظ');
+        break;
+      }
+      case 'del-group':
+        confirmSheet('حذف المجموعة', 'هتتحذف المجموعة، والطلاب هيفضلوا موجودين. المحاضرات بتاعتها هتبقى محاضرات عامة.', 'احذف', async () => {
+          await api.deleteGroup(id); await loadAll(); Nav.reset('groups'); toast('اتحذفت');
+        }, true);
+        break;
+
+      case 'add-user': openUserForm(null); break;
+      case 'edit-user': openUserForm(id); break;
+      case 'del-user':
+        confirmSheet('حذف المستخدم', 'هيتشال وصول المستخدم ده للموقع.', 'احذف', async () => {
+          await api.deleteUser(id); await loadAll(); render(); toast('اتحذف');
+        }, true);
+        break;
+      case 'chpw': openPasswordForm(); break;
+
+      case 'cfg-test': await testCfg(); break;
+      case 'cfg-save': saveCfgFromForm(); break;
+      case 'cfg-local': clearCfg(); toast('اتحول لوضع التجربة'); S.user = null; Nav.reset('login'); boot(); break;
+      case 'cfg-share': {
+        const url = $('#cfgUrl').value.trim(), key = $('#cfgKey').value.trim();
+        if (!url) { toast('اكتب الرابط الأول'); break; }
+        const b = btoa(unescape(encodeURIComponent(url + '|' + key)));
+        const link = location.origin + location.pathname + '#cfg=' + encodeURIComponent(b);
+        try { await navigator.clipboard.writeText(link); toast('اتنسخ الرابط'); }
+        catch (err) { openSheet('<h2>الرابط</h2><textarea class="input" dir="ltr" rows="4" readonly>' + esc(link) + '</textarea>'); }
+        break;
+      }
+    }
+  } catch (err) {
+    toast(errText(err));
+  }
+});
+
+document.addEventListener('submit', async (e) => {
+  const f = e.target.closest('[data-form]');
+  if (!f) return;
+  e.preventDefault();
+  const form = f.dataset.form;
+  const id = f.dataset.id || null;
+  const fd = new FormData(f);
+  const btn = f.querySelector('button[type=submit]');
+  if (btn) btn.disabled = true;
+  try {
+    if (form === 'login') {
+      S.loginErr = '';
+      const r = await api.login(fd.get('username') || '', fd.get('password') || '');
+      S.user = r.user;
+      await loadAll();
+      Nav.reset('home');
+    } else if (form === 'firstrun') {
+      const p1 = fd.get('password') || '', p2 = fd.get('password2') || '';
+      if (p1 !== p2) throw new Error('الباسورد مش زي التأكيد');
+      const r = await api.bootstrap(fd.get('username') || '', p1, fd.get('display') || '');
+      S.user = r.user; S.init = true;
+      await loadAll();
+      Nav.reset('home');
+      toast('أهلاً بيك 👋');
+    } else if (form === 'student') {
+      const saved = await api.saveStudent({
+        id: id || null, name: fd.get('name') || '', phone: fd.get('phone') || '',
+        code: fd.get('code') || '', notes: fd.get('notes') || ''
+      });
+      closeSheet(); await loadAll();
+      if (id) render(); else { Nav.reset('students'); toast('اتسجل الطالب — الكود: ' + saved.code); }
+    } else if (form === 'lecture') {
+      const saved = await api.saveLecture({
+        id: id || null, title: fd.get('title') || '', lecture_date: fd.get('date') || todayISO(),
+        group_id: fd.get('group') || null
+      });
+      closeSheet(); await loadAll();
+      if (id) render(); else await go('lecture', { id: saved.id });
+    } else if (form === 'group') {
+      const saved = await api.saveGroup({ id: id || null, name: fd.get('name') || '', notes: fd.get('notes') || '' });
+      closeSheet(); await loadAll();
+      if (id) render(); else await go('group', { id: saved.id });
+    } else if (form === 'user') {
+      await api.saveUser({
+        id: id || null, username: fd.get('username') || '',
+        password: fd.get('password') || '', display_name: fd.get('display') || ''
+      });
+      closeSheet(); await loadAll(); render(); toast('اتحفظ');
+    } else if (form === 'chpw') {
+      await api.changePassword(fd.get('old') || '', fd.get('new') || '');
+      closeSheet(); toast('اتغير الباسورد');
+    }
+  } catch (err) {
+    if (form === 'login' || form === 'firstrun') { S.loginErr = errText(err); render(); }
+    else toast(errText(err));
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+});
+
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'q') {
+    const list = $('#studentList');
+    if (list) list.innerHTML = studentListHTML(filterStudents(e.target.value));
+  }
+  if (e.target.id === 'pickQ') {
+    const q = e.target.value.trim().toLowerCase();
+    $$('#pickList [data-name]').forEach(l => {
+      l.style.display = (!q || l.dataset.name.indexOf(q) !== -1) ? '' : 'none';
+    });
+  }
+});
+
+document.addEventListener('change', async (e) => {
+  const g = e.target.closest('[data-grade]');
+  if (!g) return;
+  const lid = g.dataset.lid, sid = g.dataset.sid;
+  const val = g.value === '' ? null : Number(g.value);
+  const row = S.lectureRows.find(r => r.student_id === sid);
+  if (row) row.grade = val;
+  S.dirty = true;
+  try {
+    await api.setGrade(lid, sid, val);
+    if (row && !row.status) {
+      row.status = 'present';
+      const item = $('.item[data-row="' + sid + '"]');
+      if (item) {
+        const pb = item.querySelector('.seg button[data-status="present"]');
+        if (pb) pb.classList.add('on', 'present');
+      }
+      const sum = $('#lecSummary'); if (sum) sum.innerHTML = attSummaryHTML(S.lectureRows);
+    }
+  } catch (err) { toast(errText(err)); }
+});
+
+function filterStudents(q) {
+  const s = (q || '').trim().toLowerCase();
+  return S.students.filter(x => !s ||
+    x.name.toLowerCase().indexOf(s) !== -1 ||
+    String(x.code).toLowerCase().indexOf(s) !== -1 ||
+    String(x.phone).indexOf(s) !== -1);
+}
+
+async function doLogout() {
+  await api.logout();
+  S.user = null;
+  Nav.reset('login');
+  toast('خرجت');
+}
+
+async function testCfg() {
+  const url = $('#cfgUrl').value.trim(), key = $('#cfgKey').value.trim();
+  const box = $('#cfgResult');
+  if (!url || !key) { box.innerHTML = '<div class="warn">اكتب الرابط والمفتاح</div>'; return; }
+  box.innerHTML = '<div class="muted tiny">بجرب الاتصال...</div>';
+  try {
+    const res = await fetch(url.replace(/\/+$/, '') + '/rest/v1/rpc/app_status', {
+      method: 'POST',
+      headers: { 'apikey': key, 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json' },
+      body: '{}'
+    });
+    const txt = await res.text();
+    if (!res.ok) throw new Error(txt.slice(0, 160));
+    const d = JSON.parse(txt);
+    box.innerHTML = '<div class="hint">✅ الاتصال تمام.<br>' +
+      (d.initialized ? 'في حساب مدير متسجل بالفعل.' : 'لسه مفيش حساب — هتعمل حساب المدير بعد الحفظ.') + '</div>';
+  } catch (e) {
+    box.innerHTML = '<div class="warn">❌ مش قادر أتصل. اتأكد من الرابط والمفتاح ومن إنك شغّلت schema.sql.<br><span class="tiny">' + esc(String(e.message).slice(0, 140)) + '</span></div>';
+  }
+}
+
+function saveCfgFromForm() {
+  const url = $('#cfgUrl').value.trim(), key = $('#cfgKey').value.trim();
+  if (!url || !key) { toast('اكتب الرابط والمفتاح'); return; }
+  setCfg(url, key);
+  S.user = null;
+  toast('اتحفظ');
+  boot();
+}
+
+/* ============================================================
+   بدء التشغيل
+   ============================================================ */
+async function boot() {
+  const cfg = getCfg();
+  try {
+    if (cfg.mode === 'cloud') {
+      const st = await api.status();
+      S.init = !!st.initialized;
+    } else {
+      S.init = Local.read().users.length > 0;
+    }
+  } catch (e) {
+    S.init = true;
+    S.loginErr = errText(e);
+  }
+  const tok = api.token();
+  if (tok) {
+    try {
+      await loadAll();
+      Nav.reset('home');
+      return;
+    } catch (e) {
+      S.loginErr = errText(e);
+    }
+  }
+  if (cfg.mode === 'local') S.init = Local.read().users.length > 0;
+  const configured = !!BUILTIN.url || !!localStorage.getItem(LS.cfg) || localStorage.getItem(LS.mode) === 'local';
+  if (!configured) { Nav.reset('setup'); return; }
+  Nav.reset(S.init === false ? 'firstrun' : 'login');
+}
+
+boot();
+</script>
+</body>
+</html>
