@@ -1,0 +1,2018 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a1020">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>من الصفر</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  font-family:"Noto Kufi Arabic","Droid Arabic Kufi","Segoe UI",Tahoma,Arial,sans-serif;
+  background:#0a1020;color:#e8eefc;direction:rtl;
+  -webkit-font-smoothing:antialiased;overscroll-behavior:none;
+  font-size:15px;line-height:1.5;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(900px 480px at 85% -8%, rgba(240,192,64,.16), transparent 60%),
+    radial-gradient(700px 420px at 8% 4%, rgba(56,189,248,.12), transparent 62%),
+    linear-gradient(180deg,#0b1224 0%,#0a0f1c 45%,#080d18 100%);
+}
+#app{max-width:520px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;position:relative}
+button{font-family:inherit;font-size:15px;cursor:pointer;border:none;background:none;color:inherit}
+input{font-family:inherit}
+
+/* ---------- الهيدر ---------- */
+.topbar{padding:10px 14px 6px;position:sticky;top:0;z-index:20;background:linear-gradient(180deg,rgba(10,16,32,.98),rgba(10,16,32,.86) 70%,rgba(10,16,32,0));backdrop-filter:blur(8px)}
+.tb-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tb-month{font-size:12.5px;color:#9fb0cc;font-weight:600}
+.tb-age{font-size:11px;color:#6f82a3}
+.nwbox{text-align:left}
+.nwbox .lbl{font-size:10.5px;color:#8fa2c0;display:block;letter-spacing:.2px}
+.nwbox .val{font-size:19px;font-weight:800;color:#f0c040;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.lvlrow{margin-top:8px;display:flex;align-items:center;gap:8px}
+.lvlname{font-size:11.5px;font-weight:700;color:#cfe0ff;white-space:nowrap}
+.bar{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f0c040,#f59e0b);transition:width .5s ease}
+.lvlnext{font-size:10.5px;color:#8fa2c0;white-space:nowrap}
+
+/* ---------- الشاشات ---------- */
+main{flex:1;padding:6px 12px 132px}
+.screen{display:none;animation:fade .22s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.card{background:linear-gradient(180deg,rgba(30,41,66,.92),rgba(21,29,48,.92));border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.card.flat{background:rgba(255,255,255,.035)}
+.card-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.card-title h3{margin:0;font-size:14px;font-weight:800;color:#dbe7ff}
+.card-title .hint{font-size:11px;color:#8fa2c0;font-weight:600}
+.muted{color:#8fa2c0}
+.n{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.small{font-size:11.5px}
+.tiny{font-size:10.5px}
+.gold{color:#f0c040}
+.green{color:#34d399}
+.red{color:#f87171}
+.blue{color:#60a5fa}
+
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);border-radius:11px;padding:5px 8px;font-size:11px;font-weight:700;color:#c9d7ef}
+.chip b{font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.kpi{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:9px 10px}
+.kpi .l{font-size:10.5px;color:#8fa2c0;font-weight:600}
+.kpi .v{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.kpi.net .v{font-size:17px}
+
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:4px}
+.seg button{padding:9px 4px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);font-size:12.5px;font-weight:700;color:#b9c8e2;transition:.15s}
+.seg button.sel{background:linear-gradient(180deg,rgba(240,192,64,.25),rgba(240,192,64,.12));border-color:rgba(240,192,64,.55);color:#ffe9a8}
+.seg button small{display:block;font-size:9px;font-weight:600;color:#8fa2c0;margin-top:3px;line-height:1.35}
+
+.quick{border:1px dashed rgba(240,192,64,.4)}
+.quick .opt{display:flex;align-items:center;gap:9px;padding:9px;border-radius:12px;background:rgba(240,192,64,.07);margin-bottom:6px;width:100%;text-align:right;transition:.15s}
+.quick .opt:last-child{margin-bottom:0}
+.quick .opt:active{transform:scale(.985)}
+.quick .opt .ico{font-size:18px}
+.quick .opt .t{flex:1;font-size:12.5px;font-weight:700}
+.quick .opt .d{display:block;font-size:10.5px;color:#9fb0cc;font-weight:600;margin-top:2px}
+.perk>span:last-child{flex:1;min-width:0}
+.perk .t{display:block}
+.perk .d{display:block}
+.quick.done{opacity:.6}
+
+.row{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.row:last-child{border-bottom:none}
+.bizcard{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:10px;margin-bottom:8px}
+.bizhead{display:flex;align-items:center;gap:9px}
+.bizhead .mid{flex:1;min-width:0}
+.row .ico{font-size:20px;width:26px;text-align:center}
+.row .mid{flex:1;min-width:0}
+.row .name{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .sub{font-size:10.5px;color:#8fa2c0;font-weight:600}
+.row .end{text-align:left;white-space:nowrap}
+
+.btn{padding:9px 14px;border-radius:12px;font-weight:800;font-size:13px;background:linear-gradient(180deg,#2b3a5c,#22304e);border:1px solid rgba(255,255,255,.09);color:#e8eefc;transition:.15s}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:linear-gradient(180deg,#f5c84b,#e0a72a);color:#20180a;border-color:#f7d777}
+.btn.green{background:linear-gradient(180deg,#34d399,#12a97b);color:#04231a;border-color:#6ee7b7}
+.btn.red{background:linear-gradient(180deg,#f87171,#dc2626);color:#fff;border-color:#fca5a5}
+.btn.ghost{background:rgba(255,255,255,.05)}
+.btn.sm{padding:6px 10px;font-size:11.5px;border-radius:10px}
+.btn[disabled]{opacity:.42;filter:grayscale(.3)}
+.btn.full{width:100%}
+
+#endmonth{position:fixed;left:0;right:0;bottom:56px;z-index:30;padding:0 12px}
+#endmonth button{
+  width:100%;max-width:496px;margin:0 auto;display:block;
+  padding:13px;border-radius:16px;font-size:16px;font-weight:900;letter-spacing:.2px;
+  background:linear-gradient(180deg,#f7d15c,#e5a91f);color:#241a06;
+  box-shadow:0 10px 24px rgba(229,169,31,.35),inset 0 1px 0 rgba(255,255,255,.5);
+}
+#endmonth button:active{transform:scale(.985)}
+#endmonth button.busy{filter:brightness(.85)}
+
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:31;display:flex;background:rgba(9,14,26,.96);border-top:1px solid rgba(255,255,255,.08);backdrop-filter:blur(10px);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;padding:8px 2px 9px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9.5px;font-weight:700;color:#7b8caa}
+.tabs button .ic{font-size:18px;line-height:1;filter:grayscale(.6);opacity:.8}
+.tabs button.on{color:#f0c040}
+.tabs button.on .ic{filter:none;opacity:1}
+.tabs button .dot{position:absolute;transform:translate(14px,-4px);width:7px;height:7px;border-radius:50%;background:#f0c040}
+
+/* ---------- مودال ---------- */
+.sheet{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(4,8,16,.72);backdrop-filter:blur(3px)}
+.sheet.on{display:flex}
+.sheet .panel{width:100%;max-width:520px;max-height:92vh;overflow-y:auto;background:linear-gradient(180deg,#18213a,#101828);border-radius:20px 20px 0 0;border-top:1px solid rgba(255,255,255,.1);padding:14px 14px calc(18px + env(safe-area-inset-bottom));animation:up .26s cubic-bezier(.2,.8,.3,1)}
+@keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+.sheet h2{margin:2px 0 10px;font-size:17px;font-weight:900}
+.sheet .x{position:sticky;top:0;float:left;font-size:22px;color:#8fa2c0;line-height:1;padding:0 4px}
+
+.big{font-size:30px;font-weight:900;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.delta{font-size:13px;font-weight:800}
+.hr{height:1px;background:rgba(255,255,255,.07);margin:10px 0}
+.li{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:3px 0}
+.li .k{color:#a9b8d4}
+.li .v{font-weight:800;font-variant-numeric:tabular-nums}
+.note{background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.22);border-radius:12px;padding:8px 10px;font-size:12px;margin-bottom:7px;line-height:1.45}
+.note.warn{background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.3)}
+.note.good{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.3)}
+
+.evico{font-size:34px;text-align:center;margin:2px 0 6px}
+.evtext{font-size:13.5px;color:#cdd9ee;line-height:1.6;margin-bottom:12px}
+.evopt{width:100%;text-align:right;padding:12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);margin-bottom:8px;font-size:13.5px;font-weight:700;transition:.15s}
+.evopt:active{transform:scale(.985);background:rgba(240,192,64,.16)}
+.evopt .cost{display:block;font-size:10.5px;color:#f0a0a0;font-weight:700;margin-top:2px}
+
+.perk{display:flex;gap:10px;align-items:center;width:100%;text-align:right;padding:11px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);margin-bottom:8px}
+.perk .ico{font-size:22px}
+.perk .t{font-size:13.5px;font-weight:800}
+.perk .d{font-size:11px;color:#9fb0cc}
+
+.locked{opacity:.55}
+.lockmsg{font-size:10.5px;color:#f0a0a0;font-weight:700}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.ach{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:8px;text-align:center}
+.ach .ic{font-size:19px}
+.ach .n{font-size:10.5px;font-weight:800;margin-top:2px}
+.ach.off{opacity:.38}
+.ach.on{border-color:rgba(240,192,64,.45);background:rgba(240,192,64,.1)}
+
+.spark{width:74px;height:26px;display:block}
+.tag{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.08);color:#c9d7ef}
+.tag.buy{background:rgba(52,211,153,.18);color:#6ee7b7}
+.tag.sell{background:rgba(248,113,113,.18);color:#fca5a5}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);top:14px;z-index:90;background:linear-gradient(180deg,#f7d15c,#e5a91f);color:#241a06;font-weight:900;font-size:12.5px;padding:9px 16px;border-radius:99px;box-shadow:0 8px 22px rgba(0,0,0,.4);opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(4px)}
+
+.start{padding:18px 14px 120px}
+.logo{text-align:center;margin:14px 0 6px}
+.logo h1{font-size:30px;margin:0;font-weight:900;letter-spacing:-1px;background:linear-gradient(180deg,#ffe9a8,#f0c040 55%,#d99b16);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo p{margin:4px 0 0;font-size:12px;color:#9fb0cc}
+.pick{width:100%;text-align:right;padding:11px 12px;border-radius:15px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);margin-bottom:8px;display:flex;gap:10px;align-items:flex-start;transition:.15s}
+.pick.sel{border-color:rgba(240,192,64,.6);background:rgba(240,192,64,.12);box-shadow:0 0 0 1px rgba(240,192,64,.25) inset}
+.pick .ic{font-size:20px;line-height:1.2}
+.pick .t{display:block;font-size:13.5px;font-weight:800}
+.pick .d{display:block;font-size:11px;color:#9fb0cc;line-height:1.45;margin-top:3px}
+.pick>span:last-child{flex:1;min-width:0}
+.chal{display:flex;align-items:center;gap:8px}
+.pill{font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;background:rgba(96,165,250,.16);color:#93c5fd}
+
+.end{text-align:center;padding:8px 0}
+.end .em{font-size:52px}
+.statline{display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.08)}
+.statline:last-child{border:none}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar" id="topbar"></header>
+  <main id="screen"></main>
+  <div id="endmonth"><button id="endbtn">خلّص الشهر ▶</button></div>
+  <nav class="tabs">
+    <button data-tab="home"><span class="ic">🏠</span><span>الرئيسية</span></button>
+    <button data-tab="stocks"><span class="ic">📈</span><span>البورصة</span></button>
+    <button data-tab="biz"><span class="ic">🏪</span><span>مشاريعي</span></button>
+    <button data-tab="money"><span class="ic">💰</span><span>الفلوس</span></button>
+    <button data-tab="me"><span class="ic">👤</span><span>أنا</span></button>
+  </nav>
+</div>
+<div class="sheet" id="sheet"></div>
+<div class="toast" id="toast"></div>
+<script>
+/* "من الصفر" - محرك اللعبة (منطق فقط، بدون واجهة) */
+(function (root) {
+  'use strict';
+
+  // ---------- عشوائية ----------
+  function rnd(s) {
+    s.rng = (s.rng * 1664525 + 1013904223) % 4294967296;
+    return s.rng / 4294967296;
+  }
+  function gauss(s) { return (rnd(s) + rnd(s) + rnd(s) - 1.5) * 2; }
+  function pick(s, arr) { return arr[Math.floor(rnd(s) * arr.length) % arr.length]; }
+  function chance(s, p) { return rnd(s) < p; }
+  function ri(s, a, b) { return a + Math.floor(rnd(s) * (b - a + 1)); }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+
+  // ---------- تنسيق ----------
+  function fmt(n) {
+    if (!isFinite(n)) n = 0;
+    var neg = n < 0; n = Math.abs(Math.round(n));
+    var str = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + str;
+  }
+  function fmtShort(n) {
+    var neg = n < 0; n = Math.abs(n);
+    var out;
+    if (n >= 1e9) out = (n / 1e9).toFixed(n >= 1e10 ? 0 : 1) + ' مليار';
+    else if (n >= 1e6) out = (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + ' مليون';
+    else if (n >= 1e4) out = (n / 1e3).toFixed(n >= 1e5 ? 0 : 1) + ' ألف';
+    else out = fmt(n);
+    return (neg ? '-' : '') + out;
+  }
+  function pct(x, d) { return (x * 100).toFixed(d === undefined ? 1 : d) + '%'; }
+
+  // ---------- مستويات الصعوبة ----------
+  var DIFFS = {
+    easy: {
+      key: 'easy', name: 'سهل', icon: '🌤️', tag: 'تعلم من غير ما تخاف',
+      desc: 'فلوس بداية أعلى، مرتب أحسن، تضخم هادي، والمشاريع بتفشل أقل. لو أفلسنت الحكومة بتساعدك مرة واحدة.',
+      startCash: 20000, salary: 8000, living: 4300, family: 0, startDebt: 0,
+      infl: 0.055, inflVol: 0.004, inflShock: 0.005,
+      stockDrift: 1.2, stockVol: 0.75, bizRisk: 0.5, bizProfit: 1.15,
+      saveRate: 0.15, loanRate: 0.18, bailout: 1, eventBad: 0.5, crisis: 0.10, crisisHit: 0.55, promo: 0.15
+    },
+    normal: {
+      key: 'normal', name: 'عادي', icon: '🌍', tag: 'زي الحياة الحقيقية',
+      desc: 'تبدأ بإيدك فاضية تقريبًا. التضخم بياكل الكاش، والبورصة بتطلع وتقع، والمشاريع بتربح وبتحرق.',
+      startCash: 8000, salary: 7000, living: 4800, family: 0, startDebt: 0,
+      infl: 0.12, inflVol: 0.007, inflShock: 0.012,
+      stockDrift: 1.0, stockVol: 1.0, bizRisk: 1.0, bizProfit: 1.0,
+      saveRate: 0.12, loanRate: 0.24, bailout: 0, eventBad: 1.0, crisis: 0.20, crisisHit: 0.65, promo: 0
+    },
+    hard: {
+      key: 'hard', name: 'صعب', icon: '🔥', tag: 'مصاريف ومسؤوليات',
+      desc: 'تبدأ وعليك قرض من العيلة، وعندك مصاريف بيت بتزيد كل شهر، والتضخم بيعض. لازم تشتغل جانبي من أول شهر.',
+      startCash: 3000, salary: 6000, living: 4600, family: 1000, startDebt: 12000,
+      infl: 0.19, inflVol: 0.011, inflShock: 0.02,
+      stockDrift: 0.9, stockVol: 1.1, bizRisk: 1.35, bizProfit: 1.0,
+      saveRate: 0.12, loanRate: 0.27, bailout: 0, eventBad: 1.3, crisis: 0.30, crisisHit: 0.8, promo: -0.06
+    },
+    brutal: {
+      key: 'brutal', name: 'وحشي', icon: '💀', tag: 'مش هترحمك',
+      desc: 'قرض أكبر، تضخم مولّع، أزمات كتير، والسوق بيلعب بيك. هنا الفلوس مش بتتبني بالصبر لوحده.',
+      startCash: 1500, salary: 5400, living: 4500, family: 1200, startDebt: 20000,
+      infl: 0.24, inflVol: 0.015, inflShock: 0.03,
+      stockDrift: 0.75, stockVol: 1.25, bizRisk: 1.7, bizProfit: 0.92,
+      saveRate: 0.11, loanRate: 0.30, bailout: 0, eventBad: 1.6, crisis: 0.42, crisisHit: 0.95, promo: -0.12
+    }
+  };
+
+  // ---------- سلّم الوظيفة ----------
+  var JOBS = [
+    { title: 'موظف جديد', salary: 7000, exp: 0 },
+    { title: 'موظف', salary: 8600, exp: 16 },
+    { title: 'أخصائي', salary: 10400, exp: 40 },
+    { title: 'سينيور', salary: 12500, exp: 72 },
+    { title: 'تيم ليد', salary: 15000, exp: 110 },
+    { title: 'مدير', salary: 18000, exp: 155 },
+    { title: 'مدير عام', salary: 21500, exp: 210 },
+    { title: 'شريك', salary: 26000, exp: 280 }
+  ];
+
+  // ---------- البورصة ----------
+  var STOCKS = [
+    { id: 'bank', name: 'بنك النيل', icon: '🏦', drift: 0.014, vol: 0.045, div: 0.004, sector: 'بنوك' },
+    { id: 'realty', name: 'العقارية', icon: '🏗️', drift: 0.018, vol: 0.075, div: 0.002, sector: 'عقارات' },
+    { id: 'tech', name: 'تكنو مصر', icon: '💻', drift: 0.032, vol: 0.14, div: 0.0, sector: 'تكنولوجيا' },
+    { id: 'food', name: 'الغذائية', icon: '🥫', drift: 0.015, vol: 0.06, div: 0.005, sector: 'أغذية' },
+    { id: 'gold', name: 'ذهب', icon: '🥇', drift: 0.013, vol: 0.035, div: 0.0, sector: 'ملاذ آمن' }
+  ];
+
+  // ---------- المشاريع ----------
+  var BIZ = [
+    { id: 'cart', name: 'عربة فول وفلافل', icon: '🌯', cost: 12000, profit: 1100, risk: 0.055, lvl: 2,
+      desc: 'رأس مال صغير، شغل بسيط، وفلوس كل يوم. أول خطوة في عالم المشاريع.' },
+    { id: 'shop', name: 'متجر أونلاين', icon: '📦', cost: 45000, profit: 3800, risk: 0.065, lvl: 3,
+      desc: 'بتشتري وتبيع من غير محل. ربح كويس لو عرفت تسوّق.' },
+    { id: 'center', name: 'سنتر تعليمي', icon: '📚', cost: 110000, profit: 9500, risk: 0.06, lvl: 3,
+      desc: 'دروس خصوصية في مكان ثابت. دخل ثابت طول السنة الدراسية.' },
+    { id: 'cafe', name: 'كافيه صغير', icon: '☕', cost: 230000, profit: 19000, risk: 0.08, lvl: 4,
+      desc: 'شغل كل يوم، وسمعة بتجيب زباين. مكسب حلو بس محتاج متابعة.' },
+    { id: 'market', name: 'سوبر ماركت', icon: '🛒', cost: 420000, profit: 34000, risk: 0.07, lvl: 5,
+      desc: 'كاش يومي وسلع سريعة الدوران. المخزون ممكن ياكل مكسبك.' },
+    { id: 'rest', name: 'مطعم', icon: '🍽️', cost: 800000, profit: 62000, risk: 0.09, lvl: 6,
+      desc: 'أرباح كبيرة ومخاطرة كبيرة. الطباخ والمكان هما كل حاجة.' },
+    { id: 'contract', name: 'شركة مقاولات', icon: '🏢', cost: 1500000, profit: 120000, risk: 0.10, lvl: 6,
+      desc: 'شغل بالملايين، وبتحتاج كاش وسمعة وقدرة تستحمل التأخير.' },
+    { id: 'platform', name: 'منصة تكنولوجيا', icon: '🚀', cost: 3000000, profit: 250000, risk: 0.12, lvl: 7,
+      desc: 'بينمو بسرعة، وبيموت بسرعة. للقلب الجامد.' },
+    { id: 'holding', name: 'مجموعة قابضة', icon: '🏛️', cost: 8000000, profit: 700000, risk: 0.08, lvl: 8,
+      desc: 'إمبراطورية بتشتغل لوحدها. دي حاجة تانية خالص.' }
+  ];
+
+  // ---------- المستويات ----------
+  var LEVELS = [
+    { lv: 1, name: 'على قد الحال', need: 0 },
+    { lv: 2, name: 'بدأت تظبط', need: 35000 },
+    { lv: 3, name: 'مستثمر', need: 120000 },
+    { lv: 4, name: 'صاحب مشروع', need: 350000 },
+    { lv: 5, name: 'رأس مال', need: 800000 },
+    { lv: 6, name: 'رجل أعمال', need: 2000000 },
+    { lv: 7, name: 'ثري', need: 5000000 },
+    { lv: 8, name: 'أسطورة', need: 10000000 }
+  ];
+
+  // ---------- الامتيازات ----------
+  var PERKS = [
+    { id: 'salary', name: 'مرتب أعلى', icon: '💼', desc: '+10% على مرتبك للأبد.' },
+    { id: 'save', name: 'عقل ادخاري', icon: '🏦', desc: '+2% سنوي على فايدة المدخرات والشهادات.' },
+    { id: 'bizsafe', name: 'خبرة بيزنس', icon: '🛡️', desc: 'احتمال فشل المشاريع يقل 30%.' },
+    { id: 'bizprofit', name: 'سمعة في السوق', icon: '📈', desc: '+12% على أرباح كل مشاريعك.' },
+    { id: 'energy', name: 'طاقة حديد', icon: '⚡', desc: 'الطاقة بتتعب أقل بـ35%.' },
+    { id: 'expense', name: 'عيشة أوفر', icon: '🏠', desc: 'مصاريفك الشهرية تقل 8%.' },
+    { id: 'calm', name: 'راحة بال', icon: '😌', desc: 'الراحة النفسية بتزيد كل شهر، ومفيش انهيار.' },
+    { id: 'market', name: 'حاسة سوق', icon: '🔮', desc: 'أسهمك بتميل للصعود أكتر (+0.4% شهريًا).' },
+    { id: 'slot', name: 'شبكة معارف', icon: '🤝', desc: 'تقدر تفتح مشروع زيادة في نفس الوقت.' },
+    { id: 'rent', name: 'عين على العقار', icon: '🏘️', desc: 'إيجار العقارات +20%.' }
+  ];
+
+  var engine = {};
+  engine.DIFFS = DIFFS; engine.JOBS = JOBS; engine.STOCKS = STOCKS; engine.BIZ = BIZ;
+
+  // ---------- إنشاء اللعبة ----------
+  var MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  function monthName(m) { return MONTHS_AR[(m - 1) % 12]; }
+  function yearOf(s, m) { return 2026 + Math.floor(((m === undefined ? s.month : m) - 1) / 12); }
+  function monthLabel(s) { return monthName(s.month + 1) + ' ' + yearOf(s, s.month + 1); }
+
+  function newGame(opts) {
+    var d = DIFFS[opts.diff] || DIFFS.normal;
+    var seed = (opts.seed || 12345) >>> 0;
+    var s = {
+      v: 1, diff: d.key, challenge: opts.challenge || 'free', seed: seed, rng: seed,
+      month: 0, age: 22,
+      cash: d.startCash, savings: 0, certs: [],
+      prices: {}, hist: {}, shares: {}, cost: {},
+      biz: [], props: [], startups: [],
+      loan: { principal: d.startDebt, rate: d.loanRate, reason: d.startDebt > 0 ? 'قرض العيلة' : '' },
+      job: { level: 0, base: d.salary, exp: 0, perf: 50 },
+      energy: 100, wellbeing: 60, skill: 12,
+      infl: 1, inflRate: d.infl, livingNow: d.living,
+      regime: 'bull', regimeLeft: 10,
+      level: 1, perks: [], perkOffer: null,
+      achievements: [], pending: [], quick: null, quickUsed: false,
+      work: 'normal', gameOver: false, won: false, ended: null,
+      stats: { months: 0, promos: 0, bizStarted: 0, bizLost: 0, trades: 0, best: 0, earned: 0, spent: 0, crashes: 0, startupWin: 0, events: 0 },
+      history: [], report: null, news: [], toast: []
+    };
+    STOCKS.forEach(function (st) {
+      s.prices[st.id] = 100 + ri(s, 0, 20);
+      s.hist[st.id] = [s.prices[st.id]];
+      s.shares[st.id] = 0; s.cost[st.id] = 0;
+    });
+    s.regimeLeft = ri(s, 6, 18);
+    s.news = ['بدأت رحلتك في ' + monthName(1) + ' ' + yearOf(s, 1) + '. معاك ' + fmt(s.cash) + ' ج بس، ومعندكش رفاهية الوقت.'];
+    rollQuick(s);
+    s.history.push(netWorth(s));
+    return s;
+  }
+
+  // ---------- حسابات مشتقة ----------
+  function portfolioValue(s) {
+    var v = 0;
+    STOCKS.forEach(function (st) { v += (s.shares[st.id] || 0) * s.prices[st.id]; });
+    return v;
+  }
+  function bizValue(s) { var v = 0; s.biz.forEach(function (b) { v += b.book; }); return v; }
+  function propValue(s) { var v = 0; s.props.forEach(function (p) { v += p.price; }); return v; }
+  function propDebt(s) { var v = 0; s.props.forEach(function (p) { v += p.mortgage; }); return v; }
+  function certValue(s) { var v = 0; s.certs.forEach(function (c) { v += c.amount; }); return v; }
+  function startupValue(s) { var v = 0; s.startups.forEach(function (x) { v += x.amount; }); return v; }
+  function netWorth(s) {
+    return s.cash + s.savings + certValue(s) + portfolioValue(s) + bizValue(s) +
+      propValue(s) + startupValue(s) - propDebt(s) - s.loan.principal;
+  }
+  function hasPerk(s, id) { return s.perks.indexOf(id) >= 0; }
+
+  function bizSlots(s) {
+    var base = s.level >= 8 ? 8 : s.level >= 7 ? 7 : s.level >= 6 ? 6 : s.level >= 5 ? 5 : s.level >= 4 ? 4 : s.level >= 3 ? 3 : s.level >= 2 ? 2 : 0;
+    return base + (hasPerk(s, 'slot') ? 1 : 0);
+  }
+  // الأهداف بتتقاس بالقيمة الحقيقية (بعد خصم التضخم) عشان المستويات تفضل عادلة
+  function inflAdj(s) { return Math.pow(s.infl, 0.96); }
+  function realTarget(s, n) { return n * inflAdj(s); }
+  function levelFor(s) {
+    var nw = netWorth(s), lv = 1;
+    for (var i = 0; i < LEVELS.length; i++) if (nw >= realTarget(s, LEVELS[i].need)) lv = LEVELS[i].lv;
+    return lv;
+  }
+  function levelInfo(s) {
+    var nw = netWorth(s), cur = LEVELS[0], next = null;
+    for (var i = 0; i < LEVELS.length; i++) {
+      if (nw >= realTarget(s, LEVELS[i].need)) cur = LEVELS[i];
+      else { next = LEVELS[i]; break; }
+    }
+    var c0 = realTarget(s, cur.need), c1 = next ? realTarget(s, next.need) : c0;
+    var prog = next ? (nw - c0) / (c1 - c0) : 1;
+    return { cur: cur, next: next, prog: clamp(prog, 0, 1), nextAt: c1 };
+  }
+
+  function jobSalary(s) {
+  var inflAdj = Math.pow(s.infl, 0.96);
+  return s.job.base * inflAdj * (hasPerk(s, 'salary') ? 1.1 : 1);
+}
+  function livingCost(s) {
+    var life = 1 + (s.level - 1) * 0.09;
+    return s.livingNow * life * (hasPerk(s, 'expense') ? 0.92 : 1);
+  }
+  function familyCost(s) { return DIFFS[s.diff].family * s.infl * (hasPerk(s, 'expense') ? 0.92 : 1); }
+  function loanPayment(s) { return s.loan.principal * (s.loan.rate / 12 + 0.02); }
+  function sideBase(s) { return (700 + s.skill * 35) * (0.5 + 0.5 * s.energy / 100); }
+  function sideIncome(s) {
+    var mul = s.work === 'slack' ? 1.6 : s.work === 'grind' ? 0.5 : 1;
+    return sideBase(s) * mul * (hasPerk(s, 'energy') ? 1.05 : 1);
+  }
+  function bizProfit(s, b) {
+    var type = BIZ.filter(function (x) { return x.id === b.type; })[0];
+    var growth = 1 + Math.min(0.45, (b.months || 0) * 0.012);
+    var mgr = b.manager ? 0.85 : 1;
+    var mkt = s.regime === 'bull' ? 1.06 : s.regime === 'crash' ? 0.72 : 1;
+    var perk = hasPerk(s, 'bizprofit') ? 1.12 : 1;
+    var boost = (b.boost > 0) ? 1.25 : 1;
+    return type.profit * b.level * growth * mgr * mkt * perk * b.health * boost;
+  }
+  function propRent(s, p) { return p.rent * (hasPerk(s, 'rent') ? 1.2 : 1) * (p.rented ? 1 : 0); }
+
+  function cashFlow(s) {
+    var d = DIFFS[s.diff];
+    var income = 0, expense = 0;
+    income += jobSalary(s) + sideIncome(s);
+    s.biz.forEach(function (b) { income += bizProfit(s, b); });
+    s.props.forEach(function (p) { income += propRent(s, p); });
+    income += s.savings * (d.saveRate + (hasPerk(s, 'save') ? 0.02 : 0)) / 12;
+    STOCKS.forEach(function (st) {
+      income += (s.shares[st.id] || 0) * s.prices[st.id] * st.div * (hasPerk(s, 'market') ? 1.3 : 1);
+    });
+    expense += livingCost(s) + familyCost(s) + loanPayment(s);
+    s.props.forEach(function (p) { expense += p.mortgage * 0.03; });
+    return { income: income, expense: expense, net: income - expense };
+  }
+
+  function derived(s) {
+    var cf = cashFlow(s), nw = netWorth(s);
+    return {
+      nw: nw, portfolio: portfolioValue(s), bizValue: bizValue(s),
+      props: propValue(s), propDebt: propDebt(s), certs: certValue(s), startups: startupValue(s),
+      income: cf.income, expense: cf.expense, net: cf.net,
+      slots: bizSlots(s), slotsUsed: s.biz.length, level: s.level, lvl: levelInfo(s),
+      debt: s.loan.principal + propDebt(s)
+    };
+  }
+
+  function setWork(s, w) { if (['grind', 'normal', 'slack'].indexOf(w) >= 0) s.work = w; }
+
+  // ---------- عمليات اللاعب ----------
+  function buyStock(s, id, shares) {
+    var price = s.prices[id];
+    if (!price || !(shares > 0)) return 'عدد مش صحيح';
+    var cost = price * shares;
+    if (cost > s.cash) return 'الكاش مش كفاية';
+    s.cash -= cost;
+    s.shares[id] = (s.shares[id] || 0) + shares;
+    s.cost[id] = (s.cost[id] || 0) + cost;
+    s.stats.trades++;
+    return null;
+  }
+  function sellStock(s, id, shares) {
+    var have = s.shares[id] || 0;
+    shares = Math.min(shares, have);
+    if (!(shares > 0)) return 'معندكش أسهم هنا';
+    s.cash += s.prices[id] * shares;
+    s.shares[id] = have - shares;
+    s.cost[id] = (s.cost[id] || 0) * (s.shares[id] / have);
+    s.stats.trades++;
+    return null;
+  }
+  function depositSavings(s, amount) {
+    amount = Math.min(amount, s.cash);
+    if (!(amount > 0)) return 'مبلغ مش صحيح';
+    s.cash -= amount; s.savings += amount; return null;
+  }
+  function withdrawSavings(s, amount) {
+    amount = Math.min(amount, s.savings);
+    if (!(amount > 0)) return 'مبلغ مش صحيح';
+    s.savings -= amount; s.cash += amount; return null;
+  }
+  function buyCertificate(s, amount) {
+    var d = DIFFS[s.diff];
+    if (s.level < 2) return 'الشهادات بتفتح من المستوى 2';
+    if (!(amount >= 10000)) return 'الحد الأدنى 10,000 ج';
+    if (amount > s.cash) return 'الكاش مش كفاية';
+    s.cash -= amount;
+    s.certs.push({ amount: amount, rate: d.saveRate + 0.06 + (hasPerk(s, 'save') ? 0.02 : 0), endMonth: s.month + 12 });
+    return null;
+  }
+  function startBusiness(s, typeId) {
+    var type = BIZ.filter(function (x) { return x.id === typeId; })[0];
+    if (!type) return 'مش موجود';
+    if (s.level < type.lvl) return 'المشروع ده بيفتح في المستوى ' + type.lvl;
+    if (s.biz.length >= bizSlots(s)) return 'مفيش مكان لمشروع جديد';
+    if (s.cash < type.cost) return 'الكاش مش كفاية';
+    s.cash -= type.cost;
+    s.biz.push({ type: typeId, level: 1, months: 0, book: type.cost, manager: false, health: 1, name: type.name });
+    s.stats.bizStarted++;
+    return null;
+  }
+  function upgradeBusiness(s, idx) {
+    var b = s.biz[idx]; if (!b) return 'مفيش مشروع';
+    if (s.level < 4) return 'التطوير بيفتح من المستوى 4';
+    var type = BIZ.filter(function (x) { return x.id === b.type; })[0];
+    var cost = type.cost * 0.45 * b.level;
+    if (s.cash < cost) return 'الكاش مش كفاية';
+    s.cash -= cost; b.level += 1; b.book += cost; b.health = 1;
+    return null;
+  }
+  function sellBusiness(s, idx) {
+    var b = s.biz[idx]; if (!b) return 'مفيش مشروع';
+    s.cash += b.book * 0.62;
+    s.biz.splice(idx, 1);
+    return null;
+  }
+  function hireManager(s, idx) {
+    var b = s.biz[idx]; if (!b) return 'مفيش مشروع';
+    if (s.level < 4) return 'المدير بيفتح من المستوى 4';
+    if (b.manager) return 'عنده مدير خلاص';
+    var cost = BIZ.filter(function (x) { return x.id === b.type; })[0].profit * 2;
+    if (s.cash < cost) return 'الكاش مش كفاية';
+    s.cash -= cost; b.manager = true;
+    return null;
+  }
+  function buyProperty(s, typeId) {
+    var type = PROPERTY_TYPES.filter(function (x) { return x.id === typeId; })[0];
+    if (!type) return 'مش موجود';
+    if (s.level < 5) return 'العقارات بتفتح من المستوى 5';
+    var down = type.price * 0.25;
+    if (s.cash < down) return 'محتاج ' + fmt(down) + ' ج مقدم على الأقل';
+    s.cash -= down;
+    s.props.push({ type: typeId, price: type.price, rent: type.rent, mortgage: type.price - down, rented: true, months: 0 });
+    return null;
+  }
+  function sellProperty(s, idx) {
+    var p = s.props[idx]; if (!p) return 'مفيش عقار';
+    s.cash += p.price - p.mortgage;
+    s.props.splice(idx, 1);
+    return null;
+  }
+  function investStartup(s, amount) {
+    if (s.level < 5) return 'الاستثمار في الشركات بيفتح من المستوى 5';
+    if (!(amount >= 20000)) return 'الحد الأدنى 20,000 ج';
+    if (amount > s.cash) return 'الكاش مش كفاية';
+    s.cash -= amount;
+    s.startups.push({ amount: amount, endMonth: s.month + ri(s, 12, 30), roll: rnd(s) });
+    return null;
+  }
+  function loanMax(s) {
+    return Math.max(0, Math.floor((netWorth(s) * 0.3 + jobSalary(s) * 3) / 5000) * 5000);
+  }
+  function takeLoan(s, amount) {
+    if (s.level < 2) return 'القروض بتفتح من المستوى 2';
+    if (!(amount > 0)) return 'مبلغ مش صحيح';
+    if (amount > loanMax(s)) return 'أقصى مبلغ تقدر تقترضه ' + fmt(loanMax(s)) + ' ج';
+    s.cash += amount; s.loan.principal += amount;
+    return null;
+  }
+  function repayLoan(s, amount) {
+    amount = Math.min(amount, s.loan.principal, s.cash);
+    if (!(amount > 0)) return 'مبلغ مش صحيح';
+    s.cash -= amount; s.loan.principal -= amount;
+    return null;
+  }
+
+  // ---------- دورة الشهر ----------
+  function endMonth(s) {
+    if (s.gameOver || s.won) return null;
+    if (s.pending.length) return s.report;
+    s.month++;
+    var rep = {
+      month: s.month, label: monthLabel(s), age: s.age,
+      income: [], expense: [], market: [], biz: [], events: [], notes: [],
+      before: { cash: s.cash, nw: netWorth(s) }, regimetxt: s.regime
+    };
+    updateInflation(s, rep);
+    doJob(s, rep);
+    var side = sideIncome(s);
+    if (side > 0) { s.cash += side; s.stats.earned += side; rep.income.push({ k: 'شغل جانبي', v: side }); }
+    doBiz(s, rep);
+    doInvestments(s, rep);
+    doExpenses(s, rep);
+    updateMarket(s, rep);
+    doLife(s, rep);
+    s.stats.months++;
+    if (s.month % 12 === 0) s.age++;
+    s.pending = pickEvents(s, rep);
+    s.report = rep;
+    if (!s.pending.length) finishMonth(s, rep);
+    return rep;
+  }
+
+  function updateInflation(s, rep) {
+    var d = DIFFS[s.diff];
+    var shock = chance(s, d.inflShock) ? (0.02 + rnd(s) * 0.03) : 0;
+    var rate = clamp(d.infl + gauss(s) * d.inflVol + shock, -0.02, 0.6);
+    if (shock > 0) { s.inflRate = rate; rep.notes.push('موجة غلا: التضخم قفز لـ ' + pct(rate) + ' في السنة.'); }
+    else s.inflRate = s.inflRate * 0.85 + rate * 0.15;
+    var step = s.inflRate / 12;
+    s.infl *= (1 + step);
+    s.livingNow *= (1 + step);
+    rep.infl = s.inflRate;
+  }
+
+  function doJob(s, rep) {
+    var d = DIFFS[s.diff];
+    var mult = s.work === 'grind' ? 1.25 : s.work === 'slack' ? 0.85 : 1;
+    var note = s.work === 'grind' ? ' (أوفر تايم)' : s.work === 'slack' ? ' (قصّرت)' : '';
+    if (s.energy < 18 && s.work === 'grind') { mult = 0.95; rep.notes.push('كنت مرهق، الأوفر تايم مطلعش فلوسه.'); }
+    var pay = jobSalary(s) * mult;
+    s.cash += pay; s.stats.earned += pay;
+    rep.income.push({ k: 'المرتب' + note, v: pay });
+    s.job.exp += s.work === 'grind' ? 8 : s.work === 'normal' ? 4.5 : 1.5;
+    var perfGain = s.work === 'grind' ? 4 : s.work === 'normal' ? 1.2 : -3;
+    s.job.perf = clamp(s.job.perf + perfGain + (s.wellbeing > 70 ? 1 : 0), 0, 100);
+
+    // زيادة سنوية (في القيمة الحقيقية، والتضخم بيتعوض لوحده)
+    if (s.month % 12 === 0) {
+      var raise = s.job.perf > 65 ? 0.03 : s.job.perf > 40 ? 0.015 : 0;
+      s.job.base *= (1 + raise);
+      rep.notes.push(raise > 0 ? 'زيادة سنوية: مرتبك زاد ' + pct(raise) + ' فوق التضخم.' : 'السنة عدت من غير زيادة.');
+    }
+
+    // ترقية
+    var nxt = JOBS[s.job.level + 1];
+    var scale = d.salary / 7000;
+    if (nxt && s.job.exp >= nxt.exp && s.job.perf >= 52 && chance(s, 0.6 + (d.promo || 0))) {
+      s.job.level++;
+      var target = nxt.salary * scale;
+      s.job.base = Math.max(s.job.base * 1.08, target);
+      s.job.perf = clamp(s.job.perf - 6, 0, 100);
+      s.stats.promos++;
+      rep.notes.push('🎉 ترقية! بقيت "' + nxt.title + '". مرتبك بقى ' + fmt(jobSalary(s)) + ' ج في الشهر.');
+    }
+  }
+
+  function doBiz(s, rep) {
+    var d = DIFFS[s.diff];
+    for (var i = s.biz.length - 1; i >= 0; i--) {
+      var b = s.biz[i];
+      var type = BIZ.filter(function (x) { return x.id === b.type; })[0];
+      b.months = (b.months || 0) + 1;
+      b.boost = Math.max(0, (b.boost || 0) - 1);
+      var risk = type.risk * d.bizRisk * (b.manager ? 0.6 : 1) *
+        (s.regime === 'crash' ? 1.8 : 1) * (hasPerk(s, 'bizsafe') ? 0.7 : 1) * (s.energy < 25 ? 1.25 : 1);
+      if (chance(s, risk)) {
+        var back = b.book * 0.45;
+        s.cash += back;
+        rep.biz.push({ name: type.name, text: 'المشروع قفل. قدرنا نبيع المعدات ورجع ' + fmt(back) + ' ج.', bad: true });
+        rep.income.push({ k: 'تصفية ' + type.name, v: back });
+        s.biz.splice(i, 1);
+        s.stats.bizLost++;
+        continue;
+      }
+      var p = bizProfit(s, b);
+      s.cash += p; s.stats.earned += p;
+      rep.income.push({ k: 'أرباح ' + type.name + (b.manager ? ' (مدير)' : ''), v: p });
+      b.health = Math.min(1, b.health + 0.08);
+      if (!b.manager) {
+        var drain = hasPerk(s, 'energy') ? 1.4 : 2.2;
+        s.energy -= drain;
+      }
+      // تحذير لو المشروع تعبان
+      if (b.health < 0.9 && !rep.biz.some(function (x) { return x.name === type.name; }))
+        rep.biz.push({ name: type.name, text: 'الأداء نازل شوية. محتاج وقفة.', bad: true });
+    }
+  }
+
+  function doInvestments(s, rep) {
+    var d = DIFFS[s.diff];
+    // فايدة المدخرات
+    var rate = d.saveRate + (hasPerk(s, 'save') ? 0.02 : 0);
+    if (s.savings > 0) {
+      var intr = s.savings * rate / 12;
+      s.savings += intr;
+      rep.income.push({ k: 'فايدة المدخرات', v: intr });
+    }
+    // توزيعات الأسهم
+    var div = 0;
+    STOCKS.forEach(function (st) {
+      div += (s.shares[st.id] || 0) * s.prices[st.id] * st.div * (hasPerk(s, 'market') ? 1.3 : 1);
+    });
+    if (div > 0) { s.cash += div; rep.income.push({ k: 'توزيعات أرباح', v: div }); }
+
+    // عقارات: إيجار + قسط + ارتفاع سعر
+    for (var i = 0; i < s.props.length; i++) {
+      var p = s.props[i];
+      var rent = propRent(s, p);
+      if (rent > 0) { s.cash += rent; rep.income.push({ k: 'إيجار عقار', v: rent }); }
+      var pay = p.mortgage * 0.03;
+      if (p.mortgage > 0) {
+        s.cash -= pay;
+        p.mortgage = Math.max(0, p.mortgage - pay * 0.55);
+        rep.expense.push({ k: 'قسط العقار', v: pay });
+      }
+      var appr = s.inflRate / 12 * 1.05 + gauss(s) * 0.004;
+      p.price *= (1 + appr);
+      p.rent *= (1 + s.inflRate / 12);
+    }
+
+    // شهادات
+    for (var c = s.certs.length - 1; c >= 0; c--) {
+      var cert = s.certs[c];
+      if (s.month >= cert.endMonth) {
+        var out = cert.amount * Math.pow(1 + cert.rate, 1);
+        s.cash += out;
+        rep.income.push({ k: 'شهادة استحقت', v: out });
+        rep.notes.push('شهادتك استحقت: دخل ' + fmt(out) + ' ج.');
+        s.certs.splice(c, 1);
+      }
+    }
+
+    // استثمارات الشركات الناشئة
+    for (var k = s.startups.length - 1; k >= 0; k--) {
+      var x = s.startups[k];
+      if (s.month >= x.endMonth) {
+        var mult = x.roll < 0.55 ? 0 : x.roll < 0.85 ? 1.6 : x.roll < 0.96 ? 4 : 12;
+        var got = x.amount * mult;
+        if (got > 0) { s.cash += got; rep.income.push({ k: 'خروج من استثمار', v: got }); }
+        if (mult >= 4) s.stats.startupWin = (s.stats.startupWin || 0) + 1;
+        rep.notes.push(mult === 0
+          ? '💀 الشركة اللي استثمرت فيها قفلت. ضاع ' + fmt(x.amount) + ' ج.'
+          : '🚀 الاستثمار رجع ' + mult + '× (' + fmt(got) + ' ج)!');
+        s.startups.splice(k, 1);
+      }
+    }
+  }
+
+  function doExpenses(s, rep) {
+    var living = livingCost(s);
+    s.cash -= living; s.stats.spent += living;
+    rep.expense.push({ k: 'مصاريف المعيشة', v: living });
+    var fam = familyCost(s);
+    if (fam > 0) { s.cash -= fam; s.stats.spent += fam; rep.expense.push({ k: 'مصاريف البيت', v: fam }); }
+    if (s.loan.principal > 0) {
+      var pay = s.loan.principal * (s.loan.rate / 12 + 0.02);
+      s.cash -= pay;
+      s.loan.principal = Math.max(0, s.loan.principal - pay * 0.4);
+      rep.expense.push({ k: 'قسط القرض', v: pay });
+    }
+    // تغطية العجز: مدخرات، وبعدين بيع اضطراري بخسارة، وبعدين دين
+    if (s.cash < 0) {
+      if (s.savings > 0) {
+        var take = Math.min(s.savings, -s.cash);
+        s.savings -= take; s.cash += take;
+        rep.notes.push('سحبت ' + fmt(take) + ' ج من المدخرات عشان تغطي الشهر.');
+      }
+      if (s.cash < 0) {
+        var sold = 0;
+        STOCKS.forEach(function (st) {
+          if (s.cash >= 0) return;
+          var have = s.shares[st.id] || 0;
+          if (have <= 0) return;
+          var need = -s.cash;
+          var val = have * s.prices[st.id] * 0.94;
+          var q = val <= need ? have : Math.ceil(need / (s.prices[st.id] * 0.94));
+          q = Math.min(q, have);
+          s.cash += q * s.prices[st.id] * 0.94;
+          s.shares[st.id] -= q;
+          sold += q * s.prices[st.id] * 0.94;
+        });
+        if (sold > 0) rep.notes.push('⚠️ بعت أسهم بخسارة (' + fmt(sold) + ' ج) عشان تغطي مصاريف الشهر.');
+      }
+      if (s.cash < 0 && s.biz.length) {
+        var b = s.biz.pop();
+        var type = BIZ.filter(function (x) { return x.id === b.type; })[0];
+        s.cash += b.book * 0.5;
+        s.stats.bizLost++;
+        rep.notes.push('⚠️ اضطررت تبيع "' + type.name + '" بنص تمنه عشان تغطي العجز.');
+      }
+      if (s.cash < 0) {
+        var gap = -s.cash;
+        s.loan.principal += gap; s.cash = 0;
+        rep.notes.push('⚠️ عجز ' + fmt(gap) + ' ج، اتسجل عليك دين بفايدة.');
+      }
+    }
+  }
+
+  function updateMarket(s, rep) {
+    var d = DIFFS[s.diff];
+    s.regimeLeft--;
+    if (s.regimeLeft <= 0) {
+      var r = rnd(s);
+      if (s.regime === 'crash') s.regime = 'bull';
+      else if (s.regime === 'bull') s.regime = r < 0.55 ? 'flat' : 'bear';
+      else if (s.regime === 'bear') s.regime = r < 0.4 ? 'bull' : 'flat';
+      else s.regime = r < 0.45 ? 'bull' : r < 0.75 ? 'flat' : 'bear';
+      s.regimeLeft = ri(s, 6, 16);
+      rep.notes.push(s.regime === 'bull' ? '📈 السوق دخل موجة صعود.'
+        : s.regime === 'bear' ? '📉 السوق بقى هادي للأرض.'
+          : '➖ السوق ماشي بالعرض.');
+    }
+    var regimeMul = s.regime === 'bull' ? 1.4 : s.regime === 'bear' ? -1.3 : 0.7;
+    STOCKS.forEach(function (st) {
+      var drift = st.drift * d.stockDrift * (hasPerk(s, 'market') ? 1.35 : 1);
+      var vol = st.vol * d.stockVol;
+      var r = drift * regimeMul + vol * gauss(s);
+      if (chance(s, 0.012 * d.crisis * 6)) r -= 0.10 + d.crisisHit * 0.12;
+      s.prices[st.id] = Math.max(5, s.prices[st.id] * (1 + r));
+      s.hist[st.id].push(s.prices[st.id]);
+      if (s.hist[st.id].length > 60) s.hist[st.id].shift();
+      rep.market.push({ id: st.id, name: st.name, change: r, price: s.prices[st.id] });
+    });
+    var idx = rep.market.reduce(function (a, m) { return a + m.change; }, 0) / rep.market.length;
+    rep.marketIndex = idx;
+  }
+
+  function doLife(s, rep) {
+    var inc = 0, exp = 0;
+    rep.income.forEach(function (x) { inc += x.v; });
+    rep.expense.forEach(function (x) { exp += x.v; });
+    rep.net = inc - exp;
+    var drain = s.work === 'grind' ? 18 : s.work === 'slack' ? -6 : 8;
+    if (hasPerk(s, 'energy')) drain *= 0.65;
+    s.energy = clamp(s.energy - drain + 4, 0, 100);
+    var wb = s.work === 'grind' ? -5 : s.work === 'slack' ? 4 : 0;
+    wb += rep.net < 0 ? -2 : 1;
+    if (hasPerk(s, 'calm')) wb += 3;
+    s.wellbeing = clamp(s.wellbeing + wb, 0, 100);
+    if (s.wellbeing < 18 || s.energy < 10) {
+      s.energy = Math.max(s.energy, 45);
+      s.wellbeing = Math.min(100, s.wellbeing + 12);
+      s.job.perf = clamp(s.job.perf - 6, 0, 100);
+      rep.notes.push('😮‍💨 كنت على وشك الانهيار، خدت الشهر أهدى. أداءك في الشغل اتأثر.');
+    }
+    s.skill += s.work === 'slack' ? 1.1 : 0.6;
+    s.skill = Math.min(100, s.skill);
+  }
+
+  function pickEvents(s, rep) {
+    var d = DIFFS[s.diff];
+    var out = [];
+    var count = chance(s, 0.62) ? 1 : 0;
+    if (chance(s, 0.18)) count++;
+    if (count === 0) return out;
+    var pool = EVENTS.filter(function (e) { return !e.when || e.when(s); });
+    for (var i = 0; i < count && pool.length; i++) {
+      var total = pool.reduce(function (a, e) {
+        var w = e.w || 1;
+        if (e.good) w *= d.eventBad ? (1 / d.eventBad) : 1;
+        else w *= d.eventBad;
+        return a + w;
+      }, 0);
+      var r = rnd(s) * total, acc = 0, chosen = pool[0];
+      for (var j = 0; j < pool.length; j++) {
+        var w2 = pool[j].w || 1;
+        if (pool[j].good) w2 *= (1 / d.eventBad); else w2 *= d.eventBad;
+        acc += w2;
+        if (r <= acc) { chosen = pool[j]; break; }
+      }
+      if (out.indexOf(chosen.id) < 0) out.push(chosen.id);
+      pool = pool.filter(function (e) { return e !== chosen; });
+    }
+    return out;
+  }
+
+  function resolveEvent(s, idx, choiceIdx) {
+    var ev = pendingEvents(s)[idx];
+    if (!ev) return null;
+    var opt = ev.options[choiceIdx] || ev.options[0];
+    var text = opt.run ? opt.run(s) : (opt.text || '');
+    s.pending.splice(idx, 1);
+    s.stats.events++;
+    if (s.report) s.report.events.push({ title: ev.title, icon: ev.icon, choice: opt.label, text: text, good: !!ev.good });
+    return text;
+  }
+
+  function pendingEvents(s) {
+    return (s.pending || []).map(function (id) {
+      return EVENTS.filter(function (e) { return e.id === id; })[0];
+    }).filter(Boolean);
+  }
+
+  function finishMonth(s, rep) {
+    rep = rep || s.report || { month: s.month, income: [], expense: [], market: [], biz: [], events: [], notes: [] };
+    var nw = netWorth(s);
+    // مستوى جديد
+    var lv = levelFor(s);
+    if (lv > s.level) {
+      s.level = lv;
+      var info = LEVELS.filter(function (x) { return x.lv === lv; })[0];
+      rep.notes.push('⬆️ وصلت المستوى ' + lv + ': "' + info.name + '" — فتحت حاجات جديدة!');
+      rep.levelUp = lv;
+      var owned = s.perks;
+      var avail = PERKS.filter(function (p) { return owned.indexOf(p.id) < 0; });
+      var offer = [];
+      for (var i = 0; i < 3 && avail.length; i++) {
+        var k = Math.floor(rnd(s) * avail.length);
+        offer.push(avail[k].id); avail.splice(k, 1);
+      }
+      s.perkOffer = offer;
+    }
+    // إنجازات
+    ACHIEVEMENTS.forEach(function (a) {
+      if (s.achievements.indexOf(a.id) < 0 && a.check(s)) {
+        s.achievements.push(a.id);
+        rep.notes.push('🏆 إنجاز: ' + a.name + ' — ' + a.desc);
+        rep.achievement = a.name;
+      }
+    });
+    // حالة التحدي
+    var cs = challengeStatus(s);
+    if (cs.state === 'won' && !s.won) { s.won = true; s.ended = { state: cs.state, text: cs.text }; rep.notes.push('🎯 خلصت التحدي: ' + cs.text); }
+    if (cs.state === 'lost' && !s.gameOver) { s.gameOver = true; s.ended = { state: cs.state, text: cs.text }; rep.notes.push('💔 ' + cs.text); }
+    if (nw < -50000) { s.gameOver = true; s.ended = { state: 'lost', text: 'أفلسنت. الدين أكبر من أي حاجة تملكها.' }; }
+    s.stats.best = Math.max(s.stats.best, nw);
+    rep.after = { cash: s.cash, nw: nw };
+    rep.delta = nw - (rep.before ? rep.before.nw : nw);
+    s.history.push(nw);
+    if (s.history.length > 240) s.history.shift();
+    s.report = rep;
+    s.pending = [];
+    rollQuick(s);
+    s.quickUsed = false;
+    return rep;
+  }
+
+  function choosePerk(s, id) {
+    if (!s.perkOffer || s.perkOffer.indexOf(id) < 0) return 'مش متاح';
+    s.perks.push(id);
+    s.perkOffer = null;
+    return null;
+  }
+
+  // ---------- فرص سريعة ----------
+  function rollQuick(s) {
+    var pool = QUICKS.filter(function (q) { return !q.when || q.when(s); });
+    var picks = [];
+    var copy = pool.slice();
+    for (var i = 0; i < 3 && copy.length; i++) {
+      picks.push(copy.splice(Math.floor(rnd(s) * copy.length), 1)[0].id);
+    }
+    s.quick = picks;
+  }
+  function quickList(s) {
+    return (s.quick || []).map(function (id) {
+      return QUICKS.filter(function (q) { return q.id === id; })[0];
+    }).filter(Boolean);
+  }
+  function acceptQuick(s, idx) {
+    var q = quickList(s)[idx];
+    if (!q) return 'مفيش';
+    if (s.quickUsed) return 'خدت فرصة الشهر ده خلاص';
+    if (q.cost && q.cost > s.cash) return 'الكاش مش كفاية';
+    if (q.cost) s.cash -= q.cost;
+    var msg = q.run(s) || q.result || 'تم';
+    s.quickUsed = true;
+    return msg;
+  }
+
+  // ---------- أنواع العقارات ----------
+  var PROPERTY_TYPES = [
+    { id: 'flat', name: 'شقة صغيرة', icon: '🏢', price: 700000, rent: 4500 },
+    { id: 'shop', name: 'محل تجاري', icon: '🏪', price: 1400000, rent: 11000 },
+    { id: 'villa', name: 'فيلا', icon: '🏡', price: 3500000, rent: 24000 }
+  ];
+
+  // ---------- الفرص السريعة ----------
+  var QUICKS = [
+    { id: 'overtime', icon: '🌙', title: 'أوفر تايم الليلة', desc: '+فلوس كاش، بس هتتعب.', run: function (s) { var v = ri(s, 900, 1900); s.cash += v; s.energy = clamp(s.energy - 12, 0, 100); return 'دخل ' + fmt(v) + ' ج، وطاقتك نزلت.'; } },
+    { id: 'tutoring', icon: '📖', title: 'درس خصوصي لطالب', desc: '+600 ج وطاقتك تنزل شوية.', run: function (s) { s.cash += 600; s.energy = clamp(s.energy - 6, 0, 100); s.skill += 1; return 'دخل 600 ج.'; } },
+    { id: 'course', icon: '🎓', title: 'كورس أونلاين', desc: '-1,800 ج، ومهارتك تزيد.', cost: 1800, run: function (s) { s.skill = Math.min(100, s.skill + 6); return 'مهارتك زادت 6 نقاط.'; } },
+    { id: 'sell_stuff', icon: '📱', title: 'تبيع حاجات مش محتاجها', desc: '+2,500 ج كاش.', run: function (s) { s.cash += 2500; s.wellbeing = clamp(s.wellbeing - 2, 0, 100); return 'دخل 2,500 ج.'; } },
+    { id: 'freelance', icon: '💻', title: 'شغل فريلانس لعميل', desc: '+1,500 ج ومهارة أكتر.', run: function (s) { s.cash += 1500; s.energy = clamp(s.energy - 8, 0, 100); s.skill = Math.min(100, s.skill + 2); return 'دخل 1,500 ج.'; } },
+    { id: 'read', icon: '📕', title: 'اقرأ عن الاستثمار', desc: 'مهارة وراحة نفسية.', run: function (s) { s.skill = Math.min(100, s.skill + 2); s.wellbeing = clamp(s.wellbeing + 3, 0, 100); return 'اتعلمت حاجة جديدة.'; } },
+    { id: 'sleep', icon: '😴', title: 'تنام بدري الشهر ده', desc: 'طاقة وراحة نفسية.', run: function (s) { s.energy = clamp(s.energy + 18, 0, 100); s.wellbeing = clamp(s.wellbeing + 5, 0, 100); return 'ارتاحت.'; } },
+    { id: 'friend_loan', icon: '🤝', title: 'قرض صغير من صاحبك', desc: '+3,000 ج، بس هيتسجل دين.', run: function (s) { s.cash += 3000; s.loan.principal += 3300; return 'دخل 3,000 ج وعليك 3,300 ج.'; } },
+    { id: 'budget', icon: '🧾', title: 'راجع مصاريفك', desc: 'مصاريفك تقل 2%.', run: function (s) { s.livingNow *= 0.98; return 'وفّرت شوية من المصاريف.'; } },
+    { id: 'gym', icon: '🏋️', title: 'اشترك في الجيم', desc: '-800 ج، طاقة وراحة.', cost: 800, run: function (s) { s.energy = clamp(s.energy + 12, 0, 100); s.wellbeing = clamp(s.wellbeing + 6, 0, 100); return 'جسمك وراحتك أحسن.'; } },
+    { id: 'learn', icon: '🧠', title: 'اتعلم مهارة جديدة', desc: 'مهارة +4.', run: function (s) { s.skill = Math.min(100, s.skill + 4); return 'مهارتك زادت.'; } },
+    { id: 'help', icon: '❤️', title: 'ساعد حد محتاج', desc: 'راحة نفسية أكتر.', run: function (s) { s.wellbeing = clamp(s.wellbeing + 8, 0, 100); return 'حسيت إنك عملت حاجة كويسة.'; } }
+  ];
+
+  // ---------- الأحداث ----------
+  var EVENTS = [
+    {
+      id: 'job_offer', icon: '💼', title: 'عرض شغل من شركة تانية', w: 5, when: function (s) { return s.month > 4 && s.job.level < 7; },
+      text: 'شركة تانية شافت الـ CV بتاعك وعايزينك. المرتب أعلى، بس الشغل هيكون أضغط.',
+      options: [
+        { label: 'اقبل على طول', run: function (s) { s.job.salary *= 1.2; s.job.perf = clamp(s.job.perf - 8, 0, 100); s.energy = clamp(s.energy - 10, 0, 100); return 'قبلت. مرتبك زاد 20%، بس الشغل بقى متعب أكتر.'; } },
+        { label: 'فاوض على المرتب', run: function (s) { if (chance(s, 0.55)) { s.job.salary *= 1.12; return 'فاوضت وقبلوا. مرتبك زاد 12%.'; } s.job.perf = clamp(s.job.perf - 3, 0, 100); return 'فاوضت ورفضوا، وحسّيت إن ده أثر عليك شوية.'; } },
+        { label: 'ارفض، مكاني مستقر', run: function (s) { s.job.perf = clamp(s.job.perf + 6, 0, 100); s.wellbeing = clamp(s.wellbeing + 4, 0, 100); return 'رفضت. مديرك حسّ بالولاء، وأداءك بقى أحسن.'; } }
+      ]
+    },
+    {
+      id: 'crash', icon: '📉', title: 'السوق وقع', w: 4, when: function (s) { return portfolioValue(s) > 20000; },
+      text: 'البورصة نزلت جامد الشهر ده. محفظتك خسرت. إيه رأيك؟',
+      options: [
+        { label: 'اشتري أكتر وانا نازل', run: function (s) { var budget = s.cash * 0.3; STOCKS.forEach(function (st) { if (budget > 0 && s.prices[st.id]) { var sh = Math.floor(budget / 5 / s.prices[st.id]); if (sh > 0) { s.cash -= sh * s.prices[st.id]; s.shares[st.id] += sh; } } }); return 'اشتريت على النزول. لو السوق رجع هتكسب كتير، ولو نزل أكتر هتزعل.'; } },
+        { label: 'امسك وملامسش حاجة', run: function (s) { s.wellbeing = clamp(s.wellbeing - 4, 0, 100); return 'ماسك. أعصابك اتأثرت شوية بس محفظتك زي ما هي.'; } },
+        { label: 'بيع نص المحفظة', run: function (s) { STOCKS.forEach(function (st) { var half = Math.floor((s.shares[st.id] || 0) / 2); if (half > 0) { s.cash += half * s.prices[st.id]; s.shares[st.id] -= half; } }); return 'بعت نص المحفظة وحولت جزء للكاش.'; } }
+      ]
+    },
+    {
+      id: 'scam', icon: '🎭', title: '"استثمار مضمون 40% شهري"', w: 4,
+      text: 'واحد على فيسبوك بيقول عندك فرصة استثمار مضمون 40% في الشهر، ومفيش خسارة أبدًا.',
+      options: [
+        { label: 'ادخل بـ 10,000 ج', run: function (s) { var v = Math.min(10000, s.cash); s.cash -= v; s.wellbeing = clamp(s.wellbeing - 10, 0, 100); return 'بعد أسبوع اختفى. ضاع ' + fmt(v) + ' ج. الدرس: أي حاجة "مضمونة" في السوق مش حقيقية.'; } },
+        { label: 'ارفض، ده نصب', run: function (s) { s.wellbeing = clamp(s.wellbeing + 3, 0, 100); return 'رفضت. عقل سليم.'; } }
+      ]
+    },
+    {
+      id: 'boss_praise', icon: '👏', title: 'مديرك لاحظ شغلك', w: 5, good: true,
+      text: 'مديرك قال قدام الكل إن شغلك أحسن واحد في الفريق.',
+      options: [
+        { label: 'اطلب مكافأة', run: function (s) { var v = jobSalary(s) * 0.5; s.cash += v; s.job.perf = clamp(s.job.perf + 4, 0, 100); return 'خدت مكافأة ' + fmt(v) + ' ج.'; } },
+        { label: 'اقعد في حالك', run: function (s) { s.job.perf = clamp(s.job.perf + 10, 0, 100); return 'أداءك بقى أقوى، والترقية بقت أقرب.'; } }
+      ]
+    },
+    {
+      id: 'car_break', icon: '🔧', title: 'العربية عطلت', w: 3, when: function (s) { return s.month > 6; },
+      text: 'العربية بقت بتستهلك أكتر وسمعت صوت غريب. الميكانيكي قال محتاجة صيانة.',
+      options: [
+        { label: 'صلّحها (3,500 ج)', run: function (s) { var v = Math.min(3500, s.cash); s.cash -= v; s.wellbeing = clamp(s.wellbeing + 2, 0, 100); return 'دفعت ' + fmt(v) + ' ج، ومشيت مرتاح.'; } },
+        { label: 'استحمل وخلص الشهر', run: function (s) { s.energy = clamp(s.energy - 10, 0, 100); s.wellbeing = clamp(s.wellbeing - 6, 0, 100); return 'قعدت مواصلات واتعبت، بس الفلوس فضلت في جيبك.'; } }
+      ]
+    },
+    {
+      id: 'family_need', icon: '🏠', title: 'مصاريف في البيت', w: 4,
+      text: 'البيت محتاج مصاريف زيادة الشهر ده. حد من أهلك طلب منك مساعدة.',
+      options: [
+        { label: 'ساعدهم (4,000 ج)', run: function (s) { var v = Math.min(4000, s.cash); s.cash -= v; s.wellbeing = clamp(s.wellbeing + 6, 0, 100); return 'دفعت ' + fmt(v) + ' ج. راحتك النفسية أحسن.'; } },
+        { label: 'قول مش قادر', run: function (s) { s.wellbeing = clamp(s.wellbeing - 9, 0, 100); return 'الفلوس فضلت، بس نفسيتك تعبت.'; } }
+      ]
+    },
+    {
+      id: 'course_offer', icon: '🎓', title: 'كورس هيفتحلك باب', w: 4,
+      text: 'في كورس محترم في مجالك، سعره 2,500 ج. ناس بتقول بيجيب شغل أحسن.',
+      options: [
+        { label: 'ادفعه (2,500 ج)', cost: 2500, run: function (s) { s.cash -= 2500; s.skill = Math.min(100, s.skill + 8); s.job.exp += 6; return 'مهارتك زادت 8 نقاط وخبرتك زادت.'; } },
+        { label: 'مش وقته', run: function (s) { return 'سيبتها، وكمّلت زي ما انت.'; } }
+      ]
+    },
+    {
+      id: 'biz_competitor', icon: '⚔️', title: 'منافس فتح جنبك', w: 4, when: function (s) { return s.biz.length > 0; },
+      text: 'واحد فتح مشروع زي مشروعك على بعد شارعين، وأسعاره أرخص.',
+      options: [
+        { label: 'اعمل عرض وماركتنج (5,000 ج)', run: function (s) { var v = Math.min(5000, s.cash); s.cash -= v; s.biz.forEach(function (b) { b.boost = 3; }); return 'دفعت ' + fmt(v) + ' ج على الدعاية، ومشاريعك هتشتغل أحسن 3 شهور.'; } },
+        { label: 'سيب السوق يحكم', run: function (s) { s.biz.forEach(function (b) { b.health = Math.max(0.7, b.health - 0.18); }); return 'أرباحك نزلت شوية.'; } }
+      ]
+    },
+    {
+      id: 'biz_theft', icon: '🕵️', title: 'حاجة غريبة في المشروع', w: 3, when: function (s) { return s.biz.length > 0; },
+      text: 'المخزون مش مطابق. في حد بياخد حاجات من غير ما يقول.',
+      options: [
+        { label: 'ركّب كاميرات وراجع الحسابات (2,500 ج)', run: function (s) { var v = Math.min(2500, s.cash); s.cash -= v; s.biz.forEach(function (b) { b.health = 1; }); return 'ظبطت الموضوع، والأرباح رجعت طبيعية.'; } },
+        { label: 'مش فاضي، سيبها', run: function (s) { var loss = s.biz.reduce(function (a, b) { return a + b.book * 0.05; }, 0); s.cash -= Math.min(loss, s.cash); s.biz.forEach(function (b) { b.health = Math.max(0.7, b.health - 0.1); }); return 'خسرت حوالي ' + fmt(loss) + ' ج.'; } }
+      ]
+    },
+    {
+      id: 'biz_ads', icon: '📣', title: 'فرصة إعلان كبير', w: 3, when: function (s) { return s.biz.length > 0 && s.cash > 6000; },
+      text: 'صفحة كبيرة عرضت عليك إعلان لمشروعك لمدة شهر.',
+      options: [
+        { label: 'ادفع 6,000 ج', cost: 6000, run: function (s) { s.cash -= 6000; s.biz.forEach(function (b) { b.boost = 4; }); return 'الإعلان جاب زباين. مشاريعك هتزيد أرباحها 25% لمدة 4 شهور.'; } },
+        { label: 'مش محتاجها', run: function (s) { return 'سيبتها.'; } }
+      ]
+    },
+    {
+      id: 'gulf_offer', icon: '✈️', title: 'فرصة شغل في الخليج', w: 2, when: function (s) { return s.month > 12 && s.job.level >= 2; },
+      text: 'شركة في الخليج عايزة حد بخبرتك. المرتب أعلى بكتير، بس مصاريفك هناك هتزيد وهتكون بعيد عن أهلك.',
+      options: [
+        { label: 'اسافر', run: function (s) { s.job.salary *= 1.9; s.livingNow *= 1.4; s.wellbeing = clamp(s.wellbeing - 10, 0, 100); return 'سافرت. مرتبك اتضاعف تقريبًا، بس المصاريف والوحدة زادوا.'; } },
+        { label: 'افضل في مصر', run: function (s) { s.wellbeing = clamp(s.wellbeing + 4, 0, 100); return 'فضلت. قريب من أهلك وراحتك أحسن.'; } }
+      ]
+    },
+    {
+      id: 'friend_startup', icon: '🚀', title: 'صاحبك عايز شريك', w: 3, when: function (s) { return s.level >= 5 && s.cash > 30000; },
+      text: 'صاحبك شغال على شركة ناشئة وبيقول محتاج 30,000 ج مقابل نسبة. مفيش ضمان.',
+      options: [
+        { label: 'ادخل معاه (30,000 ج)', cost: 30000, run: function (s) { s.cash -= 30000; s.startups.push({ amount: 30000, endMonth: s.month + ri(s, 12, 30), roll: rnd(s) }); return 'دفعت 30,000 ج. النتيجة هتظهر بعد سنة أو أكتر.'; } },
+        { label: 'ارفض، مش مضمون', run: function (s) { return 'رفضت. الفلوس فضلت في جيبك.'; } }
+      ]
+    },
+    {
+      id: 'tax', icon: '🧾', title: 'مصلحة الضرايب', w: 3, when: function (s) { return s.biz.length > 0 && s.month > 18; },
+      text: 'جالك إخطار بمراجعة ضريبية على مشاريعك.',
+      options: [
+        { label: 'ادفع على طول', run: function (s) { var v = bizValue(s) * 0.04; s.cash -= Math.min(v, s.cash); return 'دفعت ' + fmt(v) + ' ج ومشي الحال.'; } },
+        { label: 'حاول تتأجل', run: function (s) { if (chance(s, 0.5)) return 'عرفت تأجلها من غير غرامة.'; var v = bizValue(s) * 0.09; s.cash -= Math.min(v, s.cash); s.wellbeing = clamp(s.wellbeing - 5, 0, 100); return 'اتأخرت ودفعت ' + fmt(v) + ' ج غرامة.'; } }
+      ]
+    },
+    {
+      id: 'sick', icon: '🤒', title: 'اتعبت', w: 3,
+      text: 'جسمك قال كفاية. محتاج تاخد بالك من نفسك.',
+      options: [
+        { label: 'روح لدكتور (2,000 ج)', run: function (s) { var v = Math.min(2000, s.cash); s.cash -= v; s.energy = clamp(s.energy + 10, 0, 100); s.wellbeing = clamp(s.wellbeing + 6, 0, 100); return 'دفعت ' + fmt(v) + ' ج وبقيت أحسن.'; } },
+        { label: 'استحمل، الشغل مبيستناش', run: function (s) { s.energy = clamp(s.energy - 22, 0, 100); s.wellbeing = clamp(s.wellbeing - 10, 0, 100); s.job.perf = clamp(s.job.perf - 5, 0, 100); return 'كمّلت وانت تعبان. طاقتك نزلت.'; } }
+      ]
+    },
+    {
+      id: 'wedding', icon: '💍', title: 'فرح في العيلة', w: 3,
+      text: 'فرح ابن خالتك الشهر ده، والعزومة والهدية مش رخيصة.',
+      options: [
+        { label: 'روح وادفع (3,000 ج)', run: function (s) { var v = Math.min(3000, s.cash); s.cash -= v; s.wellbeing = clamp(s.wellbeing + 6, 0, 100); return 'دفعت ' + fmt(v) + ' ج، وفرحت معاهم.'; } },
+        { label: 'اعتذر ومتروحش', run: function (s) { s.wellbeing = clamp(s.wellbeing - 7, 0, 100); return 'قعدت في البيت، وحسيت إنك قصرت.'; } }
+      ]
+    },
+    {
+      id: 'cheap_rent', icon: '🔑', title: 'مكان أرخص', w: 2, when: function (s) { return s.month > 6; },
+      text: 'لقيت مكان أرخص بس بعيد شوية. تقدر تنقل؟',
+      options: [
+        { label: 'انقل ووفّر', run: function (s) { s.livingNow *= 0.9; s.energy = clamp(s.energy - 6, 0, 100); s.wellbeing = clamp(s.wellbeing - 4, 0, 100); return 'مصاريفك الشهرية نزلت 10%، بس المشوار بقى أطول.'; } },
+        { label: 'لا، مرتاح مكاني', run: function (s) { s.wellbeing = clamp(s.wellbeing + 3, 0, 100); return 'قعدت. راحتك أهم.'; } }
+      ]
+    },
+    {
+      id: 'bank_offer', icon: '🏦', title: 'البنك عرض عليك قرض', w: 3, when: function (s) { return s.level >= 2 && s.loan.principal < 50000; },
+      text: 'البنك قالك تقدر تقترض 50,000 ج بفايدة سنوية عالية.',
+      options: [
+        { label: 'خد القرض', run: function (s) { s.cash += 50000; s.loan.principal += 50000; return 'خدت 50,000 ج، واتسجل عليك قرض بفايدة.'; } },
+        { label: 'لا شكرًا', run: function (s) { return 'رفضت. مفيش ديون جديدة.'; } }
+      ]
+    },
+    {
+      id: 'inflation_wave', icon: '🔥', title: 'موجة غلا', w: 4,
+      text: 'الأسعار طلعت فجأة الشهر ده. الأكل والمواصلات كلها زادت.',
+      options: [
+        { label: 'اشترى مؤن تكفي (4,000 ج)', run: function (s) { var v = Math.min(4000, s.cash); s.cash -= v; s.livingNow *= 0.97; return 'خزنت حاجات، ومصاريفك هتقل شوية الشهور الجاية.'; } },
+        { label: 'استحمل الغلا', run: function (s) { s.livingNow *= 1.04; s.wellbeing = clamp(s.wellbeing - 5, 0, 100); return 'مصاريفك زادت 4%.'; } }
+      ]
+    },
+    {
+      id: 'mentor', icon: '🧔', title: 'واحد قديم في السوق', w: 3, when: function (s) { return s.month > 8; },
+      text: 'واحد شغال في السوق من 20 سنة عرض يقعد معاك ويشرحلك.',
+      options: [
+        { label: 'اقعد معاه', run: function (s) { s.skill = Math.min(100, s.skill + 10); s.job.exp += 8; s.energy = clamp(s.energy - 4, 0, 100); return 'اتعلمت حاجات مكنتش تعرفها. مهارتك +10.'; } },
+        { label: 'مش فاضي', run: function (s) { return 'سيبتها.'; } }
+      ]
+    },
+    {
+      id: 'gadget', icon: '📱', title: 'تليفونك باظ', w: 3,
+      text: 'شاشة تليفونك اتكسرت ومحتاجة تتغير.',
+      options: [
+        { label: 'غيّر التليفون (8,000 ج)', run: function (s) { var v = Math.min(8000, s.cash); s.cash -= v; s.wellbeing = clamp(s.wellbeing + 9, 0, 100); s.skill = Math.min(100, s.skill + 1); return 'دفعت ' + fmt(v) + ' ج. مبسوط بتليفونك الجديد.'; } },
+        { label: 'صلّح الشاشة بس (1,500 ج)', run: function (s) { var v = Math.min(1500, s.cash); s.cash -= v; return 'دفعت ' + fmt(v) + ' ج ومشي الحال.'; } }
+      ]
+    },
+    {
+      id: 'crypto_tip', icon: '🎲', title: 'نصيحة من صاحبك', w: 3, when: function (s) { return s.month > 10; },
+      text: 'صاحبك بيقول في عملة رقمية هتنفجر. الكلام كله كلام ناس، مفيش أي ضمان.',
+      options: [
+        { label: 'ادخل بـ 5,000 ج', run: function (s) { var v = Math.min(5000, s.cash); s.cash -= v; if (chance(s, 0.3)) { s.cash += v * 5; return 'الحظ ضحكلك! رجع ' + fmt(v * 5) + ' ج.'; } return 'العملة نزلت. ضاع ' + fmt(v) + ' ج.'; } },
+        { label: 'لا، مخاطرة كبيرة', run: function (s) { return 'رفضت. فلوسك في جيبك.'; } }
+      ]
+    },
+    {
+      id: 'charity', icon: '❤️', title: 'حد محتاج مساعدة', w: 3,
+      text: 'واحد تعرفه ظروفه بقت صعبة وطلب منك سلفة صغيرة.',
+      options: [
+        { label: 'ساعد بـ 2,000 ج', run: function (s) { var v = Math.min(2000, s.cash); s.cash -= v; s.wellbeing = clamp(s.wellbeing + 8, 0, 100); return 'ساعدته. راحتك النفسية أحسن بكتير.'; } },
+        { label: 'مش قادر', run: function (s) { s.wellbeing = clamp(s.wellbeing - 4, 0, 100); return 'اعتذرت.'; } }
+      ]
+    },
+    {
+      id: 'landlord_raise', icon: '📄', title: 'صاحب العقار رفع الإيجار', w: 3, good: true, when: function (s) { return s.props.length > 0; },
+      text: 'الإيجارات في المنطقة زادت، واللي مستأجر منك عرض يدفع أكتر.',
+      options: [
+        { label: 'وافق على الزيادة', run: function (s) { s.props.forEach(function (p) { p.rent *= 1.12; }); return 'إيجاراتك زادت 12%.'; } },
+        { label: 'سيبها زي ما هي', run: function (s) { s.wellbeing = clamp(s.wellbeing + 2, 0, 100); return 'سيبتها زي ما هي. المستأجر مبسوط.'; } }
+      ]
+    },
+    {
+      id: 'market_boom', icon: '🚀', title: 'السوق طلع جامد', w: 3, good: true, when: function (s) { return portfolioValue(s) > 5000; },
+      text: 'البورصة عملت موجة صعود قوية الشهر ده.',
+      options: [
+        { label: 'استغل الفرصة وبع شوية', run: function (s) { STOCKS.forEach(function (st) { var q = Math.floor((s.shares[st.id] || 0) * 0.3); if (q > 0) { s.cash += q * s.prices[st.id] * 1.06; s.shares[st.id] -= q; } }); return 'بعت جزء على الصعود وحوّلته كاش.'; } },
+        { label: 'اسيبها تنمو', run: function (s) { return 'سبتها. السوق ممكن يكمل طلوع.'; } }
+      ]
+    }
+  ];
+
+  // ---------- الإنجازات ----------
+  var ACHIEVEMENTS = [
+    { id: 'first10k', name: 'أول 10 آلاف', desc: 'جمعت أول 10,000 ج كاش.', check: function (s) { return s.cash >= 10000; } },
+    { id: 'firststock', name: 'أول سهم', desc: 'اشتريت أول سهم في حياتك.', check: function (s) { return STOCKS.some(function (st) { return (s.shares[st.id] || 0) > 0; }); } },
+    { id: 'firstbiz', name: 'أول مشروع', desc: 'فتحت أول مشروع ليك.', check: function (s) { return s.stats.bizStarted >= 1; } },
+    { id: 'biz3', name: 'إمبراطورية صغيرة', desc: '3 مشاريع شغالة في نفس الوقت.', check: function (s) { return s.biz.length >= 3; } },
+    { id: 'promo3', name: 'اترقّيت 3 مرات', desc: '3 ترقيات في الشغل.', check: function (s) { return s.stats.promos >= 3; } },
+    { id: 'cert', name: 'شهادة ادخار', desc: 'حجزت أول شهادة.', check: function (s) { return s.certs.length > 0; } },
+    { id: 'landlord', name: 'ملاك', desc: 'اشتريت أول عقار.', check: function (s) { return s.props.length >= 1; } },
+    { id: 'manager', name: 'شغّال بمدير', desc: 'وظفت مدير لمشروع.', check: function (s) { return s.biz.some(function (b) { return b.manager; }); } },
+    { id: 'startupwin', name: 'المضاعف', desc: 'استثمار رجع 4× أو أكتر.', check: function (s) { return (s.stats.startupWin || 0) > 0; } },
+    { id: 'nw100k', name: '100 ألف', desc: 'صافي ثروتك وصل 100,000 ج.', check: function (s) { return netWorth(s) >= realTarget(s, 100000); } },
+    { id: 'nw500k', name: 'نص مليون', desc: 'صافي ثروتك وصل 500,000 ج.', check: function (s) { return netWorth(s) >= realTarget(s, 500000); } },
+    { id: 'nw1m', name: 'مليونير', desc: 'صافي ثروتك وصل مليون جنيه.', check: function (s) { return netWorth(s) >= realTarget(s, 1000000); } },
+    { id: 'nw5m', name: '5 مليون', desc: 'صافي ثروتك وصل 5 مليون جنيه.', check: function (s) { return netWorth(s) >= realTarget(s, 5000000); } },
+    { id: 'debtfree', name: 'من غير ديون', desc: 'ثروة 100 ألف ومفيش أي دين.', check: function (s) { return netWorth(s) >= realTarget(s, 100000) && s.loan.principal <= 0 && propDebt(s) <= 0; } },
+    { id: 'skill50', name: 'مهارة حقيقية', desc: 'مهارتك وصلت 50.', check: function (s) { return s.skill >= 50; } },
+    { id: 'trader20', name: 'بيشتري ويبيع', desc: '20 عملية في البورصة.', check: function (s) { return s.stats.trades >= 20; } },
+    { id: 'lvl5', name: 'رأس مال', desc: 'وصلت المستوى 5.', check: function (s) { return s.level >= 5; } },
+    { id: 'lvl7', name: 'ثري', desc: 'وصلت المستوى 7.', check: function (s) { return s.level >= 7; } },
+    { id: 'energy', name: 'مرتاح', desc: 'طاقتك 95 وأكتر.', check: function (s) { return s.energy >= 95; } }
+  ];
+
+  // ---------- التحديات ----------
+  var CHALLENGES = [
+    { id: 'free', name: 'الوضع الحر', icon: '♾️', desc: 'مفيش هدف ومفيش وقت. العب زي ما تحب وابنِ ثروتك على مهلك.', limit: 0,
+      goal: 'مفيش نهاية', progress: function (s) { return { cur: netWorth(s), target: 0 }; } },
+    { id: 'first100', name: 'أول 100 ألف', icon: '💵', desc: 'وصل صافي ثروتك لـ 100,000 ج في 3 سنين.', limit: 36,
+      goal: '100,000 ج', progress: function (s) { return { cur: netWorth(s), target: realTarget(s, 100000) }; } },
+    { id: 'million', name: 'المليون', icon: '💰', desc: 'مليون جنيه صافي ثروة في 8 سنين.', limit: 96,
+      goal: '1,000,000 ج', progress: function (s) { return { cur: netWorth(s), target: realTarget(s, 1000000) }; } },
+    { id: 'bizman', name: 'رجل أعمال', icon: '🏢', desc: '3 مشاريع شغالة في نفس الوقت في 6 سنين.', limit: 72,
+      goal: '3 مشاريع', progress: function (s) { return { cur: s.biz.length, target: 3 }; } },
+    { id: 'trader', name: 'مضارب', icon: '📈', desc: 'محفظة أسهم بـ 300,000 ج في 5 سنين.', limit: 60,
+      goal: '300,000 ج في البورصة', progress: function (s) { return { cur: portfolioValue(s), target: realTarget(s, 300000) }; } },
+    { id: 'landlord', name: 'ملاك', icon: '🏘️', desc: 'امتلك عقارين في 7 سنين.', limit: 84,
+      goal: 'عقارين', progress: function (s) { return { cur: s.props.length, target: 2 }; } },
+    { id: 'clean', name: 'من غير ديون', icon: '🕊️', desc: 'ثروة 500,000 ج ومفيش أي دين، في 10 سنين.', limit: 120,
+      goal: '500,000 ج بدون ديون', progress: function (s) { return { cur: (s.loan.principal <= 0 && propDebt(s) <= 0) ? netWorth(s) : 0, target: realTarget(s, 500000) }; } },
+    { id: 'legend', name: 'الأسطورة', icon: '👑', desc: '5 مليون جنيه في 15 سنة. للناس اللي بتفهم اللعبة.', limit: 180,
+      goal: '5,000,000 ج', progress: function (s) { return { cur: netWorth(s), target: realTarget(s, 5000000) }; } }
+  ];
+
+  function challengeStatus(s) {
+    var c = CHALLENGES.filter(function (x) { return x.id === s.challenge; })[0] || CHALLENGES[0];
+    var pr = c.progress(s);
+    var pctDone = pr.target ? clamp(pr.cur / pr.target, 0, 1) : 0;
+    if (c.limit) {
+      if (pctDone >= 1) return { state: 'won', text: 'وصلت لهدف "' + c.name + '" في ' + s.month + ' شهر.', progress: pctDone, challenge: c };
+      if (s.month >= c.limit) return { state: 'lost', text: 'خلص الوقت على تحدّي "' + c.name + '". وصلت ' + pct(pr.cur / pr.target) + ' من الهدف.', progress: pctDone, challenge: c };
+    }
+    return { state: 'playing', text: c.desc, progress: pctDone, challenge: c, cur: pr.cur, target: pr.target };
+  }
+
+  engine.PERKS = PERKS; engine.LEVELS = LEVELS; engine.JOBS = JOBS;
+  engine.BIZ = BIZ; engine.STOCKS = STOCKS; engine.DIFFS = DIFFS;
+  engine.rnd = rnd; engine.gauss = gauss; engine.pick = pick;
+  engine.chance = chance; engine.ri = ri; engine.clamp = clamp;
+  engine.fmt = fmt; engine.fmtShort = fmtShort; engine.pct = pct;
+  engine.portfolioValue = portfolioValue; engine.bizValue = bizValue;
+  engine.propValue = propValue; engine.propDebt = propDebt;
+  engine.monthLabel = monthLabel; engine.monthName = monthName; engine.yearOf = yearOf;
+  engine.loanMax = loanMax;
+  engine.realTarget = realTarget; engine.inflAdj = inflAdj;
+  engine.newGame = newGame;
+  engine.netWorth = netWorth;
+  engine.cashFlow = cashFlow;
+  engine.levelFor = levelFor;
+  engine.levelInfo = levelInfo;
+  engine.bizSlots = bizSlots;
+  engine.derived = derived;
+  engine.buyStock = buyStock;
+  engine.sellStock = sellStock;
+  engine.depositSavings = depositSavings;
+  engine.withdrawSavings = withdrawSavings;
+  engine.buyCertificate = buyCertificate;
+  engine.startBusiness = startBusiness;
+  engine.upgradeBusiness = upgradeBusiness;
+  engine.sellBusiness = sellBusiness;
+  engine.hireManager = hireManager;
+  engine.buyProperty = buyProperty;
+  engine.sellProperty = sellProperty;
+  engine.investStartup = investStartup;
+  engine.takeLoan = takeLoan;
+  engine.repayLoan = repayLoan;
+  engine.acceptQuick = acceptQuick;
+  engine.rollQuick = rollQuick;
+  engine.endMonth = endMonth;
+  engine.resolveEvent = resolveEvent;
+  engine.pendingEvents = pendingEvents;
+  engine.quickList = quickList;
+  engine.finishMonth = finishMonth;
+  engine.setWork = setWork;
+  engine.choosePerk = choosePerk;
+  engine.challengeStatus = challengeStatus;
+  engine.CHALLENGES = CHALLENGES;
+  engine.ACHIEVEMENTS = ACHIEVEMENTS;
+  engine.QUICKS = QUICKS;
+  engine.EVENTS = EVENTS;
+  engine.PROPERTY_TYPES = PROPERTY_TYPES;
+
+  root.Engine = engine;
+  if (typeof module !== 'undefined' && module.exports) module.exports = engine;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+(function () {
+  'use strict';
+  var E = window.Engine;
+  var KEY = 'minalsifr_save_v1';
+  var S = null;
+  var tab = 'home';
+  var sel = { diff: 'normal', chal: 'free' };
+  var pendingReport = null;
+
+  function $(id) { return document.getElementById(id); }
+  function f(n) { return '<span class="n">' + E.fmt(n) + '</span>'; }
+  function fs(n) { return '<span class="n">' + E.fmtShort(n) + '</span>'; }
+  function pn(x, d) { return '<span class="n">' + E.pct(x, d) + '</span>'; }
+  function raw(n) { return E.fmt(n); }
+  function ltr(x) { return '<span dir="ltr" style="unicode-bidi:isolate">' + x + '</span>'; }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  // ---------- الحفظ ----------
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || s.v !== 1) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+
+  // ---------- أدوات ----------
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(t._h);
+    t._h = setTimeout(function () { t.classList.remove('on'); }, 2100);
+  }
+  function openSheet(html, cls) {
+    var sh = $('sheet');
+    sh.innerHTML = '<div class="panel ' + (cls || '') + '">' + html + '</div>';
+    sh.classList.add('on');
+    sh.scrollTop = 0;
+    sh.querySelector('.panel').scrollTop = 0;
+    $('app').classList.add('blur');
+  }
+  function closeSheet() {
+    var sh = $('sheet');
+    sh.classList.remove('on');
+    sh.innerHTML = '';
+    $('app').classList.remove('blur');
+  }
+  function sheetOpen() { return $('sheet').classList.contains('on'); }
+
+  function spark(id) {
+    var h = (S.hist[id] || []).slice(-30);
+    if (h.length < 2) return '<svg class="spark"></svg>';
+    var mn = Math.min.apply(null, h), mx = Math.max.apply(null, h);
+    var w = 74, ht = 26;
+    var pts = h.map(function (v, i) {
+      var x = (i / (h.length - 1)) * w;
+      var y = mx === mn ? ht / 2 : ht - ((v - mn) / (mx - mn)) * (ht - 3) - 1.5;
+      return x.toFixed(1) + ',' + y.toFixed(1);
+    }).join(' ');
+    var up = h[h.length - 1] >= h[0];
+    return '<svg class="spark" viewBox="0 0 ' + w + ' ' + ht + '" preserveAspectRatio="none">' +
+      '<polyline points="' + pts + '" fill="none" stroke="' + (up ? '#34d399' : '#f87171') + '" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  }
+
+  // ---------- الهيدر ----------
+  function renderTop() {
+    var d = E.derived(S);
+    var li = d.lvl;
+    var pctv = Math.round(li.prog * 100);
+    $('topbar').innerHTML =
+      '<div class="tb-row">' +
+      '<div><div class="tb-month">' + E.monthLabel(S) + '</div><div class="tb-age">' + S.age + ' سنة · صعب: ' + E.DIFFS[S.diff].name + '</div></div>' +
+      '<div class="nwbox"><span class="lbl">صافي الثروة</span><span class="val">' + f(d.nw) + '</span></div>' +
+      '</div>' +
+      '<div class="lvlrow">' +
+      '<span class="lvlname">' + li.cur.lv + ' · ' + li.cur.name + '</span>' +
+      '<span class="bar"><i style="width:' + pctv + '%"></i></span>' +
+      '<span class="lvlnext">' + (li.next ? 'بعد ' + fs(Math.max(0, li.nextAt - d.nw)) : 'الأعلى') + '</span>' +
+      '</div>';
+  }
+
+  // ---------- الرئيسية ----------
+  function renderHome() {
+    var d = E.derived(S);
+    var net = d.net;
+    var ql = E.quickList(S);
+    var workBtns = [
+      { id: 'grind', t: 'اجتهد', s: 'فلوس أكتر · تعب أكتر' },
+      { id: 'normal', t: 'عادي', s: 'زي الشهر اللي فات' },
+      { id: 'slack', t: 'قصّر', s: 'شغل جانبي أكتر' }
+    ];
+    var html = '';
+
+    html += '<div class="chips">' +
+      '<span class="chip">⚡<b>' + Math.round(S.energy) + '</b></span>' +
+      '<span class="chip">😌<b>' + Math.round(S.wellbeing) + '</b></span>' +
+      '<span class="chip">📈<b class="n">' + E.pct(S.inflRate, 0) + '</b></span>' +
+      '<span class="chip">💼<b>' + fs(d.income) + '</b></span>' +
+      '</div>';
+
+    html += '<div class="kpis">' +
+      '<div class="kpi"><div class="l">دخل الشهر المتوقع</div><div class="v green">' + f(d.income) + '</div></div>' +
+      '<div class="kpi"><div class="l">مصاريف الشهر</div><div class="v red">' + f(d.expense) + '</div></div>' +
+      '<div class="kpi net"><div class="l">الصافي</div><div class="v ' + (net >= 0 ? 'gold' : 'red') + '">' + (net >= 0 ? '+' : '') + f(net) + '</div></div>' +
+      '<div class="kpi"><div class="l">كاش في إيدك</div><div class="v">' + f(S.cash) + '</div></div>' +
+      '</div>';
+
+    html += '<div class="card"><div class="card-title"><h3>شغل الشهر ده</h3><span class="hint">' + E.JOBS[S.job.level].title + '</span></div>' +
+      '<div class="seg">' + workBtns.map(function (w) {
+        return '<button data-work="' + w.id + '" class="' + (S.work === w.id ? 'sel' : '') + '">' + w.t + '<small>' + w.s + '</small></button>';
+      }).join('') + '</div></div>';
+
+    if (ql.length) {
+      html += '<div class="card quick' + (S.quickUsed ? ' done' : '') + '"><div class="card-title"><h3>فرصة الشهر</h3><span class="hint">' + (S.quickUsed ? 'خدت فرصتك' : 'اختار واحدة') + '</span></div>' +
+        ql.map(function (q, i) {
+          var canPay = !q.cost || q.cost <= S.cash;
+          return '<button class="opt" data-quick="' + i + '" ' + (S.quickUsed || !canPay ? 'disabled' : '') + '>' +
+            '<span class="ico">' + q.icon + '</span><span class="t">' + esc(q.title) +
+            '<span class="d">' + esc(q.desc) + (q.cost ? ' · ' + f(q.cost) + ' ج' : '') + '</span></span></button>';
+        }).join('') + '</div>';
+    }
+
+    if (S.news && S.news.length) {
+      html += '<div class="card flat"><div class="card-title"><h3>📰 آخر الأخبار</h3></div>' +
+        S.news.slice(0, 3).map(function (n) { return '<div class="small muted" style="margin-bottom:5px">' + esc(n) + '</div>'; }).join('') + '</div>';
+    }
+
+    // تلميح مقفول
+    var nextLock = null;
+    var d2 = E.derived(S);
+    if (S.level < 2) nextLock = 'المستوى 2 (35 ألف) يفتح أول مشروع وشهادات الادخار';
+    else if (S.level < 4) nextLock = 'المستوى 4 (350 ألف) يفتح مديرين للمشاريع وتطويرها';
+    else if (S.level < 5) nextLock = 'المستوى 5 (800 ألف) يفتح العقارات والاستثمار في الشركات';
+    else if (S.level < 6) nextLock = 'المستوى 6 (2 مليون) يفتح المطعم وشركة المقاولات';
+    else if (S.level < 7) nextLock = 'المستوى 7 (5 مليون) يفتح منصة تكنولوجيا';
+    else if (S.level < 8) nextLock = 'المستوى 8 (10 مليون) يفتح المجموعة القابضة';
+    if (nextLock) html += '<div class="card flat"><div class="tiny muted">🔒 ' + nextLock + '</div></div>';
+
+    return html;
+  }
+
+  // ---------- البورصة ----------
+  function renderStocks() {
+    var d = E.derived(S);
+    var html = '<div class="kpis"><div class="kpi"><div class="l">قيمة محفظتك</div><div class="v gold">' + f(d.portfolio) + '</div></div>' +
+      '<div class="kpi"><div class="l">كاش متاح</div><div class="v">' + f(S.cash) + '</div></div></div>';
+    html += '<div class="card"><div class="card-title"><h3>السوق</h3><span class="hint">' + (S.regime === 'bull' ? '📈 موجة صعود' : S.regime === 'bear' ? '📉 موجة هبوط' : '➖ عرضي') + '</span></div>';
+    E.STOCKS.forEach(function (st) {
+      var price = S.prices[st.id];
+      var h = S.hist[st.id] || [];
+      var prev = h.length > 1 ? h[h.length - 2] : price;
+      var ch = prev ? (price / prev - 1) : 0;
+      var qty = S.shares[st.id] || 0;
+      var val = qty * price;
+      var cost = S.cost[st.id] || 0;
+      var pl = val - cost;
+      html += '<div class="row" data-stock="' + st.id + '">' +
+        '<span class="ico">' + st.icon + '</span>' +
+        '<div class="mid"><div class="name">' + st.name + '</div>' +
+        '<div class="sub">' + f(price) + ' ج · <span class="' + (ch >= 0 ? 'green' : 'red') + '">' + pn(ch, 1) + '</span></div>' +
+        (qty ? '<div class="tiny muted">عندك <span class="n">' + qty + '</span> سهم · ' + f(val) + ' ج · <span class="' + (pl >= 0 ? 'green' : 'red') + '">' + (pl >= 0 ? '+' : '') + f(pl) + '</span></div>' : '') +
+        '</div>' + spark(st.id) + '</div>';
+    });
+    html += '</div>';
+    html += '<div class="card flat"><div class="tiny muted">البورصة بتحركها موجات: صعود، هبوط، وعرضي. مش مضمونة — بس على المدى الطويل بتميل للصعود. الأسهم اللي بتتحرك جامد بتربح أكتر وبتوجع أكتر.</div></div>';
+    return html;
+  }
+
+  // ---------- المشاريع ----------
+  function renderBiz() {
+    var d = E.derived(S);
+    var html = '<div class="kpis"><div class="kpi"><div class="l">مشاريعك</div><div class="v">' + S.biz.length + ' / ' + d.slots + '</div></div>' +
+      '<div class="kpi"><div class="l">أرباح المشاريع/شهر</div><div class="v green">' + f(S.biz.reduce(function (a, b) { return a + bizProfitOf(b); }, 0)) + '</div></div></div>';
+
+    if (S.biz.length) {
+      html += '<div class="card"><div class="card-title"><h3>مشاريعك</h3><span class="hint">الكاش: ' + f(S.cash) + '</span></div>';
+      S.biz.forEach(function (b, i) {
+        var type = E.BIZ.filter(function (x) { return x.id === b.type; })[0];
+        var upCost = type.cost * 0.45 * b.level;
+        var mgrCost = type.profit * 2;
+        html += '<div class="bizcard">' +
+          '<div class="bizhead"><span class="ico">' + type.icon + '</span>' +
+          '<div class="mid"><div class="name">' + type.name + ' <span class="tag">مستوى <span class="n">' + b.level + '</span></span></div>' +
+          '<div class="sub">' + f(bizProfitOf(b)) + ' ج/شهر' + (b.manager ? ' · 👔 مدير' : '') + (b.boost > 0 ? ' · 📣 إعلان' : '') + '</div></div></div>' +
+          '<div class="grid3" style="margin-top:8px">' +
+          '<button class="btn sm ghost" data-bizup="' + i + '" ' + (S.level < 4 || S.cash < upCost ? 'disabled' : '') + '>تطوير ' + fs(upCost) + '</button>' +
+          (b.manager ? '<button class="btn sm ghost" disabled>فيه مدير</button>' : '<button class="btn sm ghost" data-bizmgr="' + i + '" ' + (S.level < 4 || S.cash < mgrCost ? 'disabled' : '') + '>مدير ' + fs(mgrCost) + '</button>') +
+          '<button class="btn sm red" data-bizsell="' + i + '">بيع</button>' +
+          '</div></div>';
+      });
+      html += '</div>';
+    }
+
+    html += '<div class="card"><div class="card-title"><h3>افتح مشروع جديد</h3><span class="hint">' + (d.slots - S.biz.length) + ' مكان فاضي</span></div>';
+    E.BIZ.forEach(function (type) {
+      var locked = S.level < type.lvl;
+      var afford = S.cash >= type.cost;
+      var slotsFull = S.biz.length >= d.slots;
+      html += '<div class="row ' + (locked ? 'locked' : '') + '">' +
+        '<span class="ico">' + type.icon + '</span>' +
+        '<div class="mid"><div class="name">' + type.name + '</div>' +
+        '<div class="sub">' + f(type.cost) + ' ج · ' + f(type.profit) + ' ج/شهر · مخاطرة ' + pn(type.risk, 0) + '</div>' +
+        '<div class="tiny muted">' + type.desc + '</div></div>' +
+        '<div class="end">' + (locked
+          ? '<span class="lockmsg">🔒 مستوى ' + type.lvl + '</span>'
+          : '<button class="btn sm gold" data-biznew="' + type.id + '" ' + (!afford || slotsFull ? 'disabled' : '') + '>افتح</button>') +
+        '</div></div>';
+    });
+    html += '</div>';
+    html += '<div class="card flat"><div class="tiny muted">المشروع بيربح كل شهر، بس ممكن يقفل في أي وقت. المدير بيقلل الخطر (بس بياخد نسبة من الربح). التطوير بيرفع الأرباح.</div></div>';
+    return html;
+  }
+  function bizProfitOf(b) {
+    var type = E.BIZ.filter(function (x) { return x.id === b.type; })[0];
+    var growth = 1 + Math.min(0.45, (b.months || 0) * 0.012);
+    return type.profit * b.level * growth * (b.manager ? 0.85 : 1) * b.health * (b.boost > 0 ? 1.25 : 1) * (S.regime === 'bull' ? 1.06 : S.regime === 'crash' ? 0.72 : 1);
+  }
+
+  // ---------- الفلوس ----------
+  function renderMoney() {
+    var d = E.derived(S);
+    var html = '<div class="kpis">' +
+      '<div class="kpi"><div class="l">مدخرات</div><div class="v blue">' + f(S.savings) + '</div></div>' +
+      '<div class="kpi"><div class="l">كاش</div><div class="v">' + f(S.cash) + '</div></div>' +
+      '<div class="kpi"><div class="l">عليك ديون</div><div class="v red">' + f(d.debt) + '</div></div>' +
+      '<div class="kpi"><div class="l">عقارات</div><div class="v">' + f(d.props) + '</div></div>' +
+      '</div>';
+
+    html += '<div class="card"><div class="card-title"><h3>🏦 المدخرات</h3><span class="hint">فايدة ' + pn(E.DIFFS[S.diff].saveRate) + ' في السنة</span></div>' +
+      '<div class="li"><span class="k">الرصيد</span><span class="v">' + f(S.savings) + ' ج</span></div>' +
+      '<div class="grid3" style="margin-top:8px">' +
+      '<button class="btn sm ghost" data-sav="dep:10000">حط 10 آلاف</button>' +
+      '<button class="btn sm ghost" data-sav="dep:all">حط الكل</button>' +
+      '<button class="btn sm ghost" data-sav="wd:all">اسحب الكل</button>' +
+      '</div></div>';
+
+    html += '<div class="card"><div class="card-title"><h3>📜 شهادة ادخار</h3><span class="hint">' + (S.level < 2 ? '🔒 مستوى 2' : 'فايدة ' + pn(E.DIFFS[S.diff].saveRate + 0.06) + ' · تتقفل سنة') + '</span></div>' +
+      (S.certs.length ? S.certs.map(function (c) {
+        return '<div class="li"><span class="k">شهادة ' + f(c.amount) + ' ج</span><span class="v">تستحق بعد ' + Math.max(0, c.endMonth - S.month) + ' شهر</span></div>';
+      }).join('') : '<div class="small muted">مفيش شهادات. الشهادة بتقفل فلوسك سنة كاملة بفايدة أعلى.</div>') +
+      '<div class="grid3" style="margin-top:8px">' +
+      '<button class="btn sm gold" data-cert="10000" ' + (S.level < 2 || S.cash < 10000 ? 'disabled' : '') + '>10 آلاف</button>' +
+      '<button class="btn sm gold" data-cert="50000" ' + (S.level < 2 || S.cash < 50000 ? 'disabled' : '') + '>50 ألف</button>' +
+      '<button class="btn sm gold" data-cert="max" ' + (S.level < 2 || S.cash < 10000 ? 'disabled' : '') + '>أقصى مبلغ</button>' +
+      '</div></div>';
+
+    html += '<div class="card"><div class="card-title"><h3>💳 القروض</h3><span class="hint">فايدة ' + pn(S.loan.rate) + ' في السنة</span></div>' +
+      '<div class="li"><span class="k">أصل الدين</span><span class="v red">' + f(S.loan.principal) + ' ج</span></div>' +
+      '<div class="li"><span class="k">القسط الشهري</span><span class="v">' + f(S.loan.principal * (S.loan.rate / 12 + 0.02)) + ' ج</span></div>' +
+      '<div class="small muted" style="margin-top:6px">أقصى مبلغ تقدر تقترضه: ' + f(E.loanMax(S)) + ' ج</div>' +
+      '<div class="grid3" style="margin-top:8px">' +
+      '<button class="btn sm ghost" data-loan="25000" ' + (S.level < 2 || E.loanMax(S) < 25000 ? 'disabled' : '') + '>اقترض 25 ألف</button>' +
+      '<button class="btn sm ghost" data-loan="max" ' + (S.level < 2 || E.loanMax(S) < 5000 ? 'disabled' : '') + '>أقصى مبلغ</button>' +
+      '<button class="btn sm green" data-repay="all" ' + (S.loan.principal <= 0 ? 'disabled' : '') + '>سدّد</button>' +
+      '</div></div>';
+
+    html += '<div class="card"><div class="card-title"><h3>🏘️ العقارات</h3><span class="hint">' + (S.level < 5 ? '🔒 مستوى 5' : 'مقدم 25%') + '</span></div>';
+    if (S.props.length) {
+      S.props.forEach(function (p, i) {
+        var type = E.PROPERTY_TYPES.filter(function (x) { return x.id === p.type; })[0];
+        html += '<div class="row"><span class="ico">' + type.icon + '</span><div class="mid"><div class="name">' + type.name + '</div>' +
+          '<div class="sub">إيجار ' + f(p.rent) + ' ج · قيمة ' + f(p.price) + ' · قسط ' + f(p.mortgage * 0.03) + '</div></div>' +
+          '<div class="end"><button class="btn sm red" data-propsell="' + i + '">بيع</button></div></div>';
+      });
+    }
+    E.PROPERTY_TYPES.forEach(function (type) {
+      var down = type.price * 0.25;
+      html += '<div class="row ' + (S.level < 5 ? 'locked' : '') + '"><span class="ico">' + type.icon + '</span>' +
+        '<div class="mid"><div class="name">' + type.name + '</div><div class="sub">' + f(type.price) + ' ج · مقدم ' + f(down) + ' · إيجار ' + f(type.rent) + '/شهر</div></div>' +
+        '<div class="end">' + (S.level < 5 ? '<span class="lockmsg">🔒</span>' : '<button class="btn sm gold" data-propbuy="' + type.id + '" ' + (S.cash < down ? 'disabled' : '') + '>اشتري</button>') + '</div></div>';
+    });
+    html += '</div>';
+
+    html += '<div class="card"><div class="card-title"><h3>🚀 استثمار في شركة ناشئة</h3><span class="hint">' + (S.level < 5 ? '🔒 مستوى 5' : 'عائد متأخر') + '</span></div>' +
+      '<div class="small muted">بتحط فلوس في شركة صغيرة. ممكن تضيع كلها، وممكن ترجع 4× أو 12×. النتيجة بتبان بعد سنة لسنتين ونص.</div>' +
+      (S.startups.length ? '<div class="hr"></div>' + S.startups.map(function (x) {
+        return '<div class="li"><span class="k">استثمار ' + f(x.amount) + ' ج</span><span class="v">بعد ' + Math.max(0, x.endMonth - S.month) + ' شهر</span></div>';
+      }).join('') : '') +
+      '<div class="grid3" style="margin-top:8px">' +
+      '<button class="btn sm ghost" data-startup="20000" ' + (S.level < 5 || S.cash < 20000 ? 'disabled' : '') + '>20 ألف</button>' +
+      '<button class="btn sm ghost" data-startup="50000" ' + (S.level < 5 || S.cash < 50000 ? 'disabled' : '') + '>50 ألف</button>' +
+      '<button class="btn sm ghost" data-startup="100000" ' + (S.level < 5 || S.cash < 100000 ? 'disabled' : '') + '>100 ألف</button>' +
+      '</div></div>';
+    return html;
+  }
+
+  // ---------- أنا ----------
+  function renderMe() {
+    var d = E.derived(S);
+    var cs = E.challengeStatus(S);
+    var html = '<div class="card"><div class="card-title"><h3>🎯 التحدي</h3><span class="hint">' + (cs.challenge.limit ? cs.challenge.limit + ' شهر' : 'مفتوح') + '</span></div>' +
+      '<div style="font-weight:800;font-size:14px;margin-bottom:4px">' + cs.challenge.icon + ' ' + cs.challenge.name + '</div>' +
+      '<div class="small muted" style="margin-bottom:8px">' + cs.challenge.desc + '</div>' +
+      (cs.target ? '<div class="bar" style="height:8px"><i style="width:' + Math.round(Math.min(1, cs.cur / cs.target) * 100) + '%"></i></div>' +
+        '<div class="li" style="margin-top:4px"><span class="k">' + fs(cs.cur) + ' من ' + fs(cs.target) + '</span><span class="v">' + pn(Math.min(1, cs.cur / cs.target), 0) + '</span></div>' : '') +
+      (cs.challenge.limit ? '<div class="tiny muted" style="margin-top:6px">فاضل ' + Math.max(0, cs.challenge.limit - S.month) + ' شهر</div>' : '') +
+      '</div>';
+
+    html += '<div class="card"><div class="card-title"><h3>⭐ المستوى</h3><span class="hint">' + d.level + ' / 8</span></div>';
+    E.LEVELS.forEach(function (lv) {
+      var reached = d.level >= lv.lv;
+      html += '<div class="row" style="padding:6px 0">' +
+        '<span class="ico" style="font-size:15px">' + (reached ? '✅' : '🔒') + '</span>' +
+        '<div class="mid"><div class="name ' + (reached ? '' : 'muted') + '">' + lv.name + '</div></div>' +
+        '<div class="end tiny muted">' + (lv.need ? f(E.realTarget(S, lv.need)) : 'البداية') + '</div></div>';
+    });
+    html += '</div>';
+
+    if (S.perks.length) {
+      html += '<div class="card"><div class="card-title"><h3>✨ امتيازاتك</h3></div>' +
+        S.perks.map(function (id) {
+          var p = E.PERKS.filter(function (x) { return x.id === id; })[0];
+          return '<div class="li"><span class="k">' + p.icon + ' ' + p.name + '</span><span class="v tiny muted">' + p.desc + '</span></div>';
+        }).join('') + '</div>';
+    }
+
+    html += '<div class="card"><div class="card-title"><h3>🏆 الإنجازات</h3><span class="hint">' + S.achievements.length + ' / ' + E.ACHIEVEMENTS.length + '</span></div>' +
+      '<div class="grid3">' + E.ACHIEVEMENTS.map(function (a) {
+        var on = S.achievements.indexOf(a.id) >= 0;
+        return '<div class="ach ' + (on ? 'on' : 'off') + '"><div class="ic">' + (on ? '🏆' : '🔒') + '</div><div class="n">' + a.name + '</div></div>';
+      }).join('') + '</div></div>';
+
+    html += '<div class="card"><div class="card-title"><h3>📊 إحصائيات</h3></div>' +
+      '<div class="li"><span class="k">عدد الشهور</span><span class="v">' + S.stats.months + '</span></div>' +
+      '<div class="li"><span class="k">الترقيات</span><span class="v">' + S.stats.promos + '</span></div>' +
+      '<div class="li"><span class="k">مشاريع اتفتحت</span><span class="v">' + S.stats.bizStarted + '</span></div>' +
+      '<div class="li"><span class="k">مشاريع قفلت</span><span class="v">' + S.stats.bizLost + '</span></div>' +
+      '<div class="li"><span class="k">عمليات بورصة</span><span class="v">' + S.stats.trades + '</span></div>' +
+      '<div class="li"><span class="k">أعلى ثروة وصلتها</span><span class="v gold">' + f(S.stats.best) + '</span></div>' +
+      '</div>';
+
+    html += '<div class="grid2"><button class="btn ghost" id="howto">كيف تلعب؟</button><button class="btn red" id="reset">ابدأ من جديد</button></div>';
+    html += '<div style="height:10px"></div>';
+    return html;
+  }
+
+  // ---------- الرسم ----------
+  function render() {
+    if (!S) return;
+    renderTop();
+    var body = tab === 'home' ? renderHome() : tab === 'stocks' ? renderStocks() : tab === 'biz' ? renderBiz() : tab === 'money' ? renderMoney() : renderMe();
+    $('screen').innerHTML = '<div class="screen on">' + body + '</div>';
+    var tabs = document.querySelectorAll('.tabs button');
+    for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('on', tabs[i].getAttribute('data-tab') === tab);
+    $('endbtn').disabled = !!(S.gameOver || S.won);
+    $('endbtn').textContent = S.gameOver || S.won ? 'خلصت اللعبة' : 'خلّص الشهر ▶';
+  }
+
+  // ---------- بداية ----------
+  function renderStart() {
+    $('topbar').innerHTML = '';
+    var diffs = ['easy', 'normal', 'hard', 'brutal'].map(function (k) {
+      var d = E.DIFFS[k];
+      return '<button class="pick ' + (sel.diff === k ? 'sel' : '') + '" data-diff="' + k + '">' +
+        '<span class="ic">' + d.icon + '</span><span><span class="t">' + d.name + ' · ' + d.tag + '</span><span class="d">' + d.desc + '</span></span></button>';
+    }).join('');
+    var chals = E.CHALLENGES.map(function (c) {
+      return '<button class="pick ' + (sel.chal === c.id ? 'sel' : '') + '" data-chal="' + c.id + '">' +
+        '<span class="ic">' + c.icon + '</span><span><span class="t">' + c.name + '</span><span class="d">' + c.desc + '</span></span></button>';
+    }).join('');
+    $('screen').innerHTML = '<div class="start">' +
+      '<div class="logo"><h1>من الصفر</h1><p>لعبة محاكاة حياة وفلوس · تبدأ بإيدك فاضية</p></div>' +
+      '<div class="card"><div class="card-title"><h3>اختار الصعوبة</h3></div>' + diffs + '</div>' +
+      '<div class="card"><div class="card-title"><h3>اختار هدفك</h3></div>' + chals + '</div>' +
+      '<button class="btn gold full" id="startbtn" style="padding:14px;font-size:17px">ابدأ اللعب</button>' +
+      '<div class="small muted" style="text-align:center;margin-top:10px">اللعبة بتشتغل من غير إنترنت، وتقدمك بيتحفظ لوحده.</div>' +
+      '</div>';
+    $('endmonth').style.display = 'none';
+    document.querySelector('.tabs').style.display = 'none';
+  }
+
+  // ---------- تدفق الشهر ----------
+  function endMonthFlow() {
+    if (!S || S.gameOver || S.won) return;
+    var rep = E.endMonth(S);
+    if (!rep) return;
+    save();
+    render();
+    if (S.pending.length) showEvent();
+    else afterEvents(rep);
+  }
+
+  function showEvent() {
+    var list = E.pendingEvents(S);
+    if (!list.length) return afterEvents(S.report);
+    var ev = list[0];
+    var html = '<div class="evico">' + ev.icon + '</div><h2 style="text-align:center">' + esc(ev.title) + '</h2>' +
+      '<div class="evtext">' + esc(ev.text) + '</div>';
+    var anyOk = false;
+    ev.options.forEach(function (o, i) {
+      var dis = o.cost && o.cost > S.cash;
+      if (!dis) anyOk = true;
+      html += '<button class="evopt" data-ev="' + i + '" ' + (dis ? 'disabled' : '') + '>' + esc(o.label) +
+        (o.cost ? '<span class="cost">' + (dis ? 'الكاش مش كفاية' : 'تكلفة: ' + f(o.cost) + ' ج') + '</span>' : '') + '</button>';
+    });
+    if (!anyOk) html += '<button class="evopt" data-ev="0">كمّل</button>';
+    openSheet(html);
+    window.__evIndex = 0;
+  }
+
+  function onEventChoice(i) {
+    var txt = E.resolveEvent(S, 0, i);
+    save();
+    render();
+    var list = E.pendingEvents(S);
+    var html = '<div class="evico">' + (S.report && S.report.events.length ? S.report.events[S.report.events.length - 1].icon : '✅') + '</div>' +
+      '<div class="evtext" style="text-align:center;font-size:14.5px">' + esc(txt || 'تم') + '</div>' +
+      '<button class="btn gold full" id="evnext">' + (list.length ? 'الحدث اللي بعده' : 'شوف التقرير') + '</button>';
+    openSheet(html);
+    $('evnext').onclick = function () {
+      if (E.pendingEvents(S).length) showEvent();
+      else afterEvents(S.report);
+    };
+  }
+
+  function afterEvents(rep) {
+    if (rep && !rep.after) E.finishMonth(S, rep);
+    pendingReport = rep;
+    // أخبار الشهر
+    S.news = [];
+    if (rep.notes && rep.notes.length) S.news = rep.notes.slice(0, 4);
+    else if (rep.marketIndex !== undefined) S.news = ['السوق ' + (rep.marketIndex >= 0 ? 'طلع' : 'نزل') + ' ' + E.pct(Math.abs(rep.marketIndex)) + ' الشهر ده.'];
+    save();
+    render();
+    showReport(rep);
+  }
+
+  function showReport(rep) {
+    var d = E.derived(S);
+    var delta = rep.delta || 0;
+    var html = '<h2>' + rep.label + '</h2>' +
+      '<div style="text-align:center;margin-bottom:10px">' +
+      '<div class="big gold" id="nwcount">' + f(rep.before.nw) + '</div>' +
+      '<div class="delta ' + (delta >= 0 ? 'green' : 'red') + '">' + ltr((delta >= 0 ? '▲ +' : '▼ ') + f(delta)) + ' ج الشهر ده</div>' +
+      '</div>';
+
+    if (rep.notes && rep.notes.length) {
+      html += rep.notes.map(function (n) {
+        var cls = /قفل|ضاع|خسر|عجز|غرامة|أفلس/.test(n) ? 'warn' : /ترقية|إنجاز|وصلت|استحقت|رجع/.test(n) ? 'good' : '';
+        return '<div class="note ' + cls + '">' + esc(n) + '</div>';
+      }).join('');
+    }
+
+    html += '<div class="card flat"><div class="card-title"><h3>الدخل</h3><span class="hint">' + f(rep.income.reduce(function (a, x) { return a + x.v; }, 0)) + '</span></div>';
+    rep.income.forEach(function (x) { html += '<div class="li"><span class="k">' + esc(x.k) + '</span><span class="v green">' + f(x.v) + '</span></div>'; });
+    html += '</div>';
+
+    html += '<div class="card flat"><div class="card-title"><h3>المصاريف</h3><span class="hint">' + f(rep.expense.reduce(function (a, x) { return a + x.v; }, 0)) + '</span></div>';
+    rep.expense.forEach(function (x) { html += '<div class="li"><span class="k">' + esc(x.k) + '</span><span class="v red">' + f(-x.v) + '</span></div>'; });
+    html += '</div>';
+
+    if (rep.market && rep.market.length) {
+      html += '<div class="card flat"><div class="card-title"><h3>السوق</h3></div><div class="grid3">' +
+        rep.market.map(function (m) {
+          return '<div class="ach"><div class="n">' + esc(m.name) + '</div><div class="tiny ' + (m.change >= 0 ? 'green' : 'red') + '">' + pn(m.change, 1) + '</div></div>';
+        }).join('') + '</div></div>';
+    }
+
+    html += '<div class="card flat"><div class="li"><span class="k">كاش</span><span class="v">' + f(S.cash) + '</span></div>' +
+      '<div class="li"><span class="k">طاقة</span><span class="v n">' + Math.round(S.energy) + '</span></div>' +
+      '<div class="li"><span class="k">راحة</span><span class="v n">' + Math.round(S.wellbeing) + '</span></div>' +
+      '<div class="li"><span class="k">دخل ثابت شهري</span><span class="v">' + f(d.income) + '</span></div></div>';
+
+    html += '<button class="btn gold full" id="reportok" style="padding:13px;font-size:16px">تمام</button>';
+    openSheet(html);
+    // عدّاد
+    var el = $('nwcount');
+    var from = rep.before.nw, to = rep.after ? rep.after.nw : from;
+    var t0 = performance.now();
+    (function anim(t) {
+      var k = Math.min(1, (t - t0) / 550);
+      var v = from + (to - from) * (1 - Math.pow(1 - k, 3));
+      el.textContent = E.fmt(v);
+      if (k < 1) requestAnimationFrame(anim);
+    })(t0);
+    $('reportok').onclick = function () {
+      closeSheet();
+      if (S.perkOffer && S.perkOffer.length) showPerk();
+      else if (S.gameOver || S.won) showEnd();
+    };
+  }
+
+  function showPerk() {
+    var html = '<div class="evico">⭐</div><h2 style="text-align:center">وصلت المستوى ' + S.level + '</h2>' +
+      '<div class="evtext" style="text-align:center">اختار امتياز واحد يفضل معاك للآخر.</div>';
+    S.perkOffer.forEach(function (id) {
+      var p = E.PERKS.filter(function (x) { return x.id === id; })[0];
+      html += '<button class="perk" data-perk="' + id + '"><span class="ico">' + p.icon + '</span>' +
+        '<span><span class="t">' + p.name + '</span><span class="d">' + p.desc + '</span></span></button>';
+    });
+    openSheet(html);
+  }
+
+  function showEnd() {
+    var won = S.won;
+    var d = E.derived(S);
+    var html = '<div class="end"><div class="em">' + (won ? '🏆' : '💔') + '</div>' +
+      '<h2 style="margin:0">' + (won ? 'خلصت التحدي!' : 'خلصت اللعبة') + '</h2>' +
+      '<div class="small muted" style="margin-top:6px">' + esc((S.ended && S.ended.text) || '') + '</div></div>' +
+      '<div class="card flat" style="margin-top:12px">' +
+      '<div class="statline"><span>صافي الثروة</span><b class="gold">' + f(d.nw) + '</b></div>' +
+      '<div class="statline"><span>المدة</span><b>' + S.month + ' شهر</b></div>' +
+      '<div class="statline"><span>المستوى</span><b>' + d.level + ' · ' + d.lvl.cur.name + '</b></div>' +
+      '<div class="statline"><span>الترقيات</span><b>' + S.stats.promos + '</b></div>' +
+      '<div class="statline"><span>مشاريع</span><b>' + S.stats.bizStarted + '</b></div>' +
+      '<div class="statline"><span>إنجازات</span><b>' + S.achievements.length + '</b></div>' +
+      '</div>' +
+      '<button class="btn gold full" id="newgame" style="padding:13px;margin-top:8px">العب من جديد</button>';
+    openSheet(html);
+    $('newgame').onclick = function () { resetGame(); };
+  }
+
+  function resetGame() {
+    try { localStorage.removeItem(KEY); } catch (e) { }
+    S = null;
+    closeSheet();
+    $('endmonth').style.display = 'block';
+    document.querySelector('.tabs').style.display = 'flex';
+    renderStart();
+  }
+
+  function howTo() {
+    var html = '<h2>كيف تلعب</h2>' +
+      '<div class="small" style="line-height:1.8">' +
+      '<b class="gold">الفكرة:</b> انت شخص عادي بيبدأ من الصفر. كل شهر بتاخد قرار، والفلوس بتتحرك لوحدها.<br><br>' +
+      '<b class="gold">كل شهر:</b> اختار طريقة شغلك (اجتهد / عادي / قصّر)، وخد فرصة الشهر لو عايز، وبعدين اضغط <b>خلّص الشهر</b>.<br><br>' +
+      '<b class="gold">مصادر الفلوس:</b><br>• <b>المرتب:</b> اجتهد عشان تترقى أسرع، بس طاقتك هتنزل.<br>' +
+      '• <b>شغل جانبي:</b> بيكبر مع مهارتك، وبيبقى أعلى لما تقصّر في الشغل الرسمي.<br>' +
+      '• <b>المدخرات:</b> فايدة مضمونة بس أقل من التضخم ساعات.<br>' +
+      '• <b>البورصة:</b> بتطلع وتنزل. اللي بيستحمل بيربح.<br>' +
+      '• <b>المشاريع:</b> أكبر مصدر دخل، وأكبر خطر. بتربح كل شهر وممكن تقفل في أي وقت.<br>' +
+      '• <b>العقارات والشركات الناشئة:</b> فلوس بتتأخر وبتكبر.<br><br>' +
+      '<b class="gold">المستويات:</b> كل ما ثروتك تزيد، بتفتح حاجات جديدة وبتختار امتياز.<br><br>' +
+      '<b class="gold">نصايح:</b><br>• الكاش لوحده بيخسر قدام التضخم.<br>• متحطش كل فلوسك في حاجة واحدة.<br>• القرض بيبقى مفيد لو العائد أعلى من فايدته، وخطر لو الشهر جيه وعندك قسط.<br>• الطاقة والراحة مش رفاهية: لو نزلوا جامد هتتعب وتخسر.<br>• أي حاجة "مضمونة 40% في الشهر" مش حقيقية.' +
+      '</div><button class="btn gold full" id="okhow" style="padding:12px;margin-top:10px">تمام</button>';
+    openSheet(html);
+    $('okhow').onclick = closeSheet;
+  }
+
+  // ---------- الأحداث ----------
+  function bind() {
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-diff],[data-chal],[data-work],[data-quick],[data-stock],[data-biznew],[data-bizup],[data-bizmgr],[data-bizsell],[data-sav],[data-cert],[data-loan],[data-repay],[data-propbuy],[data-propsell],[data-startup],[data-perk],[data-ev]') : null;
+      if (!t) return;
+      var g = function (k) { return t.getAttribute(k); };
+
+      if (g('data-diff')) { sel.diff = g('data-diff'); renderStart(); return; }
+      if (g('data-chal')) { sel.chal = g('data-chal'); renderStart(); return; }
+      if (g('data-work')) { E.setWork(S, g('data-work')); save(); render(); return; }
+      if (g('data-quick') !== null && g('data-quick') !== undefined && t.hasAttribute('data-quick')) {
+        var msg = E.acceptQuick(S, parseInt(g('data-quick'), 10));
+        if (typeof msg === 'string' && /كفاية|خلاص|مفيش/.test(msg)) toast(msg); else toast(msg || 'تم');
+        save(); render(); return;
+      }
+      if (g('data-stock')) { stockSheet(g('data-stock')); return; }
+      if (g('data-biznew')) { var err = E.startBusiness(S, g('data-biznew')); toast(err || 'مبروك! المشروع اتفتح'); save(); render(); return; }
+      if (g('data-bizup')) { var e2 = E.upgradeBusiness(S, parseInt(g('data-bizup'), 10)); toast(e2 || 'المشروع اتطور'); save(); render(); return; }
+      if (g('data-bizmgr')) { var e3 = E.hireManager(S, parseInt(g('data-bizmgr'), 10)); toast(e3 || 'المدير اتوظف'); save(); render(); return; }
+      if (g('data-bizsell')) { var idx = parseInt(g('data-bizsell'), 10); var b = S.biz[idx]; var e4 = E.sellBusiness(S, idx); toast(e4 || ('بعت المشروع بـ ' + raw(b.book * 0.62) + ' ج')); save(); render(); return; }
+      if (g('data-sav')) { savingsAction(g('data-sav')); return; }
+      if (g('data-cert')) { var amt = g('data-cert') === 'max' ? S.cash : parseInt(g('data-cert'), 10); var e5 = E.buyCertificate(S, amt); toast(e5 || 'الشهادة اتقفلت سنة'); save(); render(); return; }
+      if (g('data-loan')) { var la = g('data-loan') === 'max' ? E.loanMax(S) : parseInt(g('data-loan'), 10); var e6 = E.takeLoan(S, la); toast(e6 || ('استلمت ' + raw(la) + ' ج')); save(); render(); return; }
+      if (g('data-repay')) { var e7 = E.repayLoan(S, S.loan.principal); toast(e7 || 'سدّدت القرض'); save(); render(); return; }
+      if (g('data-propbuy')) { var e8 = E.buyProperty(S, g('data-propbuy')); toast(e8 || 'العقار بقى بتاعك'); save(); render(); return; }
+      if (g('data-propsell')) { var e9 = E.sellProperty(S, parseInt(g('data-propsell'), 10)); toast(e9 || 'بعت العقار'); save(); render(); return; }
+      if (g('data-startup')) { var e10 = E.investStartup(S, parseInt(g('data-startup'), 10)); toast(e10 || 'الاستثمار اتحول'); save(); render(); return; }
+      if (g('data-perk')) {
+        var e11 = E.choosePerk(S, g('data-perk'));
+        if (!e11) { toast('امتياز جديد ✨'); save(); closeSheet(); render(); if (S.gameOver || S.won) showEnd(); }
+        return;
+      }
+      if (g('data-ev') !== null && t.hasAttribute('data-ev')) { onEventChoice(parseInt(g('data-ev'), 10)); return; }
+    });
+
+    $('endbtn').onclick = endMonthFlow;
+    document.querySelector('.tabs').addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      tab = b.getAttribute('data-tab');
+      render();
+      window.scrollTo(0, 0);
+    });
+    $('sheet').addEventListener('click', function (e) {
+      if (e.target.id === 'sheet') { if (pendingReport) { } }
+    });
+    document.addEventListener('click', function (e) {
+      if (e.target.id === 'startbtn') startGame();
+      if (e.target.id === 'howto') howTo();
+      if (e.target.id === 'reset') { if (confirm('هتبدأ من جديد وهتضيع كل تقدمك. متأكد؟')) resetGame(); }
+    });
+  }
+
+  function savingsAction(v) {
+    var parts = v.split(':');
+    var err;
+    if (parts[0] === 'dep') {
+      var amt = parts[1] === 'all' ? S.cash : parseInt(parts[1], 10);
+      err = E.depositSavings(S, amt);
+      toast(err || ('حطيت ' + raw(amt) + ' ج في المدخرات'));
+    } else {
+      var amt2 = parts[1] === 'all' ? S.savings : parseInt(parts[1], 10);
+      err = E.withdrawSavings(S, amt2);
+      toast(err || ('سحبت ' + raw(amt2) + ' ج'));
+    }
+    save(); render();
+  }
+
+  function stockSheet(id) {
+    var st = E.STOCKS.filter(function (x) { return x.id === id; })[0];
+    var price = S.prices[id];
+    var qty = S.shares[id] || 0;
+    var cost = S.cost[id] || 0;
+    var val = qty * price;
+    var h = S.hist[id] || [];
+    var prev = h.length > 1 ? h[h.length - 2] : price;
+    var ch = prev ? price / prev - 1 : 0;
+    var html = '<h2>' + st.icon + ' ' + st.name + '</h2>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">' +
+      '<div><div class="big">' + f(price) + '</div><div class="delta ' + (ch >= 0 ? 'green' : 'red') + '">' + pn(ch, 1) + ' الشهر ده</div></div>' +
+      '<div style="text-align:left"><div class="small muted">عندك</div><div style="font-weight:900">' + qty + ' سهم</div><div class="tiny muted">' + f(val) + ' ج</div></div></div>' +
+      (qty ? '<div class="li"><span class="k">متوسط التكلفة</span><span class="v">' + f(cost / qty) + ' ج</span></div>' +
+        '<div class="li"><span class="k">ربح/خسارة</span><span class="v ' + (val - cost >= 0 ? 'green' : 'red') + '">' + (val - cost >= 0 ? '+' : '') + f(val - cost) + ' ج</span></div>' : '') +
+      '<div class="hr"></div>' +
+      '<div class="small muted">كاش عندك: ' + f(S.cash) + ' ج</div>' +
+      '<div class="grid3" style="margin-top:8px">' +
+      '<button class="btn sm green" data-buy="1">اشتري 1</button>' +
+      '<button class="btn sm green" data-buy="10">اشتري 10</button>' +
+      '<button class="btn sm green" data-buy="max">أقصى</button>' +
+      '</div>' +
+      (qty ? '<div class="grid3" style="margin-top:6px">' +
+        '<button class="btn sm red" data-sell="1">بيع 1</button>' +
+        '<button class="btn sm red" data-sell="half">بيع نص</button>' +
+        '<button class="btn sm red" data-sell="all">بيع الكل</button></div>' : '');
+    openSheet(html);
+    var panel = $('sheet').querySelector('.panel');
+    panel.querySelectorAll('[data-buy]').forEach(function (b) {
+      b.onclick = function () {
+        var n = b.getAttribute('data-buy');
+        var shares = n === 'max' ? Math.floor(S.cash / price) : parseInt(n, 10);
+        if (shares <= 0) return toast('الكاش مش كفاية');
+        var err = E.buyStock(S, id, shares);
+        if (err) return toast(err);
+        toast('اشتريت ' + shares + ' سهم');
+        save(); render(); stockSheet(id);
+      };
+    });
+    panel.querySelectorAll('[data-sell]').forEach(function (b) {
+      b.onclick = function () {
+        var n = b.getAttribute('data-sell');
+        var shares = n === 'all' ? qty : n === 'half' ? Math.floor(qty / 2) : parseInt(n, 10);
+        if (shares <= 0) return toast('معندكش أسهم');
+        var err = E.sellStock(S, id, shares);
+        if (err) return toast(err);
+        toast('بعت ' + shares + ' سهم');
+        save(); render(); stockSheet(id);
+      };
+    });
+  }
+
+  function startGame() {
+    S = E.newGame({ diff: sel.diff, challenge: sel.chal, seed: Math.floor(Math.random() * 1e9) });
+    save();
+    $('endmonth').style.display = 'block';
+    document.querySelector('.tabs').style.display = 'flex';
+    tab = 'home';
+    render();
+    toast('يلا نبدأ 💪');
+  }
+
+  // ---------- الخلف ----------
+  window.__back = function () {
+    if (sheetOpen()) { closeSheet(); return true; }
+    if (S && tab !== 'home') { tab = 'home'; render(); return true; }
+    return false;
+  };
+
+  // ---------- الإقلاع ----------
+  function boot() {
+    bind();
+    var saved = load();
+    if (saved) {
+      S = saved;
+      $('endmonth').style.display = 'block';
+      document.querySelector('.tabs').style.display = 'flex';
+      if (S.pending && S.pending.length) { render(); showEvent(); }
+      else if (S.perkOffer && S.perkOffer.length) { render(); showPerk(); }
+      else if (S.gameOver || S.won) { render(); showEnd(); }
+      else render();
+    } else {
+      renderStart();
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+</script>
+</body>
+</html>
