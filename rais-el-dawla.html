@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>رئيس الدولة</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#080d17;color:#e8eef8;
+  font-family:"Noto Kufi Arabic","Noto Naskh Arabic",Tahoma,"Segoe UI",Arial,sans-serif;
+  font-size:15px;line-height:1.5;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+input{font-family:inherit}
+.app{display:flex;flex-direction:column;height:100%;max-width:560px;margin:0 auto;position:relative;overflow:hidden}
+.hidden{display:none!important}
+
+/* ---------- start screen ---------- */
+#start{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;overflow-y:auto;
+  background:radial-gradient(120% 80% at 50% 0%,#1b2a46 0%,#0b1220 55%,#070b12 100%);padding:18px 14px 26px}
+.logo{text-align:center;margin:6px 0 2px}
+.logo h1{margin:0;font-size:30px;letter-spacing:.5px;color:#f4d58d;text-shadow:0 2px 18px rgba(217,164,65,.35)}
+.logo p{margin:6px 6px 0;font-size:13px;color:#8fa3c0;line-height:1.6}
+.sec-title{font-size:13px;color:#7f93b0;margin:18px 4px 8px;font-weight:700}
+.diffs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.diff{border:1px solid #22314c;background:#111b2c;border-radius:12px;padding:10px 8px;text-align:center;transition:.15s}
+.diff .n{font-weight:700;font-size:14px}
+.diff .d{font-size:11px;color:#7f93b0;margin-top:2px}
+.diff.sel{border-color:#d9a441;background:#1d2436;box-shadow:0 0 0 1px #d9a441 inset}
+.diff.sel .n{color:#f4d58d}
+.cards{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.ccard{display:flex;align-items:center;gap:10px;border:1px solid #22314c;background:#111b2c;border-radius:14px;padding:10px 12px;transition:.15s}
+.ccard .fl{font-size:26px;line-height:1}
+.ccard .info{flex:1;min-width:0}
+.ccard .nm{font-weight:700;font-size:15px}
+.ccard .meta{font-size:11px;color:#7f93b0;margin-top:2px}
+.ccard .st{font-size:12px;color:#f4d58d;white-space:nowrap}
+.ccard.sel{border-color:#d9a441;background:#1a2337;box-shadow:0 0 0 1px #d9a441 inset}
+.ccard.dis{opacity:.42}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:14px;padding:14px 16px;
+  font-weight:700;font-size:16px;background:#1a2437;border:1px solid #2a3b58;transition:.12s;min-height:50px}
+.btn:active{transform:scale(.98)}
+.btn.gold{background:linear-gradient(180deg,#e3b357,#c9962f);color:#1b1405;border-color:#f0cd85;box-shadow:0 6px 18px rgba(217,164,65,.25)}
+.btn.green{background:linear-gradient(180deg,#2fbf8a,#1f9c6f);color:#04140e;border-color:#57d9a8}
+.btn.red{background:linear-gradient(180deg,#e05c5c,#b83c3c);color:#fff;border-color:#f08a8a}
+.btn.ghost{background:#131d2e;border-color:#2a3b58;color:#cfe0f5}
+.btn[disabled],.btn.off{opacity:.4;pointer-events:none}
+.btn.sm{padding:9px 12px;font-size:13px;min-height:40px;border-radius:11px}
+.btn:disabled{opacity:.4}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.grow{flex:1}
+
+/* ---------- top bar ---------- */
+#top{flex:0 0 auto;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;background:#0c1523;border-bottom:1px solid #1a2740}
+.topline{display:flex;align-items:center;gap:8px}
+.topline .who{font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px}
+.topline .who .fl{font-size:20px}
+.topline .date{margin-inline-start:auto;font-size:12px;color:#8fa3c0;background:#131f33;border:1px solid #22314c;
+  border-radius:9px;padding:3px 8px;white-space:nowrap}
+.topline .date b{color:#e8eef8}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:7px}
+.kpi{background:#111b2c;border:1px solid #1e2c45;border-radius:10px;padding:5px 6px;text-align:center;min-width:0}
+.kpi .k{font-size:10px;color:#7f93b0;white-space:nowrap}
+.kpi .v{font-size:14px;font-weight:700;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .d{font-size:10px;margin-top:0}
+.up{color:#3ecf8e}.down{color:#e06868}.flat{color:#8fa3c0}
+
+/* ---------- screens ---------- */
+#screens{flex:1 1 auto;position:relative;overflow:hidden}
+.screen{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 10px 20px;display:none}
+.screen.on{display:block}
+.screen.map{padding:0;overflow:hidden}
+
+/* ---------- map ---------- */
+#mapwrap{position:absolute;inset:0;overflow:hidden;background:#0a1424}
+#mapsvg{display:block;width:100%;height:100%;touch-action:none}
+.land{stroke:#0a1424;stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer}
+.land.mine{fill:#d9a441}
+.land.ally{fill:#2f9c74}
+.land.war{fill:#c4453f}
+.land.occ{fill:#c9813a}
+.land.sanction{fill:#7a5aa8}
+.land.neutral{fill:#33496b}
+.land.dead{fill:#243149}
+.land.sel{stroke:#f4d58d;stroke-width:2}
+.mapui{position:absolute;top:8px;inset-inline-start:8px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.mbtn{width:40px;height:40px;border-radius:11px;background:#111b2cdd;border:1px solid #2a3b58;display:flex;
+  align-items:center;justify-content:center;font-size:17px;backdrop-filter:blur(4px)}
+.mbtn:active{background:#1d2a42}
+.maplegend{position:absolute;bottom:8px;inset-inline-start:8px;z-index:5;background:#0d1626cc;border:1px solid #22314c;
+  border-radius:10px;padding:6px 8px;font-size:10px;color:#9fb2cc;display:flex;gap:8px;flex-wrap:wrap;max-width:70%}
+.maplegend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:3px}
+.zoomhint{position:absolute;bottom:8px;inset-inline-end:8px;z-index:5;font-size:10px;color:#6f83a0;background:#0d1626cc;
+  padding:5px 8px;border-radius:8px;border:1px solid #1e2c45}
+
+/* ---------- cards / lists ---------- */
+.card{background:#111b2c;border:1px solid #1e2c45;border-radius:14px;padding:12px;margin-bottom:10px}
+.card h3{margin:0 0 8px;font-size:14px;color:#cfe0f5;display:flex;align-items:center;gap:6px}
+.card h3 .tag{margin-inline-start:auto;font-size:11px;color:#7f93b0;font-weight:400}
+.muted{color:#8fa3c0;font-size:12px}
+.tiny{font-size:11px;color:#6f83a0}
+.sep{height:1px;background:#1c2a42;margin:10px 0}
+.chart{width:100%;height:52px;display:block}
+.list{display:flex;flex-direction:column;gap:7px}
+.item{display:flex;align-items:center;gap:9px;background:#0f1828;border:1px solid #1c2a42;border-radius:12px;padding:9px 10px}
+.item .fl{font-size:20px}
+.item .nm{font-weight:700;font-size:13.5px}
+.item .sub{font-size:11px;color:#7f93b0}
+.item .end{margin-inline-start:auto;text-align:center;font-size:11px;white-space:nowrap}
+.rel{font-weight:700;font-size:13px}
+.pill{display:inline-block;font-size:10px;padding:2px 6px;border-radius:6px;background:#1a2740;color:#9fb2cc;margin-inline-start:4px}
+.pill.g{background:#123a2c;color:#5ee0a8}.pill.r{background:#3a1616;color:#f08a8a}
+.pill.y{background:#3a2f12;color:#f0c96a}.pill.p{background:#2a1f3d;color:#c3a6f0}
+</style>
+<style>
+/* ---------- budget ---------- */
+.budget-head{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.budget-head .big{font-size:22px;font-weight:800;color:#f4d58d}
+.budget-head .lbl{font-size:12px;color:#8fa3c0}
+.alloc{margin-bottom:12px}
+.alloc .top{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.alloc .nm{font-size:13.5px;font-weight:700}
+.alloc .eff{font-size:11px;color:#7f93b0;margin-inline-start:auto;text-align:end}
+.alloc .amt{font-size:13px;font-weight:700;color:#f4d58d;min-width:52px;text-align:start}
+.alloc .val{font-size:13px;font-weight:700;min-width:42px;text-align:start}
+input[type=range]{-webkit-appearance:none;width:100%;height:30px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#1b2740}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;
+  background:#e8b95c;border:3px solid #0b1220;margin-top:-9px;box-shadow:0 2px 8px #0008}
+input[type=range].eco::-webkit-slider-thumb{background:#3ecf8e}
+input[type=range].mil::-webkit-slider-thumb{background:#e06868}
+input[type=range].edu::-webkit-slider-thumb{background:#5b9bf0}
+input[type=range].hea::-webkit-slider-thumb{background:#c98ae0}
+input[type=range].inf::-webkit-slider-thumb{background:#e8b95c}
+.sum{display:flex;justify-content:space-between;align-items:center;background:#0f1828;border:1px solid #1c2a42;
+  border-radius:12px;padding:9px 12px;margin:4px 0 10px;font-size:13px}
+.sum b{font-size:15px}
+.bar{height:6px;border-radius:3px;background:#1b2740;overflow:hidden;display:flex;margin-top:6px}
+.bar i{display:block;height:100%}
+.warn{background:#3a1616;border:1px solid #6b2a2a;color:#f5b0b0;border-radius:10px;padding:8px 10px;font-size:12px;margin-bottom:8px}
+
+/* ---------- sheets & modals ---------- */
+#scrim{position:fixed;inset:0;background:#000a;z-index:40;opacity:0;pointer-events:none;transition:.2s}
+#scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:45;background:#0f1828;border-top:1px solid #2a3b58;
+  border-radius:18px 18px 0 0;max-height:82vh;display:flex;flex-direction:column;
+  transform:translateY(102%);transition:transform .24s cubic-bezier(.3,.9,.4,1);padding-bottom:env(safe-area-inset-bottom)}
+.sheet.on{transform:translateY(0)}
+.sheet .sh-head{display:flex;align-items:center;gap:8px;padding:12px 14px 8px;border-bottom:1px solid #1c2a42;flex:0 0 auto}
+.sheet .sh-head .fl{font-size:26px}
+.sheet .sh-head .t{font-weight:800;font-size:17px}
+.sheet .sh-head .s{font-size:11px;color:#8fa3c0}
+.sheet .sh-head .x{margin-inline-start:auto;width:34px;height:34px;border-radius:50%;background:#1a2740;
+  display:flex;align-items:center;justify-content:center;font-size:16px}
+.sheet .sh-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 14px 16px;flex:1 1 auto}
+.grab{width:40px;height:4px;border-radius:2px;background:#2a3b58;margin:6px auto 0}
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:14px}
+.modal.on{display:flex}
+.modal .back{position:absolute;inset:0;background:#000b}
+.modal .box{position:relative;width:100%;max-width:420px;max-height:88vh;overflow-y:auto;background:#101a2b;
+  border:1px solid #2a3b58;border-radius:18px;padding:16px;box-shadow:0 20px 60px #000a}
+.modal .box h2{margin:0 0 6px;font-size:19px;color:#f4d58d}
+.modal .box .desc{font-size:13.5px;color:#cfe0f5;line-height:1.65;margin-bottom:12px}
+.choice{display:block;width:100%;text-align:start;background:#16233a;border:1px solid #2a3b58;border-radius:12px;
+  padding:11px 12px;margin-bottom:8px;font-size:13.5px;line-height:1.5}
+.choice b{display:block;font-size:14px;margin-bottom:2px}
+.choice .ef{font-size:11px;color:#8fa3c0;margin-top:3px}
+.choice:active{background:#1d2d49}
+
+/* ---------- nav ---------- */
+#nav{flex:0 0 auto;display:grid;grid-template-columns:repeat(5,1fr);background:#0c1523;border-top:1px solid #1a2740;
+  padding-bottom:env(safe-area-inset-bottom)}
+.nb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 8px;font-size:10px;color:#7f93b0;min-height:52px;justify-content:center}
+.nb .ic{font-size:19px;line-height:1}
+.nb.on{color:#f4d58d}
+.nb.on .ic{transform:translateY(-1px)}
+.nb .badge{position:absolute;margin-top:-16px;margin-inline-start:16px;background:#e05c5c;color:#fff;border-radius:9px;
+  font-size:9px;padding:1px 5px;font-weight:700}
+.turnbar{flex:0 0 auto;padding:8px 10px;background:#0c1523}
+.turnbar .btn{width:100%}
+
+/* ---------- toasts / log ---------- */
+#toasts{position:fixed;top:calc(8px + env(safe-area-inset-top));left:8px;right:8px;z-index:70;display:flex;
+  flex-direction:column;gap:6px;pointer-events:none;align-items:center}
+.toast{background:#16233aee;border:1px solid #2a3b58;border-radius:12px;padding:9px 13px;font-size:12.5px;
+  max-width:92%;box-shadow:0 8px 24px #0008;animation:tin .25s ease-out}
+.toast.gold{border-color:#d9a441;color:#f4d58d}
+.toast.bad{border-color:#8a3434;color:#f5b0b0}
+@keyframes tin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.logline{font-size:12.5px;padding:6px 0;border-bottom:1px solid #16223a;display:flex;gap:7px;align-items:flex-start}
+.logline:last-child{border-bottom:0}
+.logline .ic{flex:0 0 auto;font-size:13px}
+.logline .tx{flex:1;line-height:1.55}
+.ms{margin-bottom:10px}
+.ms .nm{font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:6px}
+.ms .ds{font-size:11.5px;color:#8fa3c0;margin-top:2px}
+.ms.done .nm{color:#5ee0a8}
+.ms.done .nm .tick{color:#3ecf8e}
+.pbar{height:7px;border-radius:4px;background:#1b2740;overflow:hidden;margin-top:6px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,#d9a441,#f4d58d)}
+.bigstat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bigstat .b{background:#0f1828;border:1px solid #1c2a42;border-radius:12px;padding:9px}
+.bigstat .b .k{font-size:11px;color:#8fa3c0}
+.bigstat .b .v{font-size:18px;font-weight:800;margin-top:2px}
+.tagline{font-size:11.5px;color:#8fa3c0;margin-top:-2px;margin-bottom:8px}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.act .btn{min-height:44px;font-size:13px;padding:10px 8px}
+.warseg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.warseg .btn{min-height:42px;font-size:12px;padding:8px 4px}
+.warseg .btn.sel{outline:2px solid #f4d58d}
+.front{height:10px;border-radius:5px;background:#c4453f;overflow:hidden;margin:8px 0 4px;position:relative}
+.front i{display:block;height:100%;background:#3ecf8e;transition:width .4s}
+.frontlbl{display:flex;justify-content:space-between;font-size:10px;color:#8fa3c0}
+.statline{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;border-bottom:1px solid #16223a}
+.statline:last-child{border-bottom:0}
+.statline b{font-weight:700}
+.flag-big{font-size:40px;text-align:center;margin-bottom:4px}
+.center{text-align:center}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.spacer{height:10px}
+</style>
+</head>
+<body>
+<div id="start">
+  <div class="logo">
+    <h1>رئيس الدولة</h1>
+    <p>دولة واحدة على الخريطة. ميزانية، جيش، شعب، ونيّة.<br>من أول شهر لحد ما اسمك يبقى رقم في معادلة العالم.</p>
+  </div>
+  <div id="continueBox"></div>
+  <div class="sec-title">مستوى الصعوبة</div>
+  <div class="diffs" id="diffList"></div>
+  <div class="sec-title">اختار دولتك</div>
+  <div class="cards" id="countryList"></div>
+  <div class="spacer"></div>
+  <button class="btn gold" id="btnStart">استلم الحكم</button>
+  <p class="tiny center" style="margin-top:12px;line-height:1.7">لعبة خيالية: الدول وحدات على الخريطة، والأرقام افتراضية. مفيش محتوى عن أشخاص حقيقيين.</p>
+</div>
+
+<div class="app hidden" id="app">
+  <div id="top">
+    <div class="topline">
+      <div class="who"><span class="fl" id="myFlag">🏛️</span><span id="myName">—</span></div>
+      <div class="date"><b id="dateM">—</b></div>
+    </div>
+    <div class="strip" id="strip"></div>
+  </div>
+  <div id="screens">
+    <div class="screen map on" id="sc-map">
+      <div id="mapwrap">
+        <svg id="mapsvg" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet"><g id="mapg"></g></svg>
+      </div>
+      <div class="mapui">
+        <button class="mbtn" id="zoomIn" aria-label="تكبير">+</button>
+        <button class="mbtn" id="zoomOut" aria-label="تصغير">−</button>
+        <button class="mbtn" id="zoomReset" aria-label="إعادة">◎</button>
+        <button class="mbtn" id="btnFind" aria-label="بحث">🔍</button>
+      </div>
+      <div class="maplegend">
+        <span><i style="background:#d9a441"></i>دولتك</span>
+        <span><i style="background:#2f9c74"></i>حليف</span>
+        <span><i style="background:#c4453f"></i>حرب</span>
+        <span><i style="background:#c9813a"></i>محتلة</span>
+        <span><i style="background:#33496b"></i>محايد</span>
+      </div>
+      <div class="zoomhint">إصبعين للتكبير</div>
+    </div>
+    <div class="screen" id="sc-budget"></div>
+    <div class="screen" id="sc-dip"></div>
+    <div class="screen" id="sc-war"></div>
+    <div class="screen" id="sc-prog"></div>
+  </div>
+  <div class="turnbar"><button class="btn gold" id="btnTurn">أنهي الشهر ▸</button></div>
+  <div id="nav">
+    <button class="nb on" data-tab="map"><span class="ic">🗺️</span>الخريطة</button>
+    <button class="nb" data-tab="budget"><span class="ic">💰</span>الميزانية</button>
+    <button class="nb" data-tab="dip"><span class="ic">🤝</span>الدبلوماسية<span class="badge hidden" id="dipBadge">0</span></button>
+    <button class="nb" data-tab="war"><span class="ic">⚔️</span>الحرب<span class="badge hidden" id="warBadge">0</span></button>
+    <button class="nb" data-tab="prog"><span class="ic">🏆</span>التقدم</button>
+  </div>
+</div>
+
+<div id="scrim"></div>
+<div class="sheet" id="sheet">
+  <div class="grab"></div>
+  <div class="sh-head"><span class="fl" id="shFlag">🏳️</span>
+    <div><div class="t" id="shTitle">—</div><div class="s" id="shSub">—</div></div>
+    <button class="x" id="shClose">✕</button>
+  </div>
+  <div class="sh-body" id="shBody"></div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="back" id="modalBack"></div>
+  <div class="box" id="modalBox"></div>
+</div>
+
+<div id="toasts"></div>
+<script>
+const MAP=[{"id":"USA","iso2":"US","ar":"الولايات المتحدة","en":"United States of America","cont":"North America","gdp":2410.5,"pop":328239523,"terr":"plain","cx":168.4,"cy":124.6,"nb":["CAN","RUS","MEX"],"d":"M158.8,113.9 235.7,113.9 236.6,112.8 238,114.8 245.4,116.3 254.5,115.8 264.2,119.7 270.7,124 271.8,129 269.1,133.1 270.3,134.2 280.7,130.9 280.1,129.3 281.3,128.8 286.6,128.8 292,125 301.4,125 303.7,123.7 307.7,118.2 311.7,119.3 311.7,123 314,125.5 305.2,128.7 303.3,132.4 305.7,134.3 295.2,136.3 300.2,136.3 294.6,136.8 291.9,141.8 290.2,140.3 291.5,143.3 289.1,146.6 289.7,144.6 287.9,141.3 288,144.2 286.1,143.8 288.1,144.7 289.6,151.2 280.4,157 274.1,162.7 274.1,166.6 277.6,175.3 276.7,180 274.5,180 273,178.1 269.8,172.5 270.4,170.7 267.5,166.8 263.6,167.7 260,165.6 251.1,166.2 251.6,169 241,167.3 237,168.1 230.2,172.7 230.2,178.1 229.1,178.2 224.9,176.8 219.6,168.4 215.3,167.3 213.6,169.5 211.3,168.7 204.1,161.8 191.6,163 181.3,159.1 174.6,159.6 170.8,155.5 164.9,153.9 154.4,138 154.1,131.2 155.8,123.5 153.6,116.2 158,116.6 159.5,119.2 158.8,113.9ZM108.4,56.4 108.3,82.5 113.8,83.3 118.2,86.4 123.7,83.9 129.6,87.7 134.1,92.9 138.9,94.7 137.4,97.8 133.4,95.8 132.6,93.4 129.1,91.2 127.6,88.5 120.5,88.3 111.5,84.6 91.3,80.9 88.3,81.5 88.8,83.4 78.6,85.7 79.4,81.3 82.4,80.5 81.6,79.8 72.2,85.1 74.2,86.5 71.6,88.5 65.8,90.5 59.9,94.5 41.8,98.4 59.2,91.6 61.9,90.1 63.8,86.3 58.2,87.7 54.6,85.9 50.1,87 50.3,84.4 48.6,83.4 44.9,83.9 40.7,81.9 40.7,80.4 38.6,79.2 39.6,77.6 42.9,74.6 47,74.8 53.4,72.9 51.3,71.1 53.4,70 41.8,71 37.7,70.3 33,67.6 43.1,65.1 45.4,65.1 45,66.5 50.9,66.3 36.8,60.1 38.3,58.7 43.2,58.6 50.3,54.6 65.1,51.8 71.3,53.6 108.4,56.4ZM74.4,89 77.4,90 72.2,92.4 70.8,91.7 70.4,90.4 74.4,89ZM23,72.8 31.4,74.2 29.1,75.1 25.9,74 23.5,74.1 22.8,73.9 23,72.8ZM68.3,194.2 70,195.8 67.5,197.5 66.5,195.3 67.1,193.7 68.3,194.2ZM37.6,82.3 39.8,82.5 40.1,83.6 38.4,84 34.8,82.7 37.6,82.3Z"},{"id":"CHN","iso2":"CN","ar":"الصين","en":"People's Republic of China","cont":"Asia","gdp":1932.6,"pop":1397715000,"terr":"plain","cx":789.9,"cy":150.5,"nb":["KAZ","RUS","LAO","MMR","VNM","PRK","MNG","IND","BGD","NPL","PAK","AFG","TJK","KGZ"],"d":"M722.9,132.4 722.7,130.8 724.6,130.1 722.1,125.2 729.1,123.5 731.1,118.5 736.6,119.4 738.1,118.2 738.2,115.4 743.8,113.1 744.5,115 750.8,117.5 752.7,119.8 751.6,123 752.6,124.2 764.7,127.1 767.6,131.3 780.1,131.5 791.6,134.5 803.5,131.9 810.6,128.5 809.3,126.5 810.8,124.7 815.2,125.5 826.2,120.4 832.4,120.3 832.7,119.3 828,116.5 821.5,117.4 820.8,116.3 824.1,111.4 827.4,112.5 831.4,110.7 835.4,105.7 835.3,104.1 833.8,103.5 839.6,101.6 849.9,103.4 854.6,111.8 859.4,112.7 862.7,114.6 863.9,117.2 875.1,115.3 869.7,124.6 864,125.1 864.3,130.8 862.9,130.8 862.9,132.2 861.1,130.6 860,132.2 855.7,133.3 856.1,134.8 852.4,133.8 845.2,139.1 836.3,142 839.4,137.7 837.9,136.3 826.5,142.4 832.5,146.8 835.6,144.8 839.9,146 840.3,147.4 836.4,148.2 831,153 834,154.6 838.6,162 838.6,164 836.8,164.8 839.1,167.1 838,171.6 836.5,171.8 829.6,181.8 821.9,186.7 817.1,188.3 816.1,187.4 807.7,190.6 806.8,193.5 805.2,193.7 805.2,190.6 797.3,189.4 796,188.3 796.5,186.7 792.6,185.1 782.4,188 782.8,191.2 781.3,191.1 781,189.3 778.9,190.1 775.7,188.6 776.5,186.3 774.7,185.7 774.1,183.2 771.1,183.6 771.5,180.3 774.1,178 774.1,173.6 772,171.3 767.4,171.1 768.3,169.9 767,168.2 765,169.4 762.7,168.7 757,172.5 750,171.4 746.7,174.2 746.5,172 738.4,171.7 718.7,162.5 717.9,159.4 719.9,159.8 720,158.3 719.2,154.7 716.2,151.4 711.6,150.3 708.3,146.1 708,143.4 705.4,143 704.7,140.5 707.7,137.9 712.6,137.7 713.6,135.9 717.2,135.6 722.9,132.4ZM804.1,199.5 801.8,198.6 801.7,196.2 803.1,194.9 807.7,194.2 808.4,195.3 806.5,198.1 804.1,199.5Z"},{"id":"JPN","iso2":"JP","ar":"اليابان","en":"Japan","cont":"Asia","gdp":1092.2,"pop":126264931,"terr":"island","cx":881.9,"cy":143.6,"nb":["RUS"],"d":"M894.1,141.2 891.6,144 891.6,146.8 890.6,149 891,150.4 889.6,152.4 886,153.7 881.2,153.9 877.2,157 875.3,156 875.2,153.9 870.4,154.5 867.1,155.8 863.9,155.9 866.7,157.9 864.8,162.6 863,163.8 861.7,162.7 862.4,160.2 860.6,159.4 859.5,157.5 862.1,156.7 868.4,151.6 873.9,150.7 876.9,151.3 879.8,146.4 881.6,147.7 887.3,143.8 889,140.4 888.6,137.3 889.7,135.6 892.7,135.1 894.2,138.9 894.1,141.2ZM901.7,127.9 903.7,126.7 904.3,129.8 900.2,130.6 897.7,133.3 893.4,131.4 891.9,134.5 888.8,134.5 888.4,131.8 889.8,129.6 892.7,129.5 894.4,123.5 897.6,126.4 901.7,127.9ZM867.7,157 869.2,155.4 870.8,155.7 872,154.5 874,155.1 874.4,156.1 872.8,157.8 871.6,156.9 870.2,157.5 869.5,159.2 867.7,158.4 867.7,157Z"},{"id":"DEU","iso2":"DE","ar":"ألمانيا","en":"Germany","cont":"Europe","gdp":939.1,"pop":83132799,"terr":"plain","cx":529.2,"cy":107.7,"nb":["FRA","SWE","POL","AUT","CHE","BEL","NLD","ITA","DNK","CZE"],"d":"M539.2,100.7 541.7,108 534,110.4 534.8,112.4 537.8,114.2 535.8,115.9 535.9,118.1 520.7,117.7 522.5,113.8 518.5,113.3 516.8,110.8 516.6,106 519,104.9 519.7,100.9 522.6,101.3 524.4,99.9 523.7,97.3 527.6,97.3 530.4,100 534.8,98.7 539.2,100.7Z"},{"id":"IND","iso2":"IN","ar":"الهند","en":"India","cont":"Asia","gdp":797.5,"pop":1366417754,"terr":"plain","cx":729.9,"cy":189.6,"nb":["MMR","BGD","NPL","PAK","LKA","CHN"],"d":"M770.4,171.5 769.8,174.8 767.8,174.3 764.2,176.2 761.4,183.7 759.2,183.1 758.8,188.1 757.4,188.8 756,184.4 754.7,186.2 753.2,184.7 756.6,180.6 749.8,179.8 749.5,177.9 746,176.5 745,178.4 747,179.9 744.7,181.9 746.4,182.7 746.9,189.7 741.6,190.3 741.8,192.4 740.3,194 736.3,195.9 728.3,202.7 728.3,204 723.1,205.8 721.8,221.2 720.4,221.4 719.1,223.5 720,224.4 717.4,225.2 715.4,227.9 712.8,225.3 704.3,205.6 701.8,190.7 695.8,192 692.1,188.6 693.5,187.6 692.6,186.5 689.4,184.2 691.2,182.3 697.3,182.3 694.9,176.4 693.1,175.2 696.2,172.3 699.4,172.5 706.7,163.9 706.7,162 709.1,160.4 706.8,159 704.9,154.7 706.2,153.5 713.5,153.7 716.2,151.4 719.2,154.7 720,158.3 719.9,159.8 717.9,159.4 718.7,162.5 725.3,166.2 722.5,170 731.4,174 744.6,176.6 744.8,172.6 746.5,172 746.8,174.7 749.3,175.8 755.6,175.4 754.7,172.9 762.7,168.7 765,169.4 767,168.2 768.3,169.9 767.4,171.1 770.4,171.5Z"},{"id":"GBR","iso2":"GB","ar":"المملكة المتحدة","en":"United Kingdom","cont":"Europe","gdp":791.4,"pop":66834405,"terr":"island","cx":491.8,"cy":99.2,"nb":["FRA","BEL","IRL"],"d":"M491.4,101.7 491.8,100 489.9,98.3 486.5,97.8 485.9,97.1 486.9,95.8 486,95 484.5,96.4 484.3,93.7 482.9,92.3 483.9,89.4 486.1,87.1 491.7,87.1 488.7,90.1 494.6,89.8 493.8,92 491.3,94.5 494.2,94.7 496.9,98.3 498.8,98.7 501.3,103 504.7,103.5 504.3,105.3 502.9,106.1 504,107.5 501.5,109 493.1,109.7 491.8,109.2 490,110.5 487.4,110.2 485.4,111.2 484,110.7 488,107.7 490.5,107.1 486.2,106.7 485.4,105.6 488.3,104.7 486.7,103.2 487.3,101.4 491.4,101.7ZM482.8,100.4 479,99.8 479.5,98.3 479,96.9 481.3,96.7 484.3,98.5 482.8,100.4Z"},{"id":"FRA","iso2":"FR","ar":"فرنسا","en":"France","cont":"Europe","gdp":773.8,"pop":67059887,"terr":"plain","cx":437.5,"cy":176.0,"nb":["BRA","SUR","DEU","CHE","BEL","NLD","ESP","ITA","GBR"],"d":"M517.2,112.6 522.5,113.8 520.7,117.7 518.7,117.9 516.8,120.2 516.7,121.5 518.1,121 519,122.2 519.7,124.1 518.7,124.9 519.5,127.1 521,127.4 520.7,128.6 518.1,130.2 512.7,129.4 508.6,130.3 508.3,132 505.1,132.4 494.7,129.4 496.2,127.7 496.7,122.2 491.8,117.9 487.5,116.8 487.2,114.8 495.5,114.9 494.6,111.7 497.3,112.9 503.7,110.8 504.6,108.5 507,107.9 511.9,111.4 517.2,112.6ZM356.5,238.5 352.9,244.1 348.5,243.6 350,239.9 348.7,236.4 350.1,234 353.1,235 356.5,238.5ZM524.3,131.6 526.1,130.5 526.6,132.9 525.6,135.1 524.4,134.5 523.7,132.6 524.3,131.6Z"},{"id":"ITA","iso2":"IT","ar":"إيطاليا","en":"Italy","cont":"Europe","gdp":654.6,"pop":60297396,"terr":"mountain","cx":534.9,"cy":133.7,"nb":["FRA","AUT","DEU","HRV","CHE"],"d":"M529,119.7 530.7,120.1 533.8,119.1 534.4,120.1 538.4,120.8 538.7,123.4 536.5,123 534.2,123.9 534.1,126.1 535,127.5 537.6,128.9 539,131.2 542.1,133.5 544.2,133.4 544.9,134.1 544.1,134.6 551,137.9 550.8,139.4 549.3,138.1 546.9,137.7 545.7,139.5 547.7,140.5 547.4,141.9 546.2,142.1 544.7,144.5 543.6,144.7 544.7,141.8 542.8,138.8 531.1,132.3 529.2,130.7 528.3,128 524.7,126.8 520.7,128.6 521,127.4 519.5,127.1 518.7,124.9 519.7,124.1 519,122.2 520.2,122.8 523.1,121.8 524.9,122.1 525.5,121 528.8,120.9 529,119.7ZM541,144 543.1,143.8 541.9,148.3 534.5,145.5 534.9,144.1 541,144ZM524.2,136.4 525.6,135.5 527.2,137.5 526.9,141.2 525.6,141 524.5,141.9 523.4,141.2 522.7,136.2 524.2,136.4Z"},{"id":"BRA","iso2":"BR","ar":"البرازيل","en":"Brazil","cont":"South America","gdp":624.6,"pop":211049527,"terr":"jungle","cx":349.0,"cy":289.7,"nb":["ARG","URY","BOL","PER","COL","VEN","GUY","SUR","FRA","PRY"],"d":"M351.7,343.8 351,342.2 352.2,340.9 350.6,339 341.7,333.6 339.9,333.9 351,324.8 351,322.6 349.6,321 348.3,321.5 349.2,316.7 346.1,316.5 345,312.1 339.1,311.4 338.4,306 340.3,300.5 338.1,298 338.2,295.3 332.9,295.2 331.9,288.3 321.3,284.6 318.3,282.1 318.5,277.1 314.9,277.6 310.4,280.6 304,280.6 304.2,276.4 301.9,278 299.5,277.9 296.6,276.3 297.2,275.1 294.5,270.9 296.9,268.4 297.5,264.7 303.3,261.8 305.9,261.9 307.2,253.1 305.5,248.5 307.6,248.3 307.7,247.3 306.1,247 306.1,245.2 312.4,244.3 313.7,246.9 317.9,247.8 324,243.9 321.5,243.1 321.2,239.5 320,238.7 324.7,239.5 330.6,237.4 331.3,235.6 333.4,236.1 334.6,239 333.4,242.3 336,246.3 340.7,244.6 344.5,245 344.5,243 352.9,244.1 357.5,238.3 359.7,244.7 361.2,245.2 361.3,247.1 359.2,249.4 360,250.2 364.9,250.7 365,253.4 367.2,251.6 375.3,254.3 376.6,255.9 376.2,257.5 379.4,256.6 388.9,258 396.6,263.4 401.1,264.3 403.5,270.4 402.4,275 392.6,286.3 390.9,299.6 386.3,310.9 383.4,313.8 376,314.9 367.6,319.1 365.3,321.9 364.2,329.7 351.7,343.8Z"},{"id":"CAN","iso2":"CA","ar":"كندا","en":"Canada","cont":"North America","gdp":605.1,"pop":37589262,"terr":"plain","cx":231.0,"cy":76.7,"nb":["USA"],"d":"M158.8,113.9 146,108.8 144.5,106.3 144.9,104.6 141.3,103.5 140.8,101.2 137.5,99.2 138.9,94.7 134.1,92.9 129.6,87.7 123.7,83.9 118.2,86.4 113.8,83.3 108.3,82.5 108.4,56.4 120.8,58.6 126.6,56.6 130.8,56.9 139.5,55 141.4,56.2 144.1,54.2 150.7,57 154.4,55.1 154.8,57.2 162.6,56.1 179.9,58.6 183.6,60 179.7,61.4 184.7,62 194.6,61.2 197.6,62.8 200.6,61.4 197.7,60.2 199.5,59.3 205.1,58.9 210.2,61.1 218.2,62.1 226.5,61.7 226.2,60 228.7,59.5 233,60.4 233,63.1 234.8,60.9 237,60.9 238.2,58.1 232,55.3 232.2,52.2 235.5,50.2 242,51.9 245.8,55 243.3,56.4 248.5,57 248.5,59.8 252.2,57.6 255.5,59.4 254.7,61.5 257.4,63.3 262.3,58.9 262.4,55.9 270.5,56.5 274.2,57.9 274.4,59.3 272.3,60.7 274.3,62.2 273.9,63.6 268.5,65.5 261.8,65.1 257.4,70.1 248,73.3 247.9,75.1 244.6,75.5 238.2,80.8 237,86.3 241.1,86.7 243.6,91.4 247.5,90.9 263.9,96.4 271.5,96.8 271.9,102 273.9,105.1 278,107.8 280.2,106.9 281.7,104 280.2,99.6 278.3,98.1 282.7,96.8 287.4,93 285.3,88.7 281.9,86.7 285.2,83.7 283,76.9 294.9,76.5 301.7,80.2 306.7,80.4 307.5,86.2 312.1,88.3 316.1,86.8 320.6,82.4 329.5,91.8 328.3,93.5 340.7,98.3 341.8,100.6 345.1,102 345.3,105.1 333.2,110.4 315.6,110.5 302.5,119.9 309.3,115.8 319.3,113.2 321.7,114.6 319.1,116.5 320.9,121.6 324.5,122.9 329.1,122.5 331.9,119.4 332.1,121.4 333.9,122.4 318.4,129 316.3,128.8 316.2,126.5 321,124.2 313.5,124.6 311.7,123 311.7,119.3 307.7,118.2 303.7,123.7 301.4,125 292,125 286.6,128.8 281.3,128.8 280.1,129.3 280.7,130.9 271,134.2 269.1,133.4 271.8,129 270.7,124 264.2,119.7 254.5,115.8 245.4,116.3 238,114.8 236.6,112.8 235.7,113.9 158.8,113.9ZM281.2,49 283.8,47.9 293.8,50.6 294.2,51.9 299.3,51.2 302.2,53 308.9,54.1 314,57.8 308.9,59.1 319.8,61.5 323.8,64.1 328.2,64.3 327.3,66.2 322.4,69.4 314.7,65.6 311.1,65.9 310.7,67.5 318.6,71.2 320.4,73.9 319.4,75.9 308.9,72.9 316.2,78 308.7,76.9 292.1,70.3 284.1,71.6 281.8,70.6 283.6,68.6 294.6,68.2 293.6,67.2 294.6,65.8 298.2,63.1 296.4,60.9 286.5,58.6 288.3,57.9 280.7,55.1 274.2,56.3 253.7,54.4 251.4,53.4 254.3,52.2 250.3,52.2 249.4,49.3 254.4,45.7 261.6,45 259.5,46.8 261.7,48.5 264.3,46.3 271.3,45.1 276.1,48 275.7,49.8 281.2,49ZM245.6,22.5 262.5,20.4 268.9,21.3 271.1,19.8 279.7,19.1 328.2,20.5 312.1,23.6 318.1,23.6 302.3,28.3 286.4,29.7 290.2,30 288.3,30.5 290.6,31.9 278.4,35.5 283.6,36.7 276.2,38.4 251.4,37.6 251.1,36.2 256.2,35.6 254.8,33.6 264,34.6 255.7,32.3 263.6,29.6 258.5,27.1 272.6,26.5 256.7,26.3 245.6,22.5ZM204.1,47 207.2,48.1 209.8,52.8 219.5,55.5 219.2,56.7 214.6,56.9 216.4,58 215.5,59 205.7,57.8 185.2,59.6 183.7,58.3 177.5,57.9 174.1,55.7 187.7,54.5 172.5,54.1 171,53 177.5,51.9 168.3,51.2 172.6,48 180,46.3 182.9,46.9 181.5,48.2 187.7,47.3 191.5,48.7 194.7,47.3 199.5,51 200.9,49.8 198.9,47 204.1,47ZM162.4,43.2 173.5,43.9 179.1,45.9 168.8,48.6 165.4,50.5 165.4,51.7 158.1,53.1 156.6,51.8 150.2,50.4 155.7,45.3 153,43.6 162.4,43.2ZM233.3,26.1 238.1,25.1 236.8,24.4 243.3,24.3 246.9,25.8 256.1,26.9 258.3,28.7 261.6,29.6 252.7,32.5 242,32.4 239,31.2 239.1,30.2 241.3,29.5 236.2,29.5 231.4,27.3 233.3,26.1ZM255.1,43.4 243.3,42.1 242,39.2 239.2,38 230.2,36.8 231.3,35.7 245.5,36.7 247.9,37.6 247.3,38.7 252.3,40 274.6,39.7 277.6,40.7 278.2,41.9 272.4,43.2 255.1,43.4ZM345.6,107.5 342.2,111.6 344,110.7 345.9,111.3 344.9,112.3 351.5,113.2 350.6,115.2 352.5,114.8 353.8,118 352.6,120.4 349.5,120 350.1,117.7 349.3,117.4 346.1,119.8 344.5,119.7 346.4,118.4 343.7,117.7 335.4,117.8 334.9,116.9 336.7,116 335.5,115.2 337.8,113.5 340.7,109.1 344.8,106.6 346.1,106.7 345.6,107.5ZM200.5,39.3 205.9,39 206.4,40.3 204.7,41.7 195.3,42.1 188.3,43.3 184,43.3 183.7,42.4 189.5,41.2 173,41 176.8,38.3 179.4,37.6 187.2,38.5 192.2,40.1 197,40.4 193.1,37.7 195.6,36.7 198.5,37 200.5,39.3ZM221,48 217.9,46.2 221.2,44.9 229.5,45.1 230.2,45.9 227.6,47.2 231.8,48.4 231.3,50.9 226.8,52 224.1,51.8 215.3,48.6 215.3,47.7 221,48ZM267,69.1 273.2,71 273.5,72.3 275.5,72.1 277.5,73 275,73.9 270.7,73.2 269.1,71.9 262.4,74.9 261.5,73.2 257.7,73.5 260.1,72.1 261.4,67.4 263.4,67.6 264,68.8 265.4,68.4 267,69.1ZM237.5,44.1 248.6,44.8 244.4,47.3 241.1,47.9 238.1,49.9 235,49.8 233.2,47.4 233.3,46 237.5,44.1ZM226.4,36.9 228.5,38.2 228.6,39.6 227.3,41.7 222.8,42 219.8,41.5 219.8,39.9 215.3,40.1 215.1,38 226.4,36.9ZM158.7,38.6 169.2,34.7 177.2,34.3 176.8,36.5 174.7,37.4 162.5,39.2 158.7,38.6ZM156.9,115.2 155.5,115.6 151,114.4 147.1,111.6 144.3,111.1 143.4,109 150.7,110.3 156.9,115.2ZM207,29.7 219.9,31.1 223.1,33.6 207.8,32.3 210.5,31.5 207.2,30.8 207,29.7ZM278.4,47.8 275.3,46.3 275.5,45.3 283.2,45.4 287.9,46.9 288.2,47.7 278.4,47.8ZM232.6,57 234.3,58 232.6,59 228.8,58.2 226.6,58.5 222.8,57.2 227.2,55.2 232.6,57ZM240,41.7 238.5,42.8 231.1,41.9 232.5,40.6 236.5,39.9 240,41.7ZM231.2,31.2 234.6,32.2 233.8,33.2 229.7,33.7 227.4,33.1 226,30.9 231.2,31.2ZM291.1,62.7 286.1,63.6 285.5,62.3 286.6,60.7 289.2,60.3 291.3,61.1 291.1,62.7ZM190.9,32.9 194.8,33.3 193.9,34.2 188.7,35 184.6,34.1 190.9,32.9ZM131.4,99.9 134,99.7 133.2,102.8 135.6,105.1 134.5,105 130.4,101.6 130.1,99.5 131.4,99.9ZM203.9,45.6 209.7,46.1 207.3,47.9 202.9,45.9 203.9,45.6ZM266.7,76.5 268.7,75.2 272.6,75.3 269.3,77.3 267.3,77.3 266.7,76.5ZM320.8,111.5 325.4,111.9 328.3,113.6 323.4,112.8 320.8,111.5ZM322.2,119.3 323.2,120.7 327.7,121 325.3,122.3 321.8,121.1 321.1,120.2 322.2,119.3ZM191.8,31.1 195.4,31.7 187.4,32.2 191.8,31.1ZM239.3,34.7 232.9,34.6 232.1,33.8 237.7,33.8 239.3,34.7ZM276.9,77.5 278,76.7 279.8,77.3 278.7,78.8 277.5,78.6 276.9,77.5Z"},{"id":"RUS","iso2":"RU","ar":"روسيا","en":"Russia","cont":"Europe","gdp":598.0,"pop":144373535,"terr":"plain","cx":500.0,"cy":80.0,"nb":["USA","KAZ","NOR","PRK","MNG","BLR","UKR","POL","LTU","LVA","EST","CHN","AZE","GEO","FIN","JPN"],"d":"M636.4,121.1 629.7,126.1 635,133.9 632.8,135.7 626.3,131.9 611,129.3 601.9,124.3 606.2,121.6 604.6,120.5 608.7,119.3 606.2,119.2 606.3,117.9 610.4,116.9 611.3,112.2 598.2,109.5 597.3,107.8 595.1,107.6 595.5,106.2 593.8,104.6 588.3,105.3 587,102.6 590.8,101.8 585.4,97.7 585.8,95.7 578.3,94 575.8,90.3 577,89.5 576.2,86.9 580.9,83.3 578,81.9 587.5,75.4 583.4,73.5 584.6,71.7 582.1,69.6 583.9,67.2 580.7,64 583.3,61.9 579,60.1 579.4,58.2 589.3,55.8 601.4,58.2 614.1,62.6 614.2,64.5 606.6,66.7 592.2,64.9 596.7,66.9 597.1,71.1 602.8,72.6 603.2,71.3 601.5,70.1 603.3,69 610,70.8 612.3,70.1 610.5,68.1 616.9,65.3 622.1,66.5 623.7,64.6 621.4,62.9 622.7,61.2 620.7,59.5 628.5,60.4 630.1,62 626.5,62.3 626.6,63.9 628.7,64.8 633,64.2 633.7,62.4 649.2,58.7 651.3,58.9 648.6,60.6 663.3,58.7 666.5,60.3 669.7,58.5 666.8,56.9 668.2,56 676.4,56.8 690.3,60.9 692.2,59.4 689.3,57.3 685.9,57.1 686.8,55.8 685.3,52.7 694.3,47.1 701.6,47.8 702.2,49.4 699.6,51.6 702.2,54.5 701.6,58.3 704.6,60 698,65.8 701.2,66.2 708.5,61.8 706.9,60.2 708.2,58.4 705.1,58.1 704.4,56.6 706.7,53.8 703.1,51.5 708,49.7 707.4,47.7 710.2,49.2 709.1,51.8 712.1,52.4 710.8,50.3 715.5,49.3 721.3,49.1 726.4,50.7 723.9,48.4 723.6,45.4 741.2,44.6 738.9,43.2 742.1,41.3 759,38.8 768.6,39.1 779.9,37.7 783.3,35.3 789.9,34.2 794.6,35.1 790.8,35.8 797.1,36.2 797.9,37.6 808.5,36.9 817,39.3 816.3,40.8 803.9,43.9 813.9,44.5 815.4,46.3 821,45.1 842.2,47.3 842.4,45.2 852.7,45.7 857.2,47.1 858.5,48.9 856.8,50.1 864.7,53.4 867.4,50.5 871.8,51.7 888.5,51.4 886.5,48.8 890.2,47.6 915.3,49.4 924.9,53.2 941.7,53.1 944,54.3 943.6,56.3 947.1,57.1 966.2,56.7 971,59.2 974.5,58.3 972.2,56.5 973.5,55.3 988.1,55.9 1000,58.4 1000,69.5 992.8,70.5 998.3,75 997.9,76.9 992.7,76.3 982.4,78.7 973.1,83.7 969.2,81.7 961.9,83.9 960.7,82.9 958,84.1 954.3,83.7 950,88.2 950.1,89.3 953.3,90 952.9,94 950.4,94.1 949.2,96.4 950.3,97.6 945.5,99 944.5,102.2 940.4,102.9 939.5,105.7 935.5,108.3 931.8,96.2 933.1,92.3 935.6,89.4 939.9,88.7 954.6,80.2 956.9,76.2 953.5,76.5 951.8,78.8 944.8,81.8 942.5,78.4 935.3,79.3 928.4,84 930.7,85.7 920.2,86.7 920.4,84.7 916.1,84.3 912.6,85.7 895,86 875.4,98 879.7,98.3 883.8,100.7 885.6,99.3 888.6,99.5 892.6,102.5 889.1,115.4 874.6,129.4 870.9,131.1 867.4,129.8 863.3,132.7 862.9,130.8 864.3,130.8 864.7,127.5 864,125.1 869.7,124.6 875.1,115.3 863.9,117.2 862.7,114.6 859.4,112.7 854.6,111.8 849.9,103.4 843.3,101.5 836.1,102.1 833.8,103.5 835.3,104.1 835.4,105.7 831.4,110.7 827.4,112.5 817.7,110.4 807.4,113.5 801.3,113.1 796.9,110.3 788,110.9 784,109.7 783.5,107.6 774.6,105.4 771.7,108.3 772.9,109.9 770.2,111.9 756.2,108.9 742.7,113.3 741.2,111.6 737.6,112 731.6,108.1 727.6,108.9 723.8,107.3 722.3,108.7 716.1,101.7 712.6,99.5 713.6,98.6 704,101.4 704.2,99.9 697.7,99.6 696.8,96.8 691.9,96.2 681.1,99 670.7,100 669.4,100.9 671.4,102.8 666.6,105.7 671.1,107.6 670.4,108.9 665.7,109.6 657.7,108.2 654.8,109.4 645.4,106.3 641,106.4 635.3,109.4 634.9,111.5 632.1,109.8 629.1,115.6 631.4,117.5 633.5,117.4 635.3,119.2 635,120.7 636.4,121.1ZM648.6,45.1 655.3,42.7 654.5,41.4 669.9,38.2 689.3,36.3 691.3,37.4 689.4,38.2 671.1,40.9 662.4,43.6 653.9,49 654.5,51.3 659.8,53.6 649.1,53.4 648.4,52.2 643.3,51.5 642.9,50 645.8,49.4 645.7,47.8 651.2,45.5 648.6,45.1ZM14.1,63.3 13.8,65 15.7,65.7 15.1,63.7 22.6,64.1 28.1,66.7 25.3,67.9 20.7,68.2 20.7,70.9 19.6,71.5 11.2,69.7 10.5,68.5 4.6,68.4 3,67.4 3.6,66.4 0.3,67 1.6,68.3 0,69.5 0,58.4 14.1,63.3ZM760.5,24.9 766.5,24.3 778.3,28.4 777.6,30.9 771.5,31.2 759.2,29.4 757.1,27.4 753.3,26.8 760.5,24.9ZM897,100.8 897.9,103.5 897.9,106.2 901.8,114 897.7,113 896,117.1 898.7,119.9 898.6,121.8 896.5,120.2 894.7,122.3 894.2,114.3 894.9,108.5 893.3,105.7 893.6,101.9 896.1,100.7 895,99.4 896.3,99 897,100.8ZM885.6,38.5 893,38.6 903,40.1 900.8,42.2 886,42.7 880.5,40.9 882,39 885.6,38.5ZM785.7,29.8 792.7,31.4 791.9,32.5 776.2,33.6 781.3,29.9 785.7,29.8ZM592.9,122.3 593.6,121.6 596.5,122.3 598.6,123.9 601.5,123.7 600.9,124.7 594.1,126.8 592.6,126.2 593.2,124.9 590.2,124.1 593.3,122.6 592.9,122.3ZM624.6,26.1 634.2,25.6 634.8,26.3 639,25.2 643.1,25.8 632.2,27.7 629.2,27.1 630.8,26.2 624.6,26.1ZM563.1,99.1 554.6,98.8 555.2,97.6 559.1,96.7 563.2,97.6 563.1,99.1ZM911.7,40.7 918.7,41.4 915.5,42.5 905.9,41.2 906.6,40.3 911.7,40.7ZM888.5,46.2 891.1,45.1 894.6,44.8 898.6,45.9 898.9,46.6 888.5,46.2ZM3.6,53.1 0,53.2 0,51.3 6.7,52 3.6,53.1ZM996.5,52.5 1000,51.3 1000,53.2 997,53.4 996.5,52.5Z"},{"id":"KOR","iso2":"KR","ar":"كوريا الجنوبية","en":"South Korea","cont":"Asia","gdp":587.7,"pop":51709098,"terr":"plain","cx":855.0,"cy":148.6,"nb":["PRK"],"d":"M850.5,145.1 856.5,142.7 859.6,147.8 859.6,151 858.6,152.5 851.3,154.5 851.6,150.9 850.3,148 852.4,147.5 850.5,145.1Z"},{"id":"AUS","iso2":"AU","ar":"أستراليا","en":"Australia","cont":"Oceania","gdp":536.8,"pop":25364307,"terr":"plain","cx":870.7,"cy":325.4,"nb":[],"d":"M850.4,339.5 845.1,341.6 843.5,344.1 833,344.4 827.8,347.4 824,347.3 819.5,345 819.6,343.4 821.4,342.4 821.7,339.5 819.6,331.8 814.8,322.5 816.1,323.7 815.1,321.2 817.3,323.1 815,317.7 815.9,312.4 817.1,310.4 817.3,312.5 818.5,310.6 824.2,307.5 835.7,304.7 839.6,300.5 839.8,297.9 841.7,295.6 842.9,298 844.1,297.4 843.1,296.1 843.9,294.8 845.2,295.4 845.5,293.2 849.1,289.5 853,288.4 856.6,291.3 860.1,291.6 859.5,290.1 862.8,284.8 868.3,283.7 868.2,282.2 866.2,281.3 867.7,280.9 875.8,284 879.1,282.9 880.4,284.3 877.7,287 876.4,291.7 889.5,299.2 891.3,298.2 892.4,295.5 893.6,284.5 895.9,279.6 899.8,290.4 901.6,289.4 903.8,291.6 906.6,302.7 913.5,306.6 915.8,312.1 918.7,312.2 919.2,315.2 924.6,320.2 926.6,328.1 924.7,337.9 917.6,349.1 916.7,354 912,355 906.4,358.4 902.4,356.7 902.9,355.3 898.9,357.8 890.7,355.6 887.7,350.4 883.7,348.9 883.9,345.5 882.6,347.4 880.1,347.9 883,343.4 882.8,341.4 877.7,346.9 875.6,345.8 873,340.6 864.8,337.5 850.4,339.5ZM910.2,363.4 911.9,363.5 912.1,366.8 911.2,367.8 910.9,370 909.9,369.3 908,371.2 905.7,371 902,364.3 902.1,363.1 906.6,364.3 910.2,363.4Z"},{"id":"ESP","iso2":"ES","ar":"إسبانيا","en":"Spain","cont":"Europe","gdp":536.1,"pop":47076781,"terr":"mountain","cx":491.2,"cy":139.3,"nb":["FRA","DZA","PRT","MAR"],"d":"M479.3,147 480.5,144.2 479.2,139.9 480.4,139.7 481,135.8 482.3,135.1 481.5,133.7 477.7,133.9 477,132.6 474.9,133.7 473.9,130.5 477.8,128.5 494.7,129.4 500.9,131.7 508.3,132 508.4,133.6 505.8,135.5 502.3,136.1 499.2,140.8 500.3,142.4 494,148.1 487.9,148.1 485.1,150.1 481.9,147.4 479.3,147Z"},{"id":"MEX","iso2":"MX","ar":"المكسيك","en":"Mexico","cont":"North America","gdp":509.2,"pop":127575529,"terr":"mountain","cx":216.7,"cy":184.4,"nb":["USA","GTM"],"d":"M174.6,159.6 181.3,159.1 191.6,163 204.1,161.8 211.3,168.7 213.6,169.5 215.3,167.3 217.6,167.3 223.6,173.5 224.9,176.8 230.2,178.1 228.1,187.7 233.6,197.7 237.7,199.6 246.1,197.6 247.9,196.4 249.2,191.7 258.2,190.2 258.8,192.1 256,199.3 254.2,198.6 253.2,200.3 247.2,200.5 247.2,202.1 246,202.1 248.7,205.4 245.1,205.4 243.8,209.6 239.2,205.7 237,205 231.8,206.5 212.5,199.2 207,194.6 206.3,193.2 207.6,190.5 205.5,186.7 196.5,178.9 196.4,176.5 193.4,174.5 192.7,172.6 188.3,169.6 185.7,163.4 181.2,161.7 180.7,162.8 181.5,166.2 190,175.9 192.6,182.5 196.1,185.1 194.8,186.6 188.4,181.3 188.1,177.7 180.4,173 181.7,172.9 182.9,170.6 179.1,167.9 174.6,159.6Z"},{"id":"IDN","iso2":"ID","ar":"إندونيسيا","en":"Indonesia","cont":"Asia","gdp":475.2,"pop":270625568,"terr":"island","cx":828.2,"cy":256.6,"nb":["PNG","MYS"],"d":"M827.5,238.5 825.9,241 827.9,243.6 827.4,244.9 830.5,247.5 827.3,247.8 826.4,252.2 823.8,254.1 822.6,261.1 822.2,260.2 819.1,261.4 818,259.7 814.6,258.7 811.3,259.7 810.3,258.3 806.2,258.2 805.8,254.4 803,251.3 802.6,248.8 804.6,244.4 807,247.9 813.5,245.8 816.1,246.6 818.4,246 821.8,238 827.5,238.5ZM789.9,253 791.4,256.5 793.4,256.7 794.7,258.5 793.9,266.3 790.9,266.3 785,261.7 778.2,251.8 775.7,249.5 773.9,244.9 764.9,236.2 764.7,234.8 770.8,235.4 779.6,244.2 782.4,244.2 784.7,246.1 786.3,248.4 788.4,249.7 787.3,252 789.9,253ZM891.7,257.2 891.8,275.3 889.3,273 886.5,272.5 885.8,273.3 882.3,273.4 883.4,271.1 885.2,270.3 883.1,265 877.7,262.6 875.5,262.4 871.3,259.8 870.5,261.2 869.4,261.4 868.8,259.2 866.6,257.8 871.6,256.9 871.4,256.2 867.3,256.1 866.2,254.5 863.7,254 862.6,252.6 867.7,251 872.2,252.2 873.4,257.7 876.3,259.4 878.6,256.4 881.8,254.7 884.2,254.7 891.7,257.2ZM841.5,247.6 844.7,247.5 847.4,245.4 847.9,246.1 845.7,248.8 843.6,249.3 840.9,248.8 833.8,249.3 833.4,251.4 835.9,253.9 837.4,252.7 842.6,251.7 842.4,253 841.2,252.6 840,254.2 837.5,255.3 840.2,258.9 839.6,259.8 842.1,263 842.1,264.8 840.6,265.7 839.5,264.7 840.9,262.4 838.2,263.5 837.5,262.7 837.8,261.6 835.8,260 836,257.3 834.2,258.1 834.5,265.4 832.8,265.8 831.6,264.9 832.4,262.4 831.9,259.7 830.8,259.7 829.9,257.8 832.8,249.6 835.8,246.4 841.5,247.6ZM801.4,267.8 801.7,268.8 807.1,269.1 807.7,268 812.8,269.3 813.8,271.1 818,271.6 821.4,273.3 818.2,274.3 815.2,273.2 800.8,271.6 795.7,270.4 795.2,269.2 792.7,269 794.6,266.4 798,266.5 801.4,267.8ZM855.4,244 855.6,245.5 857.2,245.7 857.5,246.9 857.3,249.3 855.9,249 855.5,250.7 856.6,252.2 855.8,252.5 853.9,247.2 855.4,244ZM859.4,257.8 862.4,258.6 863.4,260.7 861.1,259.6 855.3,259.4 855.9,257.9 859.4,257.8ZM837.1,273.7 841.4,272.5 841,274 836.8,274.8 833.1,274.5 833.1,273.5 835.3,272.9 837.1,273.7ZM847.1,274.7 847.5,276.1 845.7,278.2 842.9,278.4 844.4,275.8 847.1,274.7ZM828.5,273.2 830.2,273 830.9,274.2 824.3,275.1 825.2,273.5 826.8,273.5 827.5,272.5 828.5,273.2ZM834.2,278.5 830.5,276.5 833.1,276 835.5,277.7 835.3,278.4 834.2,278.5ZM852.4,260.5 850.5,260 850,258.8 852.8,258.7 853.5,259.6 852.4,260.5ZM872.8,269.2 872.5,267.1 873.6,265.1 874.2,267.3 872.8,269.2Z"},{"id":"NLD","iso2":"NL","ar":"هولندا","en":"Netherlands","cont":"Europe","gdp":423.3,"pop":17332850,"terr":"plain","cx":514.5,"cy":105.2,"nb":["FRA","DEU","BEL"],"d":"M519.2,101.4 519.7,102.4 519,104.9 518.3,106 516.6,106 517.1,108.9 513.8,107 509.2,107.4 510.6,106.6 513.1,102.5 519.2,101.4Z"},{"id":"SAU","iso2":"SA","ar":"السعودية","en":"Saudi Arabia","cont":"Asia","gdp":393.2,"pop":34268528,"terr":"desert","cx":625.4,"cy":182.6,"nb":["JOR","ARE","QAT","KWT","IRQ","OMN","SYR","YEM","EGY"],"d":"M597.1,168.5 600.2,168.9 604.2,166.7 605.6,165.3 602.8,162.5 608.9,160.7 616.4,163.4 624.2,168.9 631.8,169.4 639.3,175.9 639.6,178.9 642.7,181.6 644.4,186.1 653.4,186.9 654.6,188.9 652.8,194.4 636.4,198.3 630.6,202.9 620.5,201.2 618.8,204.6 613.7,195.9 608.7,190.9 606.9,184.2 604.1,182.5 597.6,172 596.2,172.1 597.1,168.5Z"},{"id":"TUR","iso2":"TR","ar":"تركيا","en":"Turkey","cont":"Asia","gdp":384.5,"pop":83429615,"terr":"mountain","cx":598.4,"cy":141.7,"nb":["IRQ","IRN","SYR","BGR","GRC","AZE","GEO"],"d":"M624.4,146.7 618.8,146.2 609.8,148 602.1,147.7 600.4,150.5 599.4,149.2 600.4,148.2 596.4,147.8 594.5,149.4 590.3,149.7 585.1,148.1 582.5,149.6 576.8,148.2 573.1,143.9 574.5,141.7 572.7,140.4 575.8,137.7 580.1,137.6 581.2,135.5 586.5,135.9 593.1,133.3 597.7,133.2 606.5,136.3 618.4,134.5 621.1,135.9 621.3,138.2 624.4,139.7 622.5,140.5 624.4,146.7ZM572.5,133.8 575.4,132.9 577.8,133.3 578.1,134.4 580.5,135.3 580,136 576.7,136.1 573.2,138.5 572.4,136.6 573.9,134.5 572.5,133.8Z"},{"id":"CHE","iso2":"CH","ar":"سويسرا","en":"Switzerland","cont":"Europe","gdp":368.0,"pop":8574832,"terr":"mountain","cx":522.9,"cy":120.0,"nb":["FRA","AUT","DEU","ITA"],"d":"M526.7,118 526.3,119.2 529,119.7 528.8,120.9 525.5,121 524.9,122.1 523.1,121.8 520.2,122.8 518.1,121 516.7,121.5 516.8,120.2 518.8,118.6 518.7,117.9 523.1,117.7 523.7,117.1 526.7,118Z"},{"id":"POL","iso2":"PL","ar":"بولندا","en":"Poland","cont":"Europe","gdp":336.0,"pop":37970874,"terr":"plain","cx":552.9,"cy":105.7,"nb":["RUS","BLR","UKR","HUN","ROU","LTU","DEU","SVK","CZE"],"d":"M565.2,100.2 566.1,103.6 564.4,104.2 566.7,109.2 562.6,112.6 563.3,113.8 560,112.6 555.1,113.3 548.8,110.1 544.9,109.9 541.7,108 539.1,102.8 539.2,100.7 549,97.6 565.2,100.2Z"},{"id":"THA","iso2":"TH","ar":"تايلاند","en":"Thailand","cont":"Asia","gdp":319.4,"pop":69625582,"terr":"jungle","cx":781.9,"cy":213.7,"nb":["KHM","LAO","MMR","VNM","MYS"],"d":"M792.3,210.4 786.1,210.5 784.3,212.8 785,216.1 780.1,214.9 780.5,212.7 778,212.8 775.6,224.3 777.4,224.4 779.1,229.4 783.7,232.7 781,234.2 780.8,232.8 778,232 772.6,226.8 776.6,217 775.3,211.6 772.8,208 774.7,205.1 770.5,198.8 772.9,195.3 778.1,193.3 779.5,195.8 781.3,195.9 780.7,201.4 786.7,199.1 788.8,199.3 790.9,201.6 791.1,204.3 793.3,206.7 792.3,210.4Z"},{"id":"BEL","iso2":"BE","ar":"بلجيكا","en":"Belgium","cont":"Europe","gdp":316.0,"pop":11484055,"terr":"plain","cx":512.0,"cy":109.7,"nb":["FRA","DEU","NLD","GBR"],"d":"M517.1,108.9 515.8,112.4 513.3,111.2 511.9,111.4 508.7,108.9 507.4,108.9 507,107.9 513.8,107 517.1,108.9Z"},{"id":"SWE","iso2":"SE","ar":"السويد","en":"Sweden","cont":"Europe","gdp":315.3,"pop":10285453,"terr":"plain","cx":548.5,"cy":77.1,"nb":["NOR","DEU","DNK","FIN"],"d":"M530.6,86.5 534.2,83 535.1,79.7 533.3,78.3 533.1,74.6 534.9,72 537.7,72.1 538.7,71 537.7,70 546.6,61.1 549.2,61.1 550,59.5 555.2,60 555.6,58.2 557.3,58 565.4,61.3 566.4,66.6 561.6,67.4 558.9,69.4 559.4,71.1 549.6,75.7 547.6,79.6 552.2,83.1 549.6,86.2 546.7,86.9 544.1,94.2 540.7,93.9 539.2,96.1 536,96.2 530.6,86.5Z"},{"id":"VEN","iso2":"VE","ar":"فنزويلا","en":"Venezuela","cont":"South America","gdp":299.1,"pop":28515829,"terr":"jungle","cx":315.2,"cy":232.1,"nb":["BRA","COL","GUY"],"d":"M331.3,235.6 330.6,237.4 324.7,239.5 320,238.7 321.2,239.5 321.5,243.1 324,243.9 315.8,248 311.6,242.2 313,240.8 311.6,237.5 312.9,233.1 307.3,233.1 305.3,230.7 300.1,230.6 297.8,224.8 296.4,224.6 297.5,221 301.9,217.3 300.1,218.3 301,221 299.8,222.6 300.8,224.8 302,224.6 301.7,219.5 305.1,218.4 305.7,216.2 310.6,220.7 316,220.4 319.7,222 321.3,220.4 328.1,220.2 325.7,221.1 331,223.9 331.5,226.2 334,226.8 331.8,228.4 332.5,230.4 330.1,231.4 329.4,233.4 331.3,235.6Z"},{"id":"IRN","iso2":"IR","ar":"إيران","en":"Iran","cont":"Asia","gdp":289.3,"pop":82913906,"terr":"mountain","cx":649.2,"cy":160.0,"nb":["ARE","KWT","IRQ","OMN","PAK","AFG","TKM","TUR","AZE"],"d":"M634.9,166.9 632.5,163.9 632.9,161.9 631.5,159.8 628.1,158.3 626.2,155.6 628,150.9 626.2,150.1 622.8,144.5 622.5,140.5 624.4,139.7 628.2,142.4 633.5,140 634.3,140.9 633.4,142.2 636.7,145.6 641.2,147.6 649.5,147.3 657.3,144.1 669.8,148.6 668.1,156.5 669.3,156.9 668.2,158.4 669.3,162.4 671.4,162.8 671.6,164.6 669.1,167.1 674.2,171.5 675.9,175.7 671.9,177.1 670.8,180.3 659.4,178.5 658.3,175.1 652,176.4 648.6,175.5 643.1,172.6 639.2,166.3 635.9,165.8 634.9,166.9Z"},{"id":"NGA","iso2":"NG","ar":"نيجيريا","en":"Nigeria","cont":"Africa","gdp":287.3,"pop":200963599,"terr":"jungle","cx":524.0,"cy":224.8,"nb":["TCD","BEN","NER","CMR","TGO"],"d":"M507.5,232.6 507.6,226.4 510.3,222 510.2,215.1 512.1,211.8 515.1,211.5 518.9,213.6 521.7,212.9 525,214.4 530.5,212.8 534.2,213.8 536.3,212.2 540.5,216.4 532.6,230.6 530.7,231.5 528.1,230.4 525.6,232.1 523.6,236.7 516.4,238.2 512,232.6 507.5,232.6Z"},{"id":"ARG","iso2":"AR","ar":"الأرجنتين","en":"Argentina","cont":"South America","gdp":286.3,"pop":44938712,"terr":"plain","cx":323.5,"cy":357.1,"nb":["CHL","URY","BRA","BOL","PRY"],"d":"M339.9,333.9 337.5,345.6 341,348 340.7,349.9 342.4,351.1 342.3,352.5 339.6,356.1 335.5,357.6 326.8,357.9 327.4,363 325.7,364 319.1,364.1 319.5,366.8 321.4,367.7 322.9,366.8 323.7,368.2 318.9,370.8 317.9,375.1 313.1,376.5 312.3,378.6 317.7,381.2 316.7,383.7 313.4,385.3 311.6,388.5 307.9,390.9 310.7,395.4 300.2,394.5 299.1,390.8 296.3,389.9 296.1,387 299.1,384 300.9,374.9 302.2,374.4 300.6,372.8 301.5,371.6 299.6,367.4 300.7,366.8 301.6,358.1 303.3,357.1 302.4,351.8 304.5,350 306.1,345 304.1,337.1 306.5,329.1 310.3,324.7 310,318.1 313,316.7 313.6,313.2 315.9,310.6 319.5,311.3 321.2,313.3 322.3,311.1 325.4,311.2 331,316.3 339.5,319.9 339.9,321.1 337.2,325.3 345.3,326.1 349.6,321 351,324.8 339.9,333.9ZM309.3,396.2 311.8,399.6 315.4,401.2 319.3,401.9 318.1,403.3 315.4,403.5 314,402.5 309.4,402.4 309.3,396.2Z"},{"id":"AUT","iso2":"AT","ar":"النمسا","en":"Austria","cont":"Europe","gdp":286.2,"pop":8877067,"terr":"mountain","cx":536.7,"cy":117.4,"nb":["HUN","DEU","HRV","CHE","ITA","SVK","CZE"],"d":"M547.2,116.3 547,117.5 545.4,117.5 545.9,118.1 544.5,120.3 540.6,121 534.4,120.1 533.8,119.1 530.7,120.1 526.3,119.2 526.7,118 527.5,117.8 528.9,118.6 529.3,117.9 533.7,117.5 535.9,118.1 535.8,115.9 537.8,114.2 539.8,115.1 542.4,113.8 545.8,114.5 547.1,115 547.2,116.3Z"},{"id":"ARE","iso2":"AE","ar":"الإمارات","en":"United Arab Emirates","cont":"Asia","gdp":277.6,"pop":9770529,"terr":"desert","cx":650.0,"cy":182.6,"nb":["QAT","OMN","IRN","SAU"],"d":"M643.3,182.7 643.9,183.3 650,183 655.8,177.6 656.3,178.6 656.7,180.8 655.2,180.8 655.5,183 654.2,183.5 652.8,187.5 644.4,186.1 643.3,182.7Z"},{"id":"NOR","iso2":"NO","ar":"النرويج","en":"Norway","cont":"Europe","gdp":271.1,"pop":5347896,"terr":"mountain","cx":550.4,"cy":57.3,"nb":["RUS","SWE","FIN"],"d":"M586.4,56.8 579.4,58.2 580.6,56.2 577,55.1 572.7,56 568.7,59.3 559,57.3 555.6,58.2 555.2,60 550,59.5 549.2,61.1 546.6,61.1 537.7,70 538.7,71 537.7,72.1 534.9,72 533.1,74.6 533.3,78.3 535.1,79.7 534.2,83 530.6,86.5 528.8,84.8 523.3,88 519.6,88.7 515.7,87.3 513.9,77.9 529.2,70.9 541,61.6 553.3,56.1 564,55 568.2,52.7 578.2,52.3 586.9,54.3 583.3,55 586.4,56.8ZM542.1,28.7 543.1,27.7 547.2,27.6 559.8,30.7 552.9,31.8 551.3,33.8 548.9,34.3 547.6,36.6 544.2,36.7 538.2,35.1 540.7,34.1 536.6,33.3 531.2,30.9 529,28.7 536.6,27.7 538.1,28.7 542.1,28.7ZM576.1,27.6 572,29.1 564,29.4 555.8,29 555.3,28.2 551.3,28.2 548.2,26.9 556.8,26.1 560.9,26.8 563.7,26 576.1,27.6ZM568.7,33.7 562.5,34.9 557.6,34.2 559.5,33.5 557.8,32.6 563.6,32.1 564.7,33.1 568.7,33.7Z"},{"id":"IRL","iso2":"IE","ar":"أيرلندا","en":"Ireland","cont":"Europe","gdp":265.6,"pop":4941444,"terr":"island","cx":477.8,"cy":101.7,"nb":["GBR"],"d":"M482.8,100.4 483.2,102.4 481.1,104.8 476.2,106.5 472.3,106.1 474.5,103.2 473.1,100.3 479,96.9 479.5,98.3 479,99.8 482.8,100.4Z"},{"id":"PHL","iso2":"PH","ar":"الفلبين","en":"Philippines","cont":"Asia","gdp":261.1,"pop":108116615,"terr":"island","cx":838.5,"cy":216.5,"nb":[],"d":"M839.8,199.4 839.4,200.5 840.3,202.5 839.6,204.8 838,205.7 837.5,208 838.1,210.2 840.8,210.2 844.3,211.7 844.7,215.2 841.5,212.4 840.8,213.4 839,211.7 836.5,212.1 835.1,211.5 836.1,209.7 835.3,209 834.9,210 833.1,207.2 833,204.5 834.1,205.5 835.3,198.6 838.7,199.4 839.6,198.7 839.8,199.4ZM851,226.6 851.5,230 850.5,232.6 849.5,229.7 848.2,231.1 849.1,233.2 848.3,234.5 845.1,232.9 844.3,230.9 845.1,229.6 843.4,228.2 842.5,229.4 841.2,229.3 839.1,230.8 838.7,230 839.8,227.7 843,225.9 844,227.1 846.1,226.3 846.6,225.1 848.5,225 848.4,222.9 850.6,224.2 851,226.6ZM848.6,216.2 849.4,219.3 847.3,218.6 848,221.2 846.7,221.8 846.6,219.9 845.7,219.8 845.3,218.1 846.9,218.3 846.9,217.2 845.2,215.1 847.9,215.2 848.6,216.2ZM840.5,222.3 841.5,219.8 843.1,219.6 842.6,221.5 844.7,218.8 844.4,221.4 841.7,224.9 839.9,223 840.5,222.3ZM829.2,224.1 825.5,226.8 830.5,221.2 832,218.4 832.5,220.7 829.2,224.1ZM839,218.3 838.6,217 842,217.8 841.9,219 838.9,221 839,218.3ZM835.6,214.7 834.2,212.6 836.6,212.7 837.6,213.7 836.8,216.1 835.6,214.7Z"},{"id":"MYS","iso2":"MY","ar":"ماليزيا","en":"Malaysia","cont":"Asia","gdp":256.5,"pop":31949777,"terr":"jungle","cx":804.5,"cy":239.3,"nb":["IDN","THA"],"d":"M827.5,238.5 821.8,238 818.4,246 816.1,246.6 813.5,245.8 810.5,247.5 807,247.9 805.1,246.3 804.6,244.4 806.7,245.4 808.8,244.9 809.4,242.5 813.9,241.4 817.2,237.4 818.5,238.9 819.1,237.9 820.4,238 820.7,234.9 824.2,230.8 825.4,230.8 826.8,232.2 826.9,233.4 831.1,235 830.9,236.1 829,236.2 829.5,237.6 827.5,238.5ZM778,232 778.5,231.5 780.8,232.8 781,234.2 782.8,233.9 783.7,232.7 786,234.7 787.2,236.5 787.5,242.2 788.5,243 789.5,246.4 787.6,246.6 781.6,242.3 778.3,235.2 778,232Z"},{"id":"ZAF","iso2":"ZA","ar":"جنوب أفريقيا","en":"South Africa","cont":"Africa","gdp":251.3,"pop":58558270,"terr":"plain","cx":568.3,"cy":329.0,"nb":["ZWE","BWA","NAM","MOZ"],"d":"M545.4,329.4 546.7,328 548.3,330 551.3,330.7 555.3,329.1 555.3,318.8 558,324.5 560,324.2 564.8,320.2 567.3,321.3 571.3,320.8 575.3,315.5 581.8,311.4 586.6,311.8 588.7,317.7 588.4,321.8 586.2,321.5 585.2,324.3 586.9,325.8 591.2,324.3 589.5,329.9 578.4,341 571.6,344.3 562.7,344.1 555.8,346.7 551,344.8 549.8,340.6 550.6,337.9 545.4,329.4Z"},{"id":"DNK","iso2":"DK","ar":"الدنمارك","en":"Denmark","cont":"Europe","gdp":250.8,"pop":5818553,"terr":"plain","cx":528.9,"cy":93.7,"nb":["SWE","DEU"],"d":"M527.6,97.3 523.7,97.3 522.6,95.8 522.5,92.9 523.7,91.4 526.2,91.2 529.4,89.6 528.5,92 530.3,93.2 526.8,95.9 527.6,97.3ZM534.4,94.1 535.3,95.5 533.6,97.8 530.7,96.2 530.3,95.1 534.4,94.1Z"},{"id":"COL","iso2":"CO","ar":"كولومبيا","en":"Colombia","cont":"South America","gdp":240.2,"pop":50339443,"terr":"jungle","cx":297.4,"cy":238.8,"nb":["BRA","PER","PAN","VEN","ECU"],"d":"M314.2,246.5 312.4,244.3 306.1,245.2 306.1,247 307.7,247.3 307.6,248.3 305.5,248.5 307.2,253.1 305.9,261.9 303.6,260.4 305.4,257.6 303.3,256.3 297,256.4 291.4,250.2 284.9,248.9 280.6,245.3 285.8,239.3 284.7,238.6 285.2,233.8 283.7,229.9 285.4,228 284.8,226.3 289.8,223.8 290.3,220.5 291.9,219.2 296.1,218.8 301.7,215.6 301.9,217.3 297.5,221 296.4,224.6 297.8,224.8 300.1,230.6 305.3,230.7 307.3,233.1 312.9,233.1 311.6,237.5 313,240.8 311.6,242.2 314.2,246.5Z"},{"id":"EGY","iso2":"EG","ar":"مصر","en":"Egypt","cont":"Africa","gdp":231.7,"pop":100388073,"terr":"desert","cx":585.5,"cy":175.6,"nb":["SDN","JOR","SAU","LBY"],"d":"M602.4,188.9 569.4,188.9 568.6,166.5 569.9,162.3 580.3,164.2 586,162.3 588.8,164.1 595.2,163.3 597,168.1 594.9,172.7 592,171.1 589.8,167.3 599.1,183.5 598.7,185.8 602.4,188.9Z"},{"id":"BGD","iso2":"BD","ar":"بنغلاديش","en":"Bangladesh","cont":"Asia","gdp":231.4,"pop":163046161,"terr":"plain","cx":751.1,"cy":184.6,"nb":["MMR","IND","NPL","CHN"],"d":"M757.4,188.8 757.4,190.8 756.4,190.3 756.6,192.6 753.9,186.8 751.4,186.7 751.6,187.8 750.8,189.3 747.3,188.7 745.9,184.4 746.4,182.7 744.7,181.9 747,179.9 745,178.4 746,176.5 749.5,177.9 749.8,179.8 756.6,180.6 755.3,183 754.1,183.1 753.2,184.7 754.7,186.2 755.2,184.4 756,184.4 757.4,188.8Z"},{"id":"CHL","iso2":"CL","ar":"تشيلي","en":"Chile","cont":"South America","gdp":222.8,"pop":18952038,"terr":"mountain","cx":301.9,"cy":351.7,"nb":["ARG","BOL","PER"],"d":"M306.7,298.8 309.9,303.9 309,306.6 311.6,313.5 313.9,313.9 313,316.7 310,318.1 310.3,324.7 306.5,329.1 304.1,337.1 306.1,345 304.5,350 302.4,351.8 303.3,357.1 301.6,358.1 300.7,366.8 299.6,367.4 301.5,371.6 300.6,372.8 302.2,374.4 300.9,374.9 299.1,384 296.1,387 296.3,389.9 299.1,390.8 300.2,394.5 309.5,395.3 303.2,396.9 302.8,399.5 301.6,399.6 291.8,395.2 290,385.2 291.2,382.5 294.1,380.4 289.9,379.6 292.5,377.1 293.5,372.5 296.6,373.5 298,367.7 296.1,367 295.3,370.5 293.5,370.1 296.6,359.1 295.6,353.2 296.8,353.1 301.6,340.1 301.4,330.2 303,326.8 305.3,309.4 304.5,301 306.7,298.8ZM309.3,396.2 309.4,402.4 314,402.5 310.7,404.5 302.8,402.9 296.4,399.9 292.6,396.8 302.5,400.2 304.8,397 307.4,395.9 309.3,396.2Z"},{"id":"PAK","iso2":"PK","ar":"باكستان","en":"Pakistan","cont":"Asia","gdp":221.0,"pop":216565318,"terr":"mountain","cx":692.7,"cy":165.5,"nb":["IND","AFG","TJK","IRN","CHN"],"d":"M716.2,151.4 713.5,153.7 706.2,153.5 704.9,154.7 706.8,159 709.1,160.4 706.7,162 706.7,163.9 699.4,172.5 696.2,172.3 693.1,175.2 694.9,176.4 697.3,182.3 691.2,182.3 689.4,184.2 687.3,183.5 684.4,179.4 670.8,180.3 671.9,177.1 675.9,175.7 674.2,171.5 669.1,167.1 673.7,168.6 684.3,167 685.9,163 692.5,161.4 692.4,159.7 695.3,157.3 694.3,155.5 696.9,155.6 698.9,152.4 698,149.8 699.6,148.6 708.8,146.9 711.6,150.3 716.2,151.4Z"},{"id":"FIN","iso2":"FI","ar":"فنلندا","en":"Finland","cont":"Europe","gdp":217.1,"pop":5520314,"terr":"plain","cx":572.4,"cy":69.4,"nb":["RUS","NOR","SWE","EST"],"d":"M579.4,58.2 579,60.1 583.3,61.9 580.7,64 583.9,67.2 582.1,69.6 584.6,71.7 583.4,73.5 587.5,75.4 586.5,76.8 578,81.9 563.5,83.8 559.2,81.3 559.8,78.6 558.5,76.1 559.8,74.5 570.6,69.1 565.5,65.6 565.4,61.3 557.3,58 559,57.3 568.7,59.3 572.7,56 577,55.1 580.6,56.2 579.4,58.2Z"},{"id":"VNM","iso2":"VN","ar":"فيتنام","en":"Vietnam","cont":"Asia","gdp":213.8,"pop":96462106,"terr":"jungle","cx":793.8,"cy":205.6,"nb":["KHM","THA","LAO","MMR","CHN"],"d":"M789.8,220.9 792.2,219.8 795.1,219.6 793.9,217.9 798.6,215.7 798.8,207.8 798.1,205.8 791.9,198.1 788.6,196.5 791.2,194.8 790.1,192.3 786.7,192.3 783.8,187.6 790.2,186.6 792.6,185.1 796.5,186.7 796,188.3 797.3,189.4 800.1,190.1 796.4,192.5 794.1,195.1 793.5,197.1 798.2,203.6 802.4,207.6 803.7,212.7 803.3,217.6 792.1,226.1 791.1,224.3 791.9,222.4 789.8,220.9Z"},{"id":"CZE","iso2":"CZ","ar":"التشيك","en":"Czech Republic","cont":"Europe","gdp":208.7,"pop":10669709,"terr":"plain","cx":543.2,"cy":111.6,"nb":["POL","AUT","HUN","DEU","SVK"],"d":"M541.7,108 545.1,109.2 544.9,109.9 546.4,110.5 546.9,109.8 548.8,110.1 549,111 551.1,111.1 552.4,112.5 547.1,115 542.4,113.8 539.8,115.1 534.8,112.4 534,110.4 539.7,108 541.7,108Z"},{"id":"ROU","iso2":"RO","ar":"رومانيا","en":"Romania","cont":"Europe","gdp":208.4,"pop":19356544,"terr":"plain","cx":569.2,"cy":122.3,"nb":["UKR","POL","HUN","BGR","HRV","SVK","SRB"],"d":"M578.4,123.6 582.2,124.2 582.3,124.9 580.1,125.2 579.3,128.6 575.7,127.3 571,128.6 563.7,128.3 562.4,126.6 563.1,126.2 561.5,126.4 559.9,125.6 559.7,124.5 556.2,121.9 558.4,121.3 561.4,117.6 564.3,116.4 569.1,117.4 573.9,116.1 578.1,120 578.4,123.6Z"},{"id":"PRT","iso2":"PT","ar":"البرتغال","en":"Portugal","cont":"Europe","gdp":203.2,"pop":10269417,"terr":"plain","cx":477.9,"cy":140.1,"nb":["ESP"],"d":"M474.9,133.7 477,132.6 477.7,133.9 481.5,133.7 482.3,135.1 481,135.8 480.4,139.7 479.2,139.9 480.3,141.6 479.5,143.4 480.5,144.2 479.1,146 479.3,147 478.2,147.7 475.3,147.6 475.4,143.7 473.5,142.4 475.6,136.8 474.9,133.7Z"},{"id":"IRQ","iso2":"IQ","ar":"العراق","en":"Iraq","cont":"Asia","gdp":201.0,"pop":39309783,"terr":"desert","cx":621.3,"cy":157.7,"nb":["JOR","KWT","IRN","SYR","TUR","SAU"],"d":"M608.9,160.7 607.8,157.3 613.9,154.4 614.7,149 618.8,146.2 624.4,146.7 628,150.9 626.2,155.6 628.1,158.3 631.5,159.8 632.9,161.9 632.5,163.9 634.9,166.9 631.4,166.5 629.4,169.2 624.2,168.9 616.4,163.4 608.9,160.7Z"},{"id":"PER","iso2":"PE","ar":"بيرو","en":"Peru","cont":"South America","gdp":197.5,"pop":32510453,"terr":"jungle","cx":291.6,"cy":275.6,"nb":["CHL","BRA","BOL","COL","ECU"],"d":"M305.9,261.9 303.3,261.8 297.5,264.7 296.9,268.4 294.5,270.9 297.2,275.1 296.6,276.3 299.5,277.9 301.9,278 304.2,276.4 304,280.6 306.9,280.4 309.3,284.9 307.4,291.5 308.4,295.8 304.5,301 288.9,290.7 278.4,270 274.3,267 275.2,265.8 273.9,263.2 276.9,259.5 276.5,262.3 280,263.8 281.6,262.6 283.8,258.3 287.1,257.2 290.2,254.3 291.4,250.2 297,256.4 303.3,256.3 305.4,257.6 303.6,260.4 305.9,261.9Z"},{"id":"GRC","iso2":"GR","ar":"اليونان","en":"Greece","cont":"Europe","gdp":189.3,"pop":10716322,"terr":"mountain","cx":564.9,"cy":143.4,"nb":["BGR","TUR"],"d":"M563.8,135.2 568,134.5 570,135.5 572.5,135.2 572.5,133.8 573.9,134.5 572.4,136.6 569.2,136.3 565.9,137 567.8,138.5 564.8,139 563.4,137.6 562.9,138.2 564.9,141.1 563.8,141.7 566.7,143.8 566.8,145.4 564.2,144.7 565,146.1 563.3,146.4 564.3,148.8 562.5,148.9 560.2,147.7 558.7,143.6 556,139.9 558.4,136.5 563.8,135.2ZM573,151.9 572.7,152.8 568.7,153 565.3,152 565.8,150.8 567.4,151.8 573,151.9Z"},{"id":"NZL","iso2":"NZ","ar":"نيوزيلندا","en":"New Zealand","cont":"Oceania","gdp":187.8,"pop":4917000,"terr":"island","cx":979.2,"cy":362.6,"nb":[],"d":"M971.3,371 975.3,368.1 978,363.8 980,362.5 981.2,364.8 983.2,363.7 984,364.9 984,366 979.8,370.5 980.8,371.8 976.3,372.9 973.9,377.5 970.4,379.6 963,378.4 962.5,377.4 964,375.3 967.5,372.6 971.3,371ZM991.3,361.3 988.9,364.7 986.8,365.8 985.1,364.7 986.7,362.4 985.8,360.9 982.8,359.7 982.9,358.7 984.9,357.8 985.3,353.8 984.2,351.5 979.5,345.9 980.6,345.7 982.1,347.2 984.2,348 987,353.4 987.1,351.5 988.4,352.2 988.8,354.3 992.9,355.4 994.5,354.4 995.9,354.7 994.4,358.8 992.2,358.7 991.3,361.3Z"},{"id":"KAZ","iso2":"KZ","ar":"كازاخستان","en":"Kazakhstan","cont":"Asia","gdp":174.8,"pop":18513930,"terr":"plain","cx":685.9,"cy":116.6,"nb":["UZB","RUS","MNG","TJK","KGZ","TKM","CHN"],"d":"M742.7,113.3 738.2,115.4 738.1,118.2 736.6,119.4 731.1,118.5 729.1,123.5 722.1,125.2 724.6,130.1 722.7,130.8 722.9,132.4 719.8,131 706.1,129.7 704.1,131.9 697.7,131.4 690.6,137 685.3,135.6 684.8,133.4 683.4,133.3 683.6,130.6 680.3,128.5 672.3,129.2 662.5,123.4 655.4,125 655.5,135.3 650.2,132.4 645.8,133.9 645.8,131.1 642.6,130.2 639.7,126.1 642.4,126.3 642.5,124.3 647.3,124.3 647.3,119.9 642.2,119.3 636.4,121.1 635,120.7 635.3,119.2 633.5,117.4 631.4,117.5 629.1,115.6 632.1,109.8 634.9,111.5 635.3,109.4 641,106.4 645.4,106.3 654.8,109.4 657.7,108.2 665.7,109.6 670.4,108.9 671.1,107.6 666.6,105.7 671.4,102.8 669.4,100.9 670.7,100 681.1,99 691.9,96.2 696.8,96.8 697.7,99.6 704.2,99.9 704,101.4 713.6,98.6 712.6,99.5 716.1,101.7 722.3,108.7 723.8,107.3 727.6,108.9 731.6,108.1 737.6,112 741.2,111.6 742.7,113.3Z"},{"id":"QAT","iso2":"QA","ar":"قطر","en":"Qatar","cont":"Asia","gdp":171.7,"pop":2832067,"terr":"desert","cx":642.2,"cy":179.5,"nb":["ARE","SAU"],"d":"M641.1,181.2 641,179.2 642.5,177.5 643.4,180 642.7,181.6 641.1,181.2Z"},{"id":"DZA","iso2":"DZ","ar":"الجزائر","en":"Algeria","cont":"Africa","gdp":169.2,"pop":43053054,"terr":"mountain","cx":504.6,"cy":172.2,"nb":["MLI","MRT","NER","TUN","ESP","MAR","LBY"],"d":"M475.9,173.9 475.9,169.9 485.4,166.7 489.7,164.2 489.9,162.1 496.4,160.4 494,152.3 496.6,150.8 504.1,148.3 523.4,147.4 522.6,153.7 520.9,155.3 521.1,157.4 525.2,160.8 527.2,168.3 527,176.4 525.9,177.5 528.6,182.3 529.9,181.8 533.3,184.8 515.8,195.6 508.8,197.1 508.7,195.3 475.9,173.9Z"},{"id":"HUN","iso2":"HU","ar":"المجر","en":"Hungary","cont":"Europe","gdp":165.0,"pop":9769949,"terr":"plain","cx":554.0,"cy":118.9,"nb":["UKR","POL","AUT","ROU","HRV","SVK","CZE","BIH","SRB"],"d":"M561.3,115.5 563.1,117 561.4,117.6 558.4,121.3 551.3,122.9 549,122.4 545,119.9 545.9,118.1 545.4,117.5 547,117.5 547.2,116.3 549.6,117.3 557.8,114.9 561.3,115.5Z"},{"id":"UKR","iso2":"UA","ar":"أوكرانيا","en":"Ukraine","cont":"Europe","gdp":159.5,"pop":44385155,"terr":"plain","cx":586.3,"cy":114.4,"nb":["RUS","BLR","POL","HUN","ROU","SVK"],"d":"M588.3,105.3 593.8,104.6 595.5,106.2 595.1,107.6 597.3,107.8 598.2,109.5 611.3,112.2 610.4,116.9 597.1,121.5 597.3,123 588.2,121.3 588,120.3 585.4,120.6 582.2,124.2 579.7,124.2 578.4,123.6 580.2,121 583.4,121 579.6,116.3 576.5,115.4 569.1,117.4 563.1,117 561.3,115.5 563.3,113.8 562.6,112.6 566.5,109.9 565.4,106.7 570.4,105.8 584.9,107.4 585.9,105.4 588.3,105.3Z"},{"id":"KWT","iso2":"KW","ar":"الكويت","en":"Kuwait","cont":"Asia","gdp":148.3,"pop":4207083,"terr":"desert","cx":631.9,"cy":168.6,"nb":["IRQ","IRN","SAU"],"d":"M633.3,166.7 634.5,170.7 632.5,170.8 631.8,169.4 629.4,169.2 631.4,166.5 633.3,166.7Z"},{"id":"MAR","iso2":"MA","ar":"المغرب","en":"Morocco","cont":"Africa","gdp":139.0,"pop":36471769,"terr":"mountain","cx":474.5,"cy":170.6,"nb":["MRT","DZA","ESP"],"d":"M494,152.3 496.4,160.4 489.9,162.1 489.7,164.2 485.4,166.7 475.9,169.9 475.6,174.7 468.4,175.3 465.3,181.2 461.4,184.2 459,190.3 452.7,190.5 459.9,177.1 464.9,172.1 467.5,171.8 473.4,166.9 472.7,163.4 476,157.7 480.8,155.2 483.5,150.7 494,152.3Z"},{"id":"ECU","iso2":"EC","ar":"الإكوادور","en":"Ecuador","cont":"South America","gdp":131.0,"pop":17373662,"terr":"jungle","cx":283.1,"cy":255.0,"nb":["PER","COL"],"d":"M290.6,250.4 291,252.5 290.2,254.3 287.1,257.2 283.8,258.3 281.6,262.6 280,263.8 278.8,262.4 276.5,262.3 276.9,259.5 278.4,257.4 277.8,256.2 276.8,257.5 275.1,256.2 275.7,255.5 275.2,252.9 276.2,252.5 277.7,249 277.5,247.9 281,246.2 284.3,247.7 284.9,248.9 288.1,248.8 290.6,250.4Z"},{"id":"SVK","iso2":"SK","ar":"سلوفاكيا","en":"Slovakia","cont":"Europe","gdp":129.4,"pop":5454073,"terr":"plain","cx":554.8,"cy":114.8,"nb":["UKR","POL","AUT","HUN","ROU","CZE"],"d":"M562.7,113.7 560.8,115.8 557.8,114.9 549.6,117.3 547.2,116.3 546.9,115.4 547.5,114.4 549.7,114.2 551.5,112.5 553.7,112.3 555.1,113.3 560,112.6 562.7,113.7Z"},{"id":"CUB","iso2":"CU","ar":"كوبا","en":"Cuba","cont":"North America","gdp":125.9,"pop":11333483,"terr":"island","cx":279.0,"cy":190.2,"nb":[],"d":"M271.5,185.6 276.1,185.8 279.8,187.8 282.4,187.5 287.4,191.1 290,191.6 289.8,192.4 293.9,193.7 291.8,194.7 284,194.8 285.9,193.3 283,192.4 281.3,190 271.8,187.8 272.8,187.1 270.1,187 266.5,189.1 264,189.2 267.3,186.7 271.5,185.6Z"},{"id":"SYR","iso2":"SY","ar":"سوريا","en":"Syria","cont":"Asia","gdp":125.1,"pop":17070135,"terr":"desert","cx":608.4,"cy":153.4,"nb":["LBN","JOR","IRQ","TUR","SAU"],"d":"M599.2,159.1 600.2,156 601.7,155 601.2,153.9 600,153.8 599.7,151.6 601.9,149.3 602.1,147.7 603,148.3 606,147.5 609.8,148 617.6,146.6 614.7,149 615,151 613.9,154.4 602.3,160.2 599.2,159.1Z"},{"id":"ETH","iso2":"ET","ar":"إثيوبيا","en":"Ethiopia","cont":"Africa","gdp":123.0,"pop":112078730,"terr":"mountain","cx":612.1,"cy":224.5,"nb":["SOM","KEN","SDN","ERI","SDS"],"d":"M632.7,227.8 624.9,236.1 621.3,236.2 616.3,239.1 613.2,238.2 609.9,240.5 600.4,237.6 596.4,231.7 591.5,228.4 594,226.7 595.2,220.5 599.6,215.1 601.2,209.9 604.4,210.5 605.3,208.4 607,209.7 611.2,209.7 615.6,212.6 617.6,215.2 615.7,217.7 616,219.3 618.8,219.6 618.2,220.6 621.3,224.5 632.7,227.8Z"},{"id":"KEN","iso2":"KE","ar":"كينيا","en":"Kenya","cont":"Africa","gdp":122.7,"pop":52573973,"terr":"mountain","cx":605.2,"cy":248.8,"nb":["TZA","SOM","ETH","UGA","SDS"],"d":"M608.9,263 604.9,260.2 604.7,258.6 594.2,252.6 594.1,249.7 597.3,244.7 594.5,238.2 598.1,234.7 600.4,237.6 605.9,240 609.9,240.5 613.2,238.2 616.3,239.1 613.8,242.3 613.9,252.4 615.5,254.7 611.8,257.1 608.9,263Z"},{"id":"DOM","iso2":"DO","ar":"الدومينيكان","en":"Dominican Republic","cont":"North America","gdp":118.0,"pop":10738958,"terr":"island","cx":305.2,"cy":197.9,"nb":[],"d":"M300.8,199.9 300.2,198.3 300.8,197.8 301.1,194.8 305.7,195.4 306.2,196.4 307.7,196.4 307.6,197.2 310.2,198.3 309.2,199.4 305.7,198.8 304.1,199.5 303.7,198.8 301.7,201.1 300.8,199.9Z"},{"id":"AGO","iso2":"AO","ar":"أنغولا","en":"Angola","cont":"Africa","gdp":117.9,"pop":31825295,"terr":"plain","cx":549.7,"cy":281.1,"nb":["COD","BWA","NAM","COG","GAB","ZMB"],"d":"M534.2,266.9 545.4,266.3 548.5,272.4 552.8,272.2 553.9,269.9 555.8,269.3 560.4,270.3 561.5,280.8 565.2,280.2 566.7,281.2 566.7,285.9 560.9,285.8 560.8,294.7 564.5,298.7 559.4,299.8 552.7,299.4 550.7,298.1 539.1,298.4 537.4,297.1 532.6,298.1 533.8,290.1 538.2,281.4 534.2,266.9ZM536.1,263.3 533.8,266.1 533.1,264 535.1,262.3 536.1,263.3Z"},{"id":"LKA","iso2":"LK","ar":"سريلانكا","en":"Sri Lanka","cont":"Asia","gdp":114.4,"pop":21803000,"terr":"island","cx":724.3,"cy":228.1,"nb":["IND"],"d":"M727.2,229.1 726.8,232 723.2,233.4 721.9,231.2 721.4,227.2 722.6,222.7 724.6,224.3 727.2,229.1Z"},{"id":"GTM","iso2":"GT","ar":"غواتيمالا","en":"Guatemala","cont":"North America","gdp":108.8,"pop":16604026,"terr":"plain","cx":249.4,"cy":206.2,"nb":["MEX","HND"],"d":"M243.8,209.6 243.8,207.6 245.1,205.4 248.7,205.4 248.8,204.4 246,202.1 247.2,202.1 247.2,200.5 252.4,200.5 252.1,205.9 254.9,206.3 252.3,208.1 251.8,209.9 249.7,211.8 246.6,211.3 243.8,209.6Z"},{"id":"OMN","iso2":"OM","ar":"عمان","en":"Oman","cont":"Asia","gdp":108.5,"pop":4974986,"terr":"desert","cx":655.3,"cy":192.3,"nb":["ARE","IRN","YEM","SAU"],"d":"M653.4,186.9 654.2,183.5 655.5,183 655.2,180.8 656.7,180.8 659.5,183.7 663.1,184.5 666.1,188 662.5,193.3 660.6,193.8 660.3,197.4 657.2,198.4 656.3,200.3 654.6,200.3 652.2,202.9 650.7,202.7 647.5,203.7 644.4,197.2 652.8,194.4 654.6,188.9 653.4,186.9Z"},{"id":"MMR","iso2":"MM","ar":"ميانمار","en":"Myanmar","cont":"Asia","gdp":108.3,"pop":54045420,"terr":"jungle","cx":768.7,"cy":196.8,"nb":["THA","LAO","VNM","IND","BGD","CHN"],"d":"M778.1,193.3 772.9,195.3 770.5,198.8 774.7,205.1 772.8,208 775.3,211.6 776.6,217 773.8,222.4 773.6,213.5 769.9,203 764.9,206.3 761.6,205.5 762,199.4 760.2,195.2 756.6,192.6 756.4,190.3 757.4,190.8 757.4,188.8 758.8,188.1 759.2,183.1 761.4,183.7 764.2,176.2 767.8,174.3 769.8,174.8 770.4,171.5 772,171.3 774.1,173.6 774.1,178 771.5,180.3 771.1,183.6 774.1,183.2 774.7,185.7 776.5,186.3 775.7,188.6 778.9,190.1 781,189.3 778.1,193.3Z"},{"id":"BGR","iso2":"BG","ar":"بلغاريا","en":"Bulgaria","cont":"Europe","gdp":102.3,"pop":6975761,"terr":"plain","cx":570.7,"cy":131.3,"nb":["ROU","GRC","TUR","SRB"],"d":"M562.9,127.1 563.7,128.3 571,128.6 575.7,127.3 579.3,128.6 576.9,131.7 577.8,133.3 575.4,132.9 572.5,133.8 572.5,135.2 570,135.5 568,134.5 563.8,135.2 563.6,133.3 562.2,132.4 563.9,130 562.5,128.8 562.3,127.8 562.9,127.1Z"},{"id":"GHA","iso2":"GH","ar":"غانا","en":"Ghana","cont":"Africa","gdp":101.0,"pop":30417856,"terr":"plain","cx":497.0,"cy":228.2,"nb":["BEN","TGO","CIV","BFA"],"d":"M500.1,219.4 502,226.9 501.6,230.8 502.9,233.5 494.5,236.9 492.1,236.1 491,232.6 492.9,227.2 491.8,219.5 500.1,219.4Z"},{"id":"PAN","iso2":"PA","ar":"بنما","en":"Panama","cont":"North America","gdp":100.8,"pop":4246439,"terr":"plain","cx":277.5,"cy":226.6,"nb":["COL","CRI"],"d":"M285.1,225.9 285.4,228 284.9,228.8 284,228.6 283.7,229.9 282.1,227.6 282.8,226.9 280.2,225 276.7,226.9 276.4,227.5 277.8,229 275.3,229.9 274.8,228.3 273.6,228.6 273,227.5 269.9,227 269.9,227.6 270.2,225.2 269.6,223.7 270.7,223.4 271.6,225 273.8,225.6 279,223.3 280.5,223.5 283.2,224.3 285.1,225.9Z"},{"id":"TZA","iso2":"TZ","ar":"تنزانيا","en":"Tanzania","cont":"Africa","gdp":97.8,"pop":58005463,"terr":"jungle","cx":596.7,"cy":267.6,"nb":["COD","KEN","ZMB","MWI","MOZ","UGA"],"d":"M594.2,252.6 604.7,258.6 604.9,260.2 608.9,263 607.6,266.4 609.6,269 608.9,273.6 612,278.7 609.8,280.3 601.4,282.6 596,282 593.7,276.2 585.4,273.2 582.3,268.1 581.5,262.5 585.4,259.3 584.6,256.7 585.6,254.7 584.5,253.2 594.2,252.6Z"},{"id":"BLR","iso2":"BY","ar":"بيلاروسيا","en":"Belarus","cont":"Europe","gdp":97.7,"pop":9466856,"terr":"plain","cx":577.6,"cy":100.7,"nb":["RUS","UKR","POL","LTU","LVA"],"d":"M578.3,94 581.6,95.4 585.8,95.7 585.4,97.7 588.1,100.6 590.8,101.8 587,102.6 588.3,105.3 585.9,105.4 584.9,107.4 570.4,105.8 565.4,106.7 564.4,104.2 566.1,103.6 565.2,100.2 570.9,99.2 571.6,97.6 573.9,96.8 573.6,95.5 578.3,94Z"},{"id":"CRI","iso2":"CR","ar":"كوستاريكا","en":"Costa Rica","cont":"North America","gdp":96.6,"pop":5047561,"terr":"plain","cx":266.0,"cy":223.0,"nb":["PAN","NIC"],"d":"M270.7,223.4 269.6,223.7 270.2,225.2 269.5,227.2 268,226.5 267.7,224.9 264,222 263.6,223.5 262.1,222.4 262.1,220.1 261.3,219.7 262.3,218.8 267,220.2 267.6,219.6 270.7,223.4Z"},{"id":"HRV","iso2":"HR","ar":"كرواتيا","en":"Croatia","cont":"Europe","gdp":95.7,"pop":4067500,"terr":"plain","cx":545.9,"cy":126.4,"nb":["AUT","HUN","ROU","ITA","BIH","SRB"],"d":"M546,120.8 549,122.4 552.3,122.5 553.9,124.3 552.8,125.4 547.2,124.4 545.3,125 544.3,124.4 543.8,125.5 549.1,130.5 551.6,131.5 551.3,132 544.5,129.1 542.2,127.1 542.7,126.9 541.4,124.8 539.6,124.4 538.8,125.5 537.9,124.6 538.1,123.6 542.6,123.7 543.8,121.6 546,120.8Z"},{"id":"CIV","iso2":"CI","ar":"ساحل العاج","en":"Ivory Coast","cont":"Africa","gdp":93.8,"pop":25716544,"terr":"plain","cx":484.5,"cy":229.3,"nb":["MLI","GHA","GIN","LBR","BFA"],"d":"M477.7,221.6 481,221.8 482.8,220.8 483.2,222 485,221.2 488,223.3 490.2,222.5 492.1,223.2 492.9,227.2 491,232.6 492.1,236.1 487.1,235.6 478.6,237.9 479,234.1 476.1,232 476.9,226.9 478.2,226.2 476.9,222.8 477.7,221.6Z"},{"id":"UZB","iso2":"UZ","ar":"أوزبكستان","en":"Uzbekistan","cont":"Asia","gdp":93.2,"pop":33580650,"terr":"desert","cx":679.1,"cy":135.1,"nb":["KAZ","AFG","TJK","KGZ","TKM"],"d":"M655.5,135.3 655.4,125 662.5,123.4 672.3,129.2 680.3,128.5 683.6,130.6 683.4,133.3 684.8,133.4 685.3,135.6 688.8,135.7 689.6,137 697.1,132.6 697.9,132.9 695.6,134.7 702.9,136.5 699.4,138.5 696.1,138.3 696.3,136.2 692.6,136.9 690.4,140.2 688.1,140.1 687.3,141.3 689.4,141.9 690,144 688.4,146.8 684.8,146.2 684.9,144.5 678.3,142 673.3,138.7 671.9,135.9 668,135.5 666.6,132.7 662.9,131.2 658.1,133.8 658.6,135.2 655.5,135.3Z"},{"id":"URY","iso2":"UY","ar":"أوروغواي","en":"Uruguay","cont":"South America","gdp":91.6,"pop":3461734,"terr":"plain","cx":344.9,"cy":340.4,"nb":["ARG","BRA"],"d":"M339.9,333.9 341.7,333.6 350.6,339 352.2,340.9 351,342.2 351.7,343.8 350.5,345.5 347.4,347.1 343.8,346.8 341.3,345.6 339.4,345.7 337.7,344.2 339.9,333.9Z"},{"id":"LTU","iso2":"LT","ar":"ليتوانيا","en":"Lithuania","cont":"Europe","gdp":90.3,"pop":2786844,"terr":"plain","cx":566.2,"cy":96.8,"nb":["RUS","BLR","POL","LVA"],"d":"M573.6,95.5 573.9,96.8 571.6,97.6 570.9,99.2 565.2,100.2 563.1,99.1 563.2,97.6 559.1,96.7 558.5,94.4 561.7,93.5 569.1,93.4 573.6,95.5Z"},{"id":"LBN","iso2":"LB","ar":"لبنان","en":"Lebanon","cont":"Asia","gdp":87.9,"pop":6855713,"terr":"plain","cx":599.6,"cy":155.9,"nb":["JOR","SYR"],"d":"M599.5,157.6 597.6,158.1 600,153.8 601.2,153.9 601.7,155 599.5,157.6Z"},{"id":"LBY","iso2":"LY","ar":"ليبيا","en":"Libya","cont":"Africa","gdp":87.9,"pop":6777452,"terr":"desert","cx":547.7,"cy":176.8,"nb":["SDN","TCD","NER","TUN","DZA","EGY"],"d":"M569.4,188.9 569.4,194.4 566.2,194.4 566.2,195.6 544.1,185 539.3,187.5 529.9,181.8 528.6,182.3 525.9,177.5 527,176.4 526.3,165.8 527.7,165.2 527.6,162.8 531.8,160.1 531.9,158 542.3,160.4 543.6,162.8 553,165.9 555.7,163.9 555.1,161.8 557.9,159.1 563.6,159.3 564.5,160.6 569.2,161.4 569.4,188.9Z"},{"id":"SRB","iso2":"RS","ar":"صربيا","en":"Serbia","cont":"Europe","gdp":87.4,"pop":6944975,"terr":"plain","cx":558.1,"cy":127.3,"nb":["HUN","ROU","BGR","HRV","BIH"],"d":"M552.3,122.5 556.2,121.9 559.7,124.5 559.9,125.6 561.5,126.4 563.1,126.2 562.3,127.8 563.9,130 562.6,132.1 559.9,132.7 560.5,131.4 557.8,129.8 556.3,131.1 553.4,129.1 554.4,127.7 553.1,126.6 553.8,125.4 552.8,125.4 553.9,124.3 552.3,122.5Z"},{"id":"COD","iso2":"CD","ar":"الكونغو الديمقراطية","en":"Democratic Republic of the Congo","cont":"Africa","gdp":86.4,"pop":86790567,"terr":"jungle","cx":560.2,"cy":261.1,"nb":["TZA","CAF","COG","ZMB","AGO","UGA","SDS"],"d":"M581.5,262.5 582.3,268.1 585.4,273.2 579.8,273.7 578.8,282.8 582.3,283.8 582.5,286.8 580.4,286.8 575.5,282.2 573.8,283.1 567.4,280.4 561.5,280.8 560.4,270.3 555.8,269.3 553.9,269.9 552.8,272.2 548.5,272.4 545.4,266.3 534.2,266.9 533.8,266.1 537.8,262.5 540.5,263.8 544.5,259.8 545.6,254.8 549,251.2 551.5,238.3 554.1,236 562.2,238.8 563.4,236.9 571.3,235.4 576,235.5 579,238.1 582.5,237.2 585.6,240.3 585.5,243.5 586.6,243.9 583,248.3 580.6,257.9 581.5,262.5Z"},{"id":"AZE","iso2":"AZ","ar":"أذربيجان","en":"Azerbaijan","cont":"Asia","gdp":84.1,"pop":10023318,"terr":"plain","cx":632.2,"cy":138.6,"nb":["RUS","IRN","TUR","GEO"],"d":"M628.9,133.7 632.8,135.7 635,133.9 637.8,137.3 640,138.2 637.7,138.4 636.7,141.5 635.7,142.2 635.8,143.6 633.4,142.2 634.3,140.9 633.5,140 629.2,142.3 629.1,140.4 626.7,139.2 627.5,138.3 624.9,135.4 625.6,135 629.2,135.9 628.2,134.1 628.9,133.7ZM628.2,142.4 626.3,142 624.4,139.7 627.1,140.4 628.2,142.4Z"},{"id":"JOR","iso2":"JO","ar":"الأردن","en":"Jordan","cont":"Asia","gdp":80.7,"pop":10101694,"terr":"desert","cx":602.9,"cy":163.1,"nb":["LBN","IRQ","SYR","SAU","EGY"],"d":"M598.7,160 599.2,159.1 602.3,160.2 607.8,157.3 608.9,160.7 602.8,162.5 605.6,165.3 600.2,168.9 597,168.1 598.7,160Z"},{"id":"BOL","iso2":"BO","ar":"بوليفيا","en":"Bolivia","cont":"South America","gdp":77.0,"pop":11513100,"terr":"plain","cx":323.5,"cy":295.3,"nb":["ARG","CHL","BRA","PER","PRY"],"d":"M306.9,280.4 310.4,280.6 314.9,277.6 318.5,277.1 318.3,282.1 321.3,284.6 331.9,288.3 332.9,295.2 338.2,295.3 338.1,298 340.3,300.5 339.3,305.5 338.4,306 335.8,303.8 328.4,304.5 325.9,311.8 322.3,311.1 321.2,313.3 319.5,311.3 315.9,310.6 311.6,313.5 309,306.6 309.9,303.9 306.7,298.8 308.4,295.8 307.4,291.5 309.3,284.9 306.9,280.4Z"},{"id":"TKM","iso2":"TM","ar":"تركمانستان","en":"Turkmenistan","cont":"Asia","gdp":76.8,"pop":5942089,"terr":"desert","cx":665.3,"cy":141.6,"nb":["KAZ","UZB","AFG","IRN"],"d":"M645.8,133.9 650.2,132.4 654,135.4 658.6,135.2 658.1,133.8 662.9,131.2 666.6,132.7 668,135.5 671.9,135.9 673.3,138.7 678.3,142 684.9,144.5 684.8,146.2 682.6,145.4 679.9,146.9 679.3,149.1 672.9,152 670,151 669.8,148.6 659.3,144.4 654.2,144.5 649.8,146.7 649.7,141.8 647.5,140.9 648.2,139 646.4,138.8 647,136.5 652,136.2 649.2,133 647,133.7 646.7,135.7 645.8,133.9Z"},{"id":"PRK","iso2":"KP","ar":"كوريا الشمالية","en":"North Korea","cont":"Asia","gdp":76.1,"pop":25666161,"terr":"plain","cx":854.2,"cy":138.0,"nb":["RUS","KOR","CHN"],"d":"M862.9,132.2 863.3,132.7 862.2,132.6 860.2,134.4 860.3,136.4 854.3,139.6 853.8,141.1 856.5,142.7 856.1,143.4 853,143.7 851.9,145 849.1,144.6 848,145.4 846.4,144.1 847.8,142.6 848.3,140.6 845.2,139.1 847.4,137.3 850.5,135.8 852.4,133.8 853.7,134.7 856.1,134.8 855.7,133.3 860,132.2 861.1,130.6 862.9,132.2Z"},{"id":"CMR","iso2":"CM","ar":"الكاميرون","en":"Cameroon","cont":"Africa","gdp":75.0,"pop":25876380,"terr":"jungle","cx":533.9,"cy":229.7,"nb":["TCD","NER","NGA","CAF","COG","GAB"],"d":"M540.3,214.3 541.4,216.1 541.5,219.7 543,222.3 539.4,222.2 538.8,223.5 541.6,225.6 542.9,228.6 540.4,232.7 540.2,236.9 544.1,241.6 544.3,245.2 539.8,243.8 526.8,243.7 527.2,241.5 523.6,237.5 524.3,234.8 525.6,232.1 528.1,230.4 530.7,231.5 532.6,230.6 537.7,220 540,217.9 540.5,216.4 539.4,215.3 540.3,214.3Z"},{"id":"TUN","iso2":"TN","ar":"تونس","en":"Tunisia","cont":"Africa","gdp":74.8,"pop":11694719,"terr":"desert","cx":526.4,"cy":156.0,"nb":["DZA","LBY"],"d":"M526.3,165.8 525.2,160.8 521.1,157.4 520.9,155.3 522.6,153.7 523.4,147.4 526.4,146.3 528.4,146.6 528.3,148 530.6,147 529.4,148.9 529.4,150.1 530.4,150.8 530,153.2 528.2,154.6 528.7,156.2 530.2,156.2 531.9,158 531.8,160.1 527.6,162.8 527.7,165.2 526.3,165.8Z"},{"id":"PRY","iso2":"PY","ar":"باراغواي","en":"Paraguay","cont":"South America","gdp":74.1,"pop":7044636,"terr":"plain","cx":337.5,"cy":315.1,"nb":["ARG","BRA","BOL"],"d":"M338.4,306 339.2,307.6 339.1,311.4 342,311.9 343.1,311.4 345,312.1 346.1,316.5 349.2,316.7 347.8,323.9 345.3,326.1 343.1,326.5 337.2,325.3 339.9,321.1 339.5,319.9 331,316.3 325.9,311.8 328.4,304.5 335.8,303.8 338.4,305.2 338.4,306Z"},{"id":"UGA","iso2":"UG","ar":"أوغندا","en":"Uganda","cont":"Africa","gdp":70.9,"pop":44269594,"terr":"jungle","cx":589.7,"cy":246.0,"nb":["TZA","COD","KEN","SDS"],"d":"M594.2,252.6 585.5,252.8 582.2,253.7 583,248.3 586.6,243.9 585.5,243.5 585.6,240.3 586.8,239.5 588.6,240.1 592.8,239.5 594.5,238.2 595.8,240.1 597.3,244.7 594.1,249.7 594.2,252.6Z"},{"id":"LVA","iso2":"LV","ar":"لاتفيا","en":"Latvia","cont":"Europe","gdp":69.7,"pop":1912789,"terr":"plain","cx":568.4,"cy":92.2,"nb":["RUS","BLR","LTU","EST"],"d":"M575.8,90.3 577.1,91 578.3,94 573.6,95.5 569.1,93.4 561.7,93.5 558.5,94.4 558.6,92.3 559.9,90.5 562.6,89.6 564.8,91.6 567,91.6 567.5,89.5 569.9,89 573.5,90.3 575.8,90.3Z"},{"id":"EST","iso2":"EE","ar":"إستونيا","en":"Estonia","cont":"Europe","gdp":66.7,"pop":1326590,"terr":"plain","cx":571.5,"cy":87.4,"nb":["RUS","LVA","FIN"],"d":"M577.7,84.8 578.1,85.3 576.2,86.9 577,89.5 575.8,90.3 573.5,90.3 569.9,89 567.5,89.5 567.9,87.8 566.8,88.2 565.1,87.2 564.8,85.6 571.8,84.4 577.7,84.8Z"},{"id":"NPL","iso2":"NP","ar":"نيبال","en":"Nepal","cont":"Asia","gdp":65.7,"pop":28608710,"terr":"mountain","cx":733.6,"cy":171.1,"nb":["IND","BGD","CHN"],"d":"M744.8,172.6 744.6,176.6 742.3,176.7 736.8,175.8 735.2,174.3 731.4,174 722.5,170 723.5,167.4 726.5,165.5 738.4,171.7 744.8,172.6Z"},{"id":"SDN","iso2":"SD","ar":"السودان","en":"Sudan","cont":"Africa","gdp":65.5,"pop":42813238,"terr":"desert","cx":583.8,"cy":208.0,"nb":["TCD","CAF","ERI","EGY","LBY","ETH","SDS"],"d":"M568.2,227.1 565.2,225.1 565.4,222 561.9,214.9 560.9,215 564,206.4 566.4,206.6 566.2,194.4 569.4,194.4 569.4,188.9 602.4,188.9 604.1,198.3 606.7,200 602.4,202.9 600.8,212.3 595.2,220.5 594.4,225.9 593.7,221.3 592.2,220.2 592.2,216.2 591,216 589.1,216.7 590,219.2 587.1,222.7 583.3,221.4 580.5,223.9 574.3,223.7 571.6,221.1 569.6,221.5 568.2,225.2 566.4,226.1 568.2,227.1Z"},{"id":"KHM","iso2":"KH","ar":"كمبوديا","en":"Cambodia","cont":"Asia","gdp":61.4,"pop":16486542,"terr":"jungle","cx":791.6,"cy":215.2,"nb":["THA","LAO","VNM"],"d":"M785,216.1 784.3,212.8 786.1,210.5 789.7,210 794.6,211.4 795.8,209.5 798.3,210.5 798.9,212.4 798.6,215.7 793.9,217.9 795.1,219.6 792.2,219.8 789.8,220.9 787.5,220.5 785,216.1Z"},{"id":"HND","iso2":"HN","ar":"هندوراس","en":"Honduras","cont":"North America","gdp":58.9,"pop":9746117,"terr":"plain","cx":260.4,"cy":209.7,"nb":["NIC","GTM"],"d":"M269,208.3 265.4,209.4 264.1,208.9 261.7,211.6 260.8,211 259,211.8 259.1,213.2 257.5,213.9 256.1,212.8 255.9,211.4 254.2,211.5 251.8,209.9 252.3,208.1 255.8,205.9 263.9,205.6 269,208.3Z"},{"id":"PNG","iso2":"PG","ar":"بابوا غينيا الجديدة","en":"Papua New Guinea","cont":"Oceania","gdp":58.5,"pop":8776109,"terr":"jungle","cx":912.5,"cy":268.2,"nb":["IDN"],"d":"M891.7,257.2 901.6,260.7 905.1,263.5 905.5,265.2 910.1,266.9 910.8,268.4 908.3,268.7 908.9,270.5 911.3,272.3 913.2,275.3 914.7,275.2 914.6,276.4 916.8,276.9 915.9,277.4 918.9,278.6 918.6,279.4 910.9,278.1 907.1,274.8 905.7,272.4 902.1,271.2 898,272.9 898.4,275 896.2,275.9 891.8,275.3 891.7,257.2ZM920.3,266.2 915.9,267.5 912,266 912.2,265.1 916.2,265.3 917.1,263.9 917.3,265.4 918.9,265.2 921.2,263.2 920.9,261.6 922.6,261.5 923.1,263.5 922.2,265.2 920.3,266.2ZM924,260.2 925.4,262.5 924.5,263.2 923.4,260.5 918.5,257.6 919.3,256.9 924,260.2ZM929.9,264.8 933.4,268.2 933,268.9 932.2,269.2 931,268.2 929.2,264.3 929.9,264.8Z"},{"id":"ISL","iso2":"IS","ar":"آيسلندا","en":"Iceland","cont":"Europe","gdp":57.7,"pop":361313,"terr":"island","cx":447.3,"cy":69.4,"nb":[],"d":"M459.7,65.4 459.1,67.2 462.2,69.1 458.6,71.2 448.2,73.6 436.8,72.3 439.5,71.1 433.5,69.7 438.4,69.2 438.3,68.4 432.4,67.7 434.3,65.9 438.5,65.5 442.8,67.4 447.1,65.9 450.6,66.7 455.1,65.2 459.7,65.4Z"},{"id":"SEN","iso2":"SN","ar":"السنغال","en":"Senegal","cont":"Africa","gdp":56.9,"pop":16296364,"terr":"plain","cx":459.5,"cy":209.7,"nb":["MLI","MRT","GIN"],"d":"M453.6,212.2 451,209.1 452.3,208.6 455.2,204.3 459.5,203.9 462.7,205.4 466.2,209.4 468,215.4 456.8,214.9 453.7,215.6 453.2,213.5 461.5,212.5 461,211.7 459.2,212.1 458.1,211.5 453.6,212.2Z"},{"id":"ZMB","iso2":"ZM","ar":"زامبيا","en":"Zambia","cont":"Africa","gdp":56.5,"pop":17861030,"terr":"plain","cx":576.7,"cy":286.5,"nb":["TZA","COD","ZWE","BWA","NAM","MWI","MOZ","AGO"],"d":"M585.4,273.2 592.3,276.9 592.5,284.5 590.8,288.1 592.3,288.8 583.8,291.1 584.1,293.1 580.4,294.6 575.1,299.8 568.6,298.2 564.5,298.7 560.8,294.7 560.9,285.8 566.7,285.9 566.4,280.4 571.5,282.7 575.5,282.2 580.4,286.8 582.5,286.8 582.3,283.8 578.8,282.8 579,275.5 580.6,273.4 585.4,273.2Z"},{"id":"YEM","iso2":"YE","ar":"اليمن","en":"Yemen","cont":"Asia","gdp":55.5,"pop":29161922,"terr":"desert","cx":632.9,"cy":206.1,"nb":["OMN","ERI","SAU"],"d":"M644.4,197.2 647.5,203.7 645.5,204.5 644.9,206.7 637.7,209.1 635.2,211.1 626.7,213.1 625,214.7 620.8,214.9 618.3,207.7 618.9,207.6 618.8,204.6 620.1,203.7 620.5,201.2 621.6,201.9 629.9,202 630.6,202.9 631.9,202.5 633.8,199.5 636.4,198.3 644.4,197.2Z"},{"id":"ZWE","iso2":"ZW","ar":"زيمبابوي","en":"Zimbabwe","cont":"Africa","gdp":54.0,"pop":14645468,"terr":"plain","cx":580.7,"cy":302.4,"nb":["ZAF","BWA","NAM","ZMB","MOZ"],"d":"M586.6,311.8 581.8,311.4 577.8,309.7 577,306.9 572.7,303.6 570.2,299.3 575.1,299.8 580.4,294.6 584.1,293.1 584.3,294.1 586.6,294.1 591.2,296.4 590.7,306.4 586.6,311.8Z"},{"id":"BIH","iso2":"BA","ar":"البوسنة","en":"Bosnia and Herzegovina","cont":"Europe","gdp":52.2,"pop":3301000,"terr":"mountain","cx":549.1,"cy":127.9,"nb":["HUN","HRV","SRB"],"d":"M551.6,131.5 545.7,127.7 543.8,125.5 544.3,124.4 545.3,125 547.2,124.4 553.8,125.4 553.1,126.6 554.4,127.7 554,129 552,130 551.6,131.5Z"},{"id":"AFG","iso2":"AF","ar":"أفغانستان","en":"Afghanistan","cont":"Asia","gdp":50.9,"pop":38041754,"terr":"mountain","cx":688.5,"cy":155.8,"nb":["UZB","PAK","TJK","KGZ","TKM","IRN","CHN"],"d":"M684.8,146.2 692.2,146.8 696.7,143.1 698.2,143.7 699.6,147.9 703.5,145.8 708.8,146.9 698,149.8 698.9,152.4 696.9,155.6 694.3,155.5 695.3,157.3 692.4,159.7 692.5,161.4 685.9,163 684.3,167 673.7,168.6 669.1,167.1 671.6,164.6 671.4,162.8 669.3,162.4 668.2,158.4 670,151 675,151.7 679.3,149.1 679.9,146.9 682.6,145.4 684.8,146.2Z"},{"id":"BWA","iso2":"BW","ar":"بوتسوانا","en":"Botswana","cont":"Africa","gdp":49.5,"pop":2303697,"terr":"plain","cx":568.5,"cy":311.9,"nb":["ZAF","ZWE","NAM","ZMB","AGO"],"d":"M581.8,311.4 575.3,315.5 571.3,320.8 567.3,321.3 564.8,320.2 560,324.2 558,324.5 555.3,318.8 555.3,310.7 558,310.6 558.1,300.7 564.4,299.6 565.5,300.8 570.2,299.3 572.7,303.6 577,306.9 577.8,309.7 581.8,311.4Z"},{"id":"LAO","iso2":"LA","ar":"لاوس","en":"Laos","cont":"Asia","gdp":49.3,"pop":7169455,"terr":"jungle","cx":788.4,"cy":199.5,"nb":["KHM","THA","MMR","VNM","CHN"],"d":"M798.3,210.5 795.8,209.5 794.6,211.4 792.3,210.4 793.2,209.1 793.3,206.7 791.1,204.3 790.9,201.6 788.8,199.3 786.7,199.1 786.1,200.1 783.6,199.7 780.7,201.4 781.3,195.9 779.5,195.8 779.3,194.1 778.1,193.3 781.1,190.5 781.3,191.1 782.8,191.2 782.4,188 783.8,187.6 786.7,192.3 790.1,192.3 791.2,194.8 788.6,196.5 791.9,198.1 798.1,205.8 798.8,207.8 798.3,210.5Z"},{"id":"GEO","iso2":"GE","ar":"جورجيا","en":"Georgia","cont":"Asia","gdp":48.2,"pop":3720382,"terr":"mountain","cx":620.3,"cy":132.6,"nb":["RUS","TUR","AZE"],"d":"M611,129.3 617.8,129.9 622,131.8 626.3,131.9 628.9,133.7 628.2,134.1 629.5,135.6 625.6,135 621.1,135.9 618.4,134.5 615.4,134.6 615.8,133.4 615.1,131.5 611,129.3Z"},{"id":"MLI","iso2":"ML","ar":"مالي","en":"Mali","cont":"Africa","gdp":47.9,"pop":19658031,"terr":"desert","cx":489.0,"cy":201.1,"nb":["SEN","MRT","NER","CIV","GIN","BFA","DZA"],"d":"M468,215.4 466.2,209.4 467.6,207.3 484.6,206.9 482.1,180.7 486.3,180.6 508.7,195.3 508.8,197.1 511.9,196.8 511.9,203.2 510.1,206.8 497,208.4 491.4,212.4 488.9,212.6 485.5,217.5 485,221.2 477.7,221.6 474.6,215.8 471.8,217.1 468.2,216.5 468,215.4Z"},{"id":"GAB","iso2":"GA","ar":"الغابون","en":"Gabon","cont":"Africa","gdp":47.3,"pop":2172579,"terr":"jungle","cx":532.3,"cy":252.3,"nb":["CMR","COG","AGO"],"d":"M531.3,243.7 536,243.6 536.9,246.3 539.7,246.7 538.5,249.9 539.8,251.5 540.1,253.7 538.9,256.9 536.4,256.7 534.9,255.4 534.7,256.6 531.9,257.7 532.9,259.5 530.8,261.1 524.4,253.1 526.4,247.2 531.3,247.1 531.3,243.7Z"},{"id":"BFA","iso2":"BF","ar":"بوركينا فاسو","en":"Burkina Faso","cont":"Africa","gdp":45.9,"pop":20321378,"terr":"plain","cx":495.5,"cy":215.9,"nb":["MLI","BEN","NER","TGO","GHA","CIV"],"d":"M485,221.2 485.5,217.5 487.7,215.2 488.1,213.3 491.4,212.4 494.4,209.6 497,208.4 501,208.5 501.2,211.1 502.8,213 502.8,214.3 506,214.9 505.4,217.7 502.5,219.5 491.8,219.5 492.1,223.2 490.2,222.5 488,223.3 485,221.2Z"},{"id":"MOZ","iso2":"MZ","ar":"موزمبيق","en":"Mozambique","cont":"Africa","gdp":44.8,"pop":30366036,"terr":"plain","cx":598.5,"cy":301.5,"nb":["TZA","ZAF","ZWE","ZMB","MWI"],"d":"M596,282 604.1,282.1 612,278.7 613.3,290.8 609.6,296.4 603.9,298.9 596.6,305 596.4,306.9 598.8,311.4 598.5,317 591.7,320.4 590.5,321.5 591.2,324.3 589.1,324.3 588.7,317.7 586.6,311.8 590.7,306.4 591.2,296.4 584.3,294.1 583.8,291.1 592.3,288.8 595.7,290.6 595.5,295 597.3,296.7 599.4,294.2 599.1,290.6 596,287.7 596,282Z"},{"id":"BEN","iso2":"BJ","ar":"بنين","en":"Benin","cont":"Africa","gdp":43.3,"pop":11801151,"terr":"plain","cx":506.3,"cy":224.5,"nb":["NER","NGA","TGO","GHA","BFA"],"d":"M507.5,232.6 505.2,232.9 504.5,231 504.6,224.6 504,222.7 502.1,220.9 504,217.9 507.9,216 510,217.6 510.5,220.2 510.3,222 507.6,226.4 507.5,232.6Z"},{"id":"MDG","iso2":"MG","ar":"مدغشقر","en":"Madagascar","cont":"Africa","gdp":42.9,"pop":26969307,"terr":"island","cx":630.2,"cy":302.3,"nb":[],"d":"M637.6,284.6 639.9,293.6 638,293.6 638.3,296.9 630.8,319.3 626.1,321.1 622.3,319.4 620.4,313.3 620.6,309.3 621.9,308.8 623.5,304 622.1,298.4 623.5,295 628.6,293.8 632.5,290.5 633,288 634.1,288.3 636.7,283.4 637.6,284.6Z"},{"id":"MNG","iso2":"MN","ar":"منغوليا","en":"Mongolia","cont":"Asia","gdp":42.7,"pop":3225167,"terr":"plain","cx":788.2,"cy":119.9,"nb":["KAZ","RUS","CHN"],"d":"M743.8,113.1 756.2,108.9 770.2,111.9 772.9,109.9 771.7,108.3 774.6,105.4 783.5,107.6 784,109.7 788,110.9 796.9,110.3 801.3,113.1 807.4,113.5 817.7,110.4 824.1,111.4 820.8,116.3 821.5,117.4 828,116.5 832.7,119.3 832.4,120.3 826.2,120.4 815.2,125.5 810.8,124.7 809.3,126.5 810.6,128.5 806.7,130.9 791.6,134.5 780.1,131.5 767.6,131.3 764.7,127.1 752.6,124.2 751.6,123 752.7,119.8 750.8,117.5 744.5,115 743.8,113.1Z"},{"id":"NER","iso2":"NE","ar":"النيجر","en":"Niger","cont":"Africa","gdp":40.8,"pop":23310715,"terr":"desert","cx":522.6,"cy":201.2,"nb":["TCD","MLI","BEN","NGA","CMR","BFA","DZA","LBY"],"d":"M541.3,186.5 541.9,190.8 544.2,193.4 542.4,203.8 538.8,206.4 537.6,210.1 538.8,212.9 540.5,213 539.4,215.3 536.3,212.2 534.2,213.8 530.5,212.8 525,214.4 521.7,212.9 518.9,213.6 515.1,211.5 511.4,212.4 510,217.6 507.9,216 506,216.8 506,214.9 502.8,214.3 501,208.5 510.1,206.8 511.9,203.2 511.9,196.8 533.3,184.8 539.3,187.5 541.3,186.5Z"},{"id":"NIC","iso2":"NI","ar":"نيكاراغوا","en":"Nicaragua","cont":"North America","gdp":40.1,"pop":6545502,"terr":"plain","cx":262.8,"cy":214.3,"nb":["CRI","HND"],"d":"M267.6,219.6 267,220.2 264.8,219.2 261.9,219.2 256.5,214.1 259.1,213.2 259,211.8 260.8,211 261.7,211.6 264.1,208.9 265.4,209.4 269,208.3 267.1,218.4 267.6,219.6Z"},{"id":"NAM","iso2":"NA","ar":"ناميبيا","en":"Namibia","cont":"Africa","gdp":39.9,"pop":2494530,"terr":"plain","cx":551.1,"cy":313.9,"nb":["ZAF","ZWE","BWA","ZMB","AGO"],"d":"M555.3,318.8 555.3,329.1 551.3,330.7 548.3,330 546.7,328 545.4,329.4 542.3,325.3 539.6,311.4 532.8,300.2 532.6,298.1 537.4,297.1 539.1,298.4 550.7,298.1 552.7,299.4 559.4,299.8 566.8,298 569.7,298.8 565.5,300.8 564.4,299.6 558.1,300.7 558,310.6 555.3,310.7 555.3,318.8Z"},{"id":"GIN","iso2":"GN","ar":"غينيا","en":"Guinea","cont":"Africa","gdp":39.8,"pop":12771246,"terr":"plain","cx":468.1,"cy":222.4,"nb":["SEN","MLI","CIV","LBR","SLE"],"d":"M461.9,215 468,215.4 468.2,216.5 469.3,216.1 471.8,217.1 474.6,215.8 476.7,218.4 476.1,220 477,220 477.7,221.6 476.9,222.8 478.2,226.2 476.9,226.9 477,228.6 475.8,228.6 475.2,229.7 474.4,229.7 472.9,226.3 470.8,226.8 470.5,224.3 469.1,222.1 465.5,222.7 463.2,225.3 458,219.3 459.2,218 461.8,217.2 461.9,215Z"},{"id":"COG","iso2":"CG","ar":"الكونغو","en":"Republic of the Congo","cont":"Africa","gdp":39.7,"pop":5380508,"terr":"jungle","cx":541.0,"cy":251.8,"nb":["COD","CMR","CAF","GAB","AGO"],"d":"M551.3,240.3 549.7,245.2 549,251.2 545.6,254.8 544.4,257.5 544.5,259.8 540.5,263.8 539.3,262.5 537.8,262.5 536.8,263.6 535.1,262.3 533.1,264 530.8,261.1 532.9,259.5 531.9,257.7 534.7,256.6 534.9,255.4 536.4,256.7 538.9,256.9 540.1,253.7 539.8,251.5 538.5,249.9 539.7,246.7 536.9,246.3 536.3,243.7 539.8,243.8 544.3,245.2 545.9,241.1 547.6,239.6 551.3,240.3Z"},{"id":"SDS","iso2":"SS","ar":"جنوب السودان","en":"South Sudan","cont":"Africa","gdp":39.2,"pop":11062113,"terr":"plain","cx":582.2,"cy":228.2,"nb":["COD","KEN","SDN","CAF","ETH","UGA"],"d":"M585.6,240.3 582.5,237.2 577.7,237.8 569.8,228.3 566.4,226.1 568.2,225.2 569.6,221.5 571.6,221.1 574.3,223.7 580.5,223.9 583.3,221.4 587.1,222.7 590,219.2 589.1,216.7 592.2,216.2 592.2,220.2 593.7,221.3 594.4,225.9 591.5,228.4 594.7,229.9 598.1,234.7 592.8,239.5 585.6,240.3Z"},{"id":"TCD","iso2":"TD","ar":"تشاد","en":"Chad","cont":"Africa","gdp":38.0,"pop":15946876,"terr":"desert","cx":552.0,"cy":207.2,"nb":["SDN","NER","NGA","CMR","CAF","LBY"],"d":"M566.2,195.6 566.4,206.6 564,206.4 560.9,215 561.9,214.9 563.5,219 560.3,220.6 558.3,223.7 552.3,225 549.9,228.1 542.4,229.4 541.6,225.6 538.8,223.5 539.4,222.2 543,222.3 540.5,213 538.8,212.9 537.6,210.1 538.8,206.4 542.4,203.8 544.2,193.4 541.9,190.8 541.3,186.5 544.1,185 566.2,195.6Z"},{"id":"KGZ","iso2":"KG","ar":"قيرغيزستان","en":"Kyrgyzstan","cont":"Asia","gdp":32.4,"pop":6456900,"terr":"mountain","cx":708.0,"cy":135.3,"nb":["KAZ","UZB","AFG","TJK","CHN"],"d":"M697.1,132.6 697.7,131.4 699.6,131 704.1,131.9 704.6,130.3 706.1,129.7 710.1,130.9 719.8,131 722.9,132.4 717.2,135.6 713.6,135.9 712.6,137.7 707.7,137.9 705.1,139.2 705.4,139.8 704.7,140.5 699.4,140.9 696,140 693,140.2 693.2,138.6 696.2,139.1 697.3,138.2 699.4,138.5 702.9,136.5 699.6,135 697.7,135.7 695.6,134.7 697.9,132.9 697.1,132.6Z"},{"id":"TJK","iso2":"TJ","ar":"طاجيكستان","en":"Tajikistan","cont":"Asia","gdp":31.6,"pop":9321018,"terr":"mountain","cx":697.8,"cy":142.1,"nb":["KAZ","UZB","PAK","AFG","KGZ","CHN"],"d":"M688.4,146.8 690,144 689.4,141.9 687.3,141.3 688.1,140.1 690.4,140.2 692.6,136.9 696.3,136.2 695.7,137.5 696.1,138.3 697.3,138.2 696.2,139.1 693.2,138.6 693,140.2 696,140 699.4,140.9 704.7,140.5 705.4,143 708,143.4 708.3,146.1 703.5,145.8 699.6,147.9 698.5,147 698.2,143.7 696.7,143.1 694.8,145.6 693.1,145.5 692.2,146.8 691.3,146.3 688.4,146.8Z"},{"id":"MWI","iso2":"MW","ar":"مالاوي","en":"Malawi","cont":"Africa","gdp":30.7,"pop":18628747,"terr":"plain","cx":595.1,"cy":286.2,"nb":["TZA","ZMB","MOZ"],"d":"M591,275.6 593.7,276.2 595.2,278.2 596,287.7 598,288.6 599.1,290.6 599.4,294.2 598.2,294.7 597.3,296.7 595.5,295 595.7,290.6 590.8,288.1 592.5,284.5 592,282.2 593,279.2 592.3,276.9 591,275.6Z"},{"id":"MRT","iso2":"MR","ar":"موريتانيا","en":"Mauritania","cont":"Africa","gdp":30.5,"pop":4525696,"terr":"desert","cx":469.5,"cy":191.6,"nb":["SEN","MLI","DZA","MAR"],"d":"M452.6,191.7 453.2,190.7 464.1,190.8 464.2,185.3 466.8,185.1 466.8,178 475.9,178.1 475.9,173.9 486.3,180.6 482.1,180.7 484.6,206.9 467.6,207.3 466.2,209.4 459.5,203.9 454.3,205.2 454.8,194.2 452.6,191.7Z"},{"id":"FJI","iso2":"FJ","ar":"فيجي","en":"Fiji","cont":"Oceania","gdp":25.5,"pop":889953,"terr":"island","cx":996.2,"cy":297.5,"nb":[],"d":"M994.8,298.6 995.5,298.2 996.4,299 996,300.4 992.7,300.5 992.5,299.2 993.5,298.3 994.8,298.6ZM1000,294.6 1000,296 996.5,297.3 996.1,296.2 1000,294.6Z"},{"id":"TGO","iso2":"TG","ar":"توغو","en":"Togo","cont":"Africa","gdp":25.5,"pop":8082366,"terr":"plain","cx":502.5,"cy":226.5,"nb":["BEN","NGA","GHA","BFA"],"d":"M502.5,219.5 502.1,220.9 504,222.7 504.6,224.6 504.5,231 505.2,232.9 502.9,233.5 501.6,230.8 502,226.9 501.3,225.9 501,221.7 499.9,220.3 500.1,219.4 502.5,219.5Z"},{"id":"GUY","iso2":"GY","ar":"غيانا","en":"Guyana","cont":"South America","gdp":24.7,"pop":782766,"terr":"jungle","cx":336.2,"cy":236.6,"nb":["BRA","VEN","SUR"],"d":"M342.9,244.7 340.7,244.6 337.4,246.5 334.3,245 333.4,242.3 334.6,239 333,237.3 333.4,236.1 331.3,235.6 329.4,233.4 330.1,231.4 332.5,230.4 331.6,229.4 331.8,228.4 334,226.8 337.5,229.6 337.6,231 338.7,231.1 341.3,233.4 340.8,235.9 339.1,236.6 338.8,238.7 340,240.7 340.9,240.7 342.9,244.7Z"},{"id":"SOM","iso2":"SO","ar":"الصومال","en":"Somalia","cont":"Africa","gdp":23.5,"pop":10192317.3,"terr":"plain","cx":627.9,"cy":235.6,"nb":["KEN","ETH"],"d":"M615.5,254.7 613.9,252.4 613.8,242.3 617,238.2 618.8,238.2 621.3,236.2 624.9,236.1 635.9,223.7 636,218.3 642,216.6 641.8,220.4 640.4,224.4 635,235.2 629.3,242.1 619.8,249.2 615.5,254.7Z"},{"id":"SLE","iso2":"SL","ar":"سيراليون","en":"Sierra Leone","cont":"Africa","gdp":21.8,"pop":7813215,"terr":"plain","cx":467.4,"cy":226.6,"nb":["GIN","LBR"],"d":"M463.2,225.3 465.5,222.7 469.1,222.1 470.5,224.3 470.8,226.8 471.6,226.6 468.2,231.2 464,228.3 463.2,225.3Z"},{"id":"SUR","iso2":"SR","ar":"سورينام","en":"Suriname","cont":"South America","gdp":20.5,"pop":581363,"terr":"jungle","cx":344.4,"cy":239.1,"nb":["BRA","GUY","FRA"],"d":"M348.5,243.6 344.5,243 344.5,245 342.9,244.7 340.9,240.7 340,240.7 338.8,238.7 339.1,236.6 340.8,235.9 341.3,233.4 344.6,234 347.1,233.3 350.1,234 348.7,236.4 350,239.9 348.5,243.6Z"},{"id":"LBR","iso2":"LR","ar":"ليبيريا","en":"Liberia","cont":"Africa","gdp":18.5,"pop":4937374,"terr":"plain","cx":473.6,"cy":232.1,"nb":["CIV","GIN","SLE"],"d":"M476.6,228.6 476.1,232 479,234.1 478.6,237.9 475,236.6 468.2,231.2 471.6,226.6 472.9,226.3 474.4,229.7 476.6,228.6Z"},{"id":"CAF","iso2":"CF","ar":"أفريقيا الوسطى","en":"Central African Republic","cont":"Africa","gdp":15.5,"pop":4745185,"terr":"jungle","cx":558.1,"cy":231.4,"nb":["COD","SDN","TCD","CMR","COG","SDS"],"d":"M576,235.5 567.8,235.8 563.4,236.9 562.2,238.8 554.1,236 551.5,238.3 551.3,240.3 547.6,239.6 544.5,243.7 540.2,234.9 542.4,229.4 549.9,228.1 552.3,225 558.3,223.7 560.3,220.6 563.5,219 565.4,222 565.2,225.1 569.8,228.3 576,235.5Z"},{"id":"ERI","iso2":"ER","ar":"إريتريا","en":"Eritrea","cont":"Africa","gdp":14.9,"pop":6081196,"terr":"plain","cx":610.4,"cy":207.6,"nb":["SDN","YEM","ETH"],"d":"M601.2,209.9 602.4,202.9 605.3,201.6 606.7,200 609.1,205.8 619.7,214.7 617.6,215.2 613.6,210.8 611.2,209.7 608.6,209.1 607,209.7 605.3,208.4 604.4,210.5 601.2,209.9Z"}];
+/*ENGINE_START*/
+'use strict';
+var TUNE = {
+  tax: 0.024, baseGrowth: 0.0030, ecoW: 3.00, infW: 1.40, armyK: 4.6,
+  armyW: 1400, techW: 250, inflK: 100
+};
+var TERRAIN = {
+  plain:    { def: 1.00, atk: 1.00, ar: 'سهول' },
+  mountain: { def: 1.45, atk: 0.80, ar: 'جبال' },
+  jungle:   { def: 1.25, atk: 0.85, ar: 'غابات' },
+  desert:   { def: 1.10, atk: 0.90, ar: 'صحراء' },
+  island:   { def: 1.50, atk: 0.70, ar: 'جزر' }
+};
+var DIFFS = {
+  easy:   { key: 'easy',   name: 'سهل',    d: 'العالم هادي، والأرقام بتحبك', aiGrow: 0.70, aiAggro: 0.50, rev: 1.18, sev: 0.70, start: 1.30 },
+  normal: { key: 'normal', name: 'متوسط',  d: 'اللعبة زي ما هي',              aiGrow: 1.00, aiAggro: 1.00, rev: 1.00, sev: 1.00, start: 1.00 },
+  hard:   { key: 'hard',   name: 'صعب',    d: 'جيرانك بيحسبوا كل شهر',        aiGrow: 1.30, aiAggro: 1.35, rev: 0.94, sev: 1.20, start: 0.85 },
+  insane: { key: 'insane', name: 'مستحيل', d: 'العالم كله ضدك من أول يوم',    aiGrow: 1.55, aiAggro: 1.70, rev: 0.90, sev: 1.40, start: 0.70 }
+};
+var STARTS = [
+  { id: 'BRA', stars: 1, tag: 'قارة لوحدك', note: 'مساحة وموارد، لكن جيرانك بعيدين' },
+  { id: 'SAU', stars: 1, tag: 'نفط', note: 'فلوس سريعة، بس اقتصاد هش' },
+  { id: 'EGY', stars: 2, tag: 'قلب المنطقة', note: 'شعب كبير وجيران كتير' },
+  { id: 'TUR', stars: 2, tag: 'جسر قارات', note: 'موقع خطير بين قوى كبيرة' },
+  { id: 'MAR', stars: 3, tag: 'طرف الخريطة', note: 'بداية صغيرة ومفيش دعم' },
+  { id: 'NGA', stars: 3, tag: 'عملاق نايم', note: 'سكان كتير وبنية ضعيفة' },
+  { id: 'VNM', stars: 4, tag: 'دولة صغيرة', note: 'لازم تبني كل حاجة من الصفر' },
+  { id: 'POL', stars: 4, tag: 'بين فكين', note: 'محصور بين قوتين' }
+];
+var OIL = { SAU:1, IRN:1, IRQ:1, KWT:1, ARE:1, OMN:1, QAT:1, DZA:1, LBY:1, NGA:1, VEN:1, RUS:1, NOR:1, KAZ:1, AZE:1, GAB:1, COG:1, TTO:1, ANG:1, MEX:1, CAN:1, USA:1, BRA:1 };
+var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var CT = {}; var CTLIST = [];
+for (var i = 0; i < MAP.length; i++) { CT[MAP[i].id] = MAP[i]; CTLIST.push(MAP[i]); }
+function flagOf(id) {
+  var c = CT[id]; if (!c || !c.iso2) return '🏳️';
+  return String.fromCodePoint.apply(null, c.iso2.toUpperCase().split('').map(function (ch) { return 0x1F1E6 + ch.charCodeAt(0) - 65; }));
+}
+function rnd(S) { S.rng = (S.rng * 1664525 + 1013904223) >>> 0; return S.rng / 4294967296; }
+function rr(S, a, b) { return a + (b - a) * rnd(S); }
+function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+function fmtB(v) { // billions -> "303.4"
+  if (v >= 1000) return (v / 1000).toFixed(2) + ' ت';
+  if (v >= 100) return v.toFixed(0);
+  if (v >= 10) return v.toFixed(1);
+  return v.toFixed(2);
+}
+function fmtPct(v, d) { var s = '\u200e' + (v >= 0 ? '+' : '') + v.toFixed(d === undefined ? 1 : d) + '%'; return s; }
+function monthLabel(m) { var y = 2026 + Math.floor(m / 12); return MONTHS[m % 12] + ' ' + y; }
+function worldGDP(S) {
+  var g = S.me.gdp;
+  for (var k in S.w) { if (S.w[k].alive) g += S.w[k].gdp; }
+  return g;
+}
+function pow(S, id) { var c = CT[id]; return c.army; }
+
+function newGame(cid, diffKey, seed) {
+  var d = DIFFS[diffKey] || DIFFS.normal;
+  var c = CT[cid];
+  var S = {
+    v: 2, seed: seed || 12345, rng: (seed || 12345) >>> 0, diff: d.key, month: 0,
+    me: {
+      id: cid, gdp: c.gdp, pop: c.pop, army: 0, tech: 0, infra: 0, approval: 52, unrest: 12,
+      inflation: 9, influence: 8, treasury: Math.max(2, c.gdp * 0.012), debt: 0,
+      morale: 60, warWear: 0, alloc: { eco: 22, mil: 18, edu: 20, hea: 20, inf: 20 },
+      hist: { gdp: [], app: [], army: [], inf: [] }, occ: {}, wars: [], startGdp: c.gdp,
+      stat: { wars: 0, won: 0, annexed: 0, trade: 0, allies: 0, maxTerr: 1, bestGdp: c.gdp, monthsAtWar: 0, approvals: [] }
+    },
+    w: {}, offers: [], pending: [], log: [], ms: {}, flags: {}, ended: null,
+    globalMods: { growth: 0, trade: 0, months: 0, name: '' }
+  };
+  var m = S.me;
+  m.army = Math.max(18, Math.sqrt(c.gdp) * TUNE.armyK * 0.55 * d.start);
+  m.tech = clamp(10 + Math.log(Math.max(2, c.gdp)) * 3.4, 12, 62) * (d.start > 1 ? 1.05 : 1);
+  m.infra = clamp(8 + Math.log(Math.max(2, c.gdp)) * 2.6, 10, 55);
+  m.alloc = { eco: 24, mil: 16, edu: 20, hea: 20, inf: 20 };
+  for (var j = 0; j < CTLIST.length; j++) {
+    var o = CTLIST[j]; if (o.id === cid) continue;
+    var size = Math.sqrt(Math.max(1, o.gdp));
+    S.w[o.id] = {
+      gdp: o.gdp, army: size * TUNE.armyK * rr(S, 0.75, 1.1), tech: clamp(8 + Math.log(Math.max(2, o.gdp)) * 3.2 + rr(S, -6, 6), 8, 88),
+      morale: rr(S, 50, 68), rel: rr(S, -8, 18), alive: true, occBy: null, atWar: false,
+      trade: false, ally: false, nap: 0, sanction: 0, aggr: rr(S, 0.25, 1.0), growth: 1, terr: o.terr,
+      startGdp: o.gdp, occupier: null, annexed: false
+    };
+    if (CT[cid].nb.indexOf(o.id) >= 0) S.w[o.id].rel += rr(S, 5, 15);
+  }
+  S.me.influence = 6 + (c.gdp / 90000) * 40;
+  S.log.push({ m: 0, ic: '🏛️', tx: 'استلمت الحكم في ' + c.ar + '. الميزانية أول الشهر، والعالم مش مستنيك.' });
+  return S;
+}
+
+function revenue(S) {
+  var m = S.me, d = DIFFS[S.diff];
+  var eff = (0.75 + 0.5 * m.infra / 100) * (1 - 0.30 * m.unrest / 100);
+  var rev = m.gdp * TUNE.tax * eff * d.rev * (1 + tradeBonus(S));
+  for (var k in m.occ) { var oc = m.occ[k]; rev += oc.gdp * 0.0075 * (1 - oc.unrest / 100); }
+  rev -= m.debt * 0.004;
+  return Math.max(0, rev);
+}
+function tradeBonus(S) {
+  var nT = 0, nA = 0, nS = 0;
+  for (var k in S.w) { var c = S.w[k]; if (!c.alive) continue; if (c.trade) nT++; if (c.ally) nA++; if (c.sanction) nS++; }
+  return Math.min(0.16, nT * 0.006 + nA * 0.012) - Math.min(0.24, nS * 0.05) + S.globalMods.trade;
+}
+function spends(S) {
+  var m = S.me, rev = revenue(S), o = {};
+  for (var k in m.alloc) o[k] = rev * m.alloc[k] / 100;
+  o.total = o.eco + o.mil + o.edu + o.hea + o.inf;
+  o.rev = rev; o.balance = rev - o.total;
+  return o;
+}
+function armyCap(S) { return TUNE.armyK * 1.13 * Math.sqrt(Math.max(5, S.me.gdp)) * (0.85 + 0.30 * S.me.tech / 100); }
+function garrisonDrain(S) {
+  var s = 0; for (var k in S.me.occ) s += S.me.occ[k].gdp * 0.0011;
+  return Math.min(0.45, s);
+}
+function activeWars(S) { return S.me.wars.length; }
+
+function calcEcon(S) {
+  var m = S.me, sp = spends(S), d = DIFFS[S.diff];
+  var deficitRatio = Math.max(0, (sp.total - sp.rev) / Math.max(1, sp.rev));
+  var debtRatio = m.debt / Math.max(1, m.gdp);
+  var warN = activeWars(S);
+  var occUnrest = 0, occN = 0;
+  for (var k in m.occ) { occUnrest += m.occ[k].unrest; occN++; }
+  occUnrest = occN ? occUnrest / occN : 0;
+
+  var drag = 1 / (1 + m.gdp / 1500);
+  var g = TUNE.baseGrowth
+    + drag * (TUNE.ecoW * (sp.eco / Math.max(1, m.gdp)) + TUNE.infW * (sp.inf / Math.max(1, m.gdp)))
+    + 0.020 * (m.tech / 100 - 0.22)
+    + 0.005 * (m.alloc.edu / 100 - 0.2)
+    - 0.004 * (m.unrest / 100)
+    - 0.003 * (m.inflation / 100)
+    - 0.003 * warN
+    - 0.012 * (occUnrest / 100)
+    + S.globalMods.growth;
+  g = clamp(g, -0.06, 0.09);
+
+  var inflTarget = 4 + deficitRatio * TUNE.inflK + debtRatio * 10 + warN * 2 + Math.max(0, m.inflation - 40) * 0.15;
+  var dInfl = (inflTarget - m.inflation) * 0.30;
+
+  var dApp = 0.30 * (52 - m.approval)
+    + (m.alloc.hea / 100 - 0.18) * 7
+    + (g - 0.008) * 60
+    - Math.max(0, m.inflation - 10) * 0.22
+    - m.warWear * 0.45
+    - Math.max(0, m.unrest - 50) * 0.06
+    + (m.treasury > m.gdp * 0.004 ? 0.12 : -0.08);
+
+  var suppression = clamp((m.army / Math.max(1, m.gdp)) * 45, 0, 12);
+  var unrestTarget = Math.max(0, (42 - m.approval) * 1.0
+    + Math.max(0, m.inflation - 15) * 0.5
+    + occUnrest * 0.40 + m.warWear * 6
+    - (m.alloc.hea / 100) * 20 - (m.infra / 100) * 4 - suppression);
+  var dUnrest = (unrestTarget - m.unrest) * 0.22;
+
+  var dTech = (sp.edu / Math.max(1, m.gdp)) * TUNE.techW * (1 - m.tech / 105);
+  var cap = armyCap(S);
+  var dArmy = (sp.mil / Math.max(1, m.gdp)) * TUNE.armyW * (1 - m.army / Math.max(20, cap));
+  if (m.army > cap) dArmy = (cap - m.army) * 0.03;
+  var dMorale = (60 - m.morale) * 0.08;
+
+  var nT = 0, nA = 0, nS = 0;
+  for (var k2 in S.w) { var c = S.w[k2]; if (!c.alive) continue; if (c.trade) nT++; if (c.ally) nA++; if (c.sanction) nS++; }
+  var dInf = 0.20 + (m.gdp / Math.max(1, worldGDP(S))) * 55 + nT * 0.04 + nA * 0.10 - warN * 0.30 - nS * 0.10;
+
+  return { sp: sp, g: g, dInfl: dInfl, dApp: dApp, dUnrest: dUnrest, dTech: dTech, dArmy: dArmy,
+    dMorale: dMorale, dInf: dInf, deficitRatio: deficitRatio, debtRatio: debtRatio, cap: cap };
+}
+
+function applyEcon(S) {
+  var m = S.me, e = calcEcon(S);
+  m.gdp *= (1 + e.g);
+  m.inflation = clamp(m.inflation + e.dInfl, -5, 400);
+  m.approval = clamp(m.approval + e.dApp, 0, 100);
+  m.unrest = clamp(m.unrest + e.dUnrest, 0, 100);
+  m.tech = clamp(m.tech + e.dTech, 0, 100);
+  m.army = Math.max(0, m.army + e.dArmy);
+  m.morale = clamp(m.morale + e.dMorale, 15, 100);
+  m.influence = clamp(m.influence + e.dInf, 0, 100);
+  m.treasury += e.sp.balance;
+  if (m.treasury < 0) { m.debt += -m.treasury; m.treasury = 0; }
+  if (m.debt > 0 && m.treasury > m.gdp * 0.01) {
+    var pay = Math.min(m.debt, m.treasury * 0.35); m.debt -= pay; m.treasury -= pay;
+  }
+  if (m.debt > 0) m.debt *= 1.002;
+  m.warWear = clamp(m.warWear + (activeWars(S) ? 0.8 : -1.6), 0, 10);
+  m.pop *= (1 + 0.0016 * (m.alloc.hea / 20) - m.unrest / 100 * 0.0008);
+  return e;
+}
+
+function pushLog(S, ic, tx, cls) {
+  S.log.push({ m: S.month, ic: ic, tx: tx, cls: cls || '' });
+  if (S.log.length > 140) S.log.splice(0, S.log.length - 140);
+}
+/*ENGINE_END*/
+function atkMod(st) { return st === 'all' ? 1.30 : st === 'lim' ? 1.00 : st === 'def' ? 0.70 : 0.35; }
+function coalition(S, id) {
+  var c = S.w[id]; if (!c) return 0;
+  var b = 0;
+  if (c.ally) b += 0.12;
+  for (var k in S.w) { var o = S.w[k]; if (o.alive && o.coalition && o.nb && CT[o.id].nb.indexOf(id) >= 0) b += 0.10; }
+  return Math.min(0.45, b);
+}
+function tickWars(S) {
+  var m = S.me;
+  for (var i = m.wars.length - 1; i >= 0; i--) {
+    var w = m.wars[i], c = S.w[w.target];
+    if (!c || (!c.alive && !w.rebel)) { m.wars.splice(i, 1); continue; }
+    var terr = TERRAIN[c.terr] || TERRAIN.plain;
+    var myPow = m.army * (1 - garrisonDrain(S)) * (0.55 + 0.45 * m.morale / 100) * (0.70 + 0.50 * m.tech / 100) * atkMod(w.stance);
+    var theirPow = c.army * (0.55 + 0.45 * c.morale / 100) * (0.70 + 0.50 * c.tech / 100) * terr.def * (1 + coalition(S, w.target));
+    var share = myPow / (myPow + theirPow + 0.01);
+    w.score = clamp(w.score + (share - 0.52) * 52 + rr(S, -5, 5), -100, 100);
+    var myLoss = Math.max(0.5, (theirPow / Math.max(1, myPow)) * 2.4 * (w.stance === 'all' ? 1.3 : w.stance === 'def' ? 0.65 : 1));
+    var theirLoss = Math.max(0.5, (myPow / Math.max(1, theirPow)) * 2.2);
+    m.army = Math.max(0, m.army - myLoss);
+    c.army = Math.max(0, c.army - theirLoss);
+    c.morale = clamp(c.morale - 8 * (share - 0.5), 15, 100);
+    m.morale = clamp(m.morale + (share > 0.55 ? 1.4 : -1.6), 15, 100);
+    w.months++;
+    m.stat.monthsAtWar++;
+    if (c.army <= 1.5) w.score = Math.max(w.score, 62);
+    if (w.rebel && w.score >= 55) {
+      c.alive = false; c.occBy = m.id; c.atWar = false;
+      if (m.occ[w.target]) { m.occ[w.target].unrest = 45; m.occ[w.target].rebelling = false; }
+      m.wars.splice(i, 1);
+      m.approval = clamp(m.approval + 5, 0, 100); m.morale = clamp(m.morale + 6, 15, 100);
+      pushLog(S, '🛡️', 'سيطرت على التمرد في ' + CT[w.target].ar + '. السيطرة رجعت، بس الذكرى فاضلة.', 'g');
+      continue;
+    }
+    if (w.rebel && w.score <= -55) {
+      delete m.occ[w.target]; c.alive = true; c.occBy = null; c.atWar = false; c.rel = -70;
+      m.wars.splice(i, 1);
+      m.approval = clamp(m.approval - 9, 0, 100); m.influence = clamp(m.influence - 5, 0, 100);
+      pushLog(S, '🔥', 'خسرت ' + CT[w.target].ar + ' لصالح التمرد. الأرض رجعت لأهلها.', 'r');
+      continue;
+    }
+    pushLog(S, '⚔️', (w.rebel ? 'معارك التمرد في ' : 'معركة ') + CT[w.target].ar + ': ' + (share > 0.55 ? 'تقدم لصالحك' : share > 0.45 ? 'قتال متكافئ' : 'ضغط عليك') +
+      ' (خسائرك ' + myLoss.toFixed(1) + '، خسائرهم ' + theirLoss.toFixed(1) + ')', share > 0.55 ? 'g' : 'r');
+    if (w.score >= 55 && !w.won) { w.won = true; pushLog(S, '🏴', 'الجيش في ' + CT[w.target].ar + ' انهار. تقدر تحتل البلد دلوقتي.', 'g'); }
+    if (w.score <= -58 && !w.lost) {
+      w.lost = true;
+      var lose = Math.min(m.treasury, m.gdp * 0.03) + 0;
+      m.treasury = Math.max(0, m.treasury - lose);
+      m.gdp *= 0.94; m.approval = clamp(m.approval - 10, 0, 100); m.influence = clamp(m.influence - 6, 0, 100);
+      m.wars.splice(i, 1); c.atWar = false;
+      pushLog(S, '💔', 'اضطررت توقف الحرب مع ' + CT[w.target].ar + ' بشروطهم: تعويضات وخسارة أرض ونفوذ.', 'r');
+      if (w.defensive) { m.gdp *= 0.97; }
+      continue;
+    }
+  }
+}
+function tickOcc(S) {
+  var m = S.me;
+  for (var k in m.occ) {
+    var oc = m.occ[k], c = S.w[k];
+    var pressure = 22 + (oc.pop / Math.max(1, m.pop)) * 60 + (m.unrest - 30) * 0.2 + (c ? Math.max(0, 40 - c.rel) * 0.15 : 0);
+    oc.unrest = clamp(oc.unrest + (pressure - m.army * 0.06) * 0.06, 0, 100);
+    oc.months = S.month - oc.since;
+    if (oc.unrest >= 82 && !oc.rebelling) {
+      oc.rebelling = true;
+      var rebelArmy = Math.max(8, Math.sqrt(oc.gdp) * TUNE.armyK * 0.55);
+      S.w[k].army = rebelArmy; S.w[k].alive = true; S.w[k].atWar = true; S.w[k].occBy = null;
+      m.wars.push({ id: 'w' + S.month + k, target: k, score: -5, months: 0, stance: 'def', rebel: true });
+      pushLog(S, '🔥', 'تمرد مسلح في ' + CT[k].ar + '! لازم تسيطر عليه أو هتخسره.', 'r');
+    }
+  }
+}
+function occupy(S, warId) {
+  var m = S.me, idx = -1;
+  for (var i = 0; i < m.wars.length; i++) if (m.wars[i].id === warId) idx = i;
+  if (idx < 0) return { ok: false, msg: 'الحرب مش موجودة' };
+  var w = m.wars[idx]; if (w.score < 55) return { ok: false, msg: 'الجيش لسه ما انهارش' };
+  var c = S.w[w.target];
+  c.alive = false; c.occBy = m.id; c.atWar = false; c.coalition = false;
+  m.occ[w.target] = { gdp: c.gdp, pop: CT[w.target].pop, since: S.month, unrest: 18, terr: c.terr };
+  m.wars.splice(idx, 1);
+  m.stat.won++;
+  m.approval = clamp(m.approval + 7, 0, 100);
+  m.influence = clamp(m.influence - 3, 0, 100);
+  m.unrest = clamp(m.unrest + 3, 0, 100);
+  for (var k in S.w) if (S.w[k].alive) S.w[k].rel = clamp(S.w[k].rel - 7, -100, 100);
+  pushLog(S, '🏴', 'احتليت ' + CT[w.target].ar + '. بتستخرج من اقتصادها، بس لازم تحافظ على الأمن فيها.', 'g');
+  return { ok: true, msg: 'تم الاحتلال' };
+}
+function annex(S, id) {
+  var m = S.me, oc = m.occ[id];
+  if (!oc) return { ok: false, msg: 'مش محتلة' };
+  if (oc.months < 6) return { ok: false, msg: 'لازم 6 شهور استقرار الأول' };
+  if (oc.unrest > 40) return { ok: false, msg: 'الاضطراب عالي جدًا للضم' };
+  m.gdp += oc.gdp * 0.30; m.pop += CT[id].pop * 0.45;
+  delete m.occ[id];
+  S.w[id].annexed = true; S.w[id].alive = false;
+  m.stat.annexed++;
+  m.unrest = clamp(m.unrest + 7, 0, 100);
+  m.influence = clamp(m.influence - 4, 0, 100);
+  m.approval = clamp(m.approval + 4, 0, 100);
+  for (var k in S.w) if (S.w[k].alive) S.w[k].rel = clamp(S.w[k].rel - 9, -100, 100);
+  pushLog(S, '📜', 'ضميت ' + CT[id].ar + ' رسميًا. حدودك اتوسعت والعالم اتضايق.', 'g');
+  return { ok: true, msg: 'تم الضم' };
+}
+function dipAction(S, id, act) {
+  var m = S.me, c = S.w[id];
+  if (!c) return { ok: false, msg: 'دولة غير موجودة' };
+  if (!c.alive && !(act === 'annex')) return { ok: false, msg: 'الدولة مش قائمة' };
+  var nb = CT[m.id].nb.indexOf(id) >= 0;
+  if (act === 'trade') {
+    if (c.atWar) return { ok: false, msg: 'في حرب' };
+    if (c.trade) return { ok: false, msg: 'المعاهدة موجودة' };
+    if (c.rel < 15) return { ok: false, msg: 'العلاقة أقل من 15' };
+    c.trade = true; c.rel = clamp(c.rel + 8, -100, 100); m.influence = clamp(m.influence + 2, 0, 100); m.stat.trade++;
+    pushLog(S, '🤝', 'معاهدة تجارة مع ' + CT[id].ar + ' (+دخل شهري، +نفوذ)', 'g');
+    return { ok: true, msg: 'تم' };
+  }
+  if (act === 'ally') {
+    if (c.atWar) return { ok: false, msg: 'في حرب' };
+    if (c.ally) return { ok: false, msg: 'تحالف موجود' };
+    if (c.rel < 55) return { ok: false, msg: 'العلاقة أقل من 55' };
+    if (m.influence < 12) return { ok: false, msg: 'محتاج 12 نفوذ' };
+    c.ally = true; c.rel = clamp(c.rel + 10, -100, 100); m.influence = clamp(m.influence - 12, 0, 100); m.stat.allies++;
+    pushLog(S, '🛡️', 'تحالف مع ' + CT[id].ar + '. لو حد هاجمك هيدافعوا معاك.', 'g');
+    return { ok: true, msg: 'تم' };
+  }
+  if (act === 'nap') {
+    if (c.atWar) return { ok: false, msg: 'في حرب' };
+    if (c.nap > S.month) return { ok: false, msg: 'الاتفاق ساري' };
+    if (m.influence < 4) return { ok: false, msg: 'محتاج 4 نفوذ' };
+    c.nap = S.month + 24; c.rel = clamp(c.rel + 6, -100, 100); m.influence = clamp(m.influence - 4, 0, 100);
+    pushLog(S, '📄', 'اتفاق عدم اعتداء مع ' + CT[id].ar + ' لمدة سنتين.', 'g');
+    return { ok: true, msg: 'تم' };
+  }
+  if (act === 'aid') {
+    var cost = Math.max(0.3, m.gdp * 0.004);
+    if (m.treasury < cost) return { ok: false, msg: 'الخزينة ما تكفيش (' + fmtB(cost) + ')' };
+    m.treasury -= cost; c.rel = clamp(c.rel + 16, -100, 100); m.influence = clamp(m.influence + 1, 0, 100);
+    pushLog(S, '💵', 'مساعدة اقتصادية لـ' + CT[id].ar + ' ب' + fmtB(cost) + ' مليار.', '');
+    return { ok: true, msg: 'تم' };
+  }
+  if (act === 'sanction') {
+    if (c.sanction) return { ok: false, msg: 'عقوبات مفروضة' };
+    if (m.influence < 6) return { ok: false, msg: 'محتاج 6 نفوذ' };
+    if (c.rel > 60) return { ok: false, msg: 'العلاقة عالية، مش منطقي' };
+    c.sanction = 12; c.rel = clamp(c.rel - 25, -100, 100); m.influence = clamp(m.influence - 6, 0, 100);
+    pushLog(S, '🚫', 'فرضت عقوبات على ' + CT[id].ar + '. اقتصادهم هيتعب، وعلاقتكم اتعكرت.', '');
+    return { ok: true, msg: 'تم' };
+  }
+  if (act === 'war') {
+    if (c.atWar) return { ok: false, msg: 'في حرب بالفعل' };
+    if (c.ally) return { ok: false, msg: 'حليفك، لازم تفسخ التحالف الأول' };
+    var cost = 4 + Math.sqrt(c.gdp) * 0.35;
+    if (m.influence < cost) return { ok: false, msg: 'محتاج ' + cost.toFixed(0) + ' نفوذ عشان تبرر الحرب' };
+    if (c.nap > S.month) return { ok: false, msg: 'في اتفاق عدم اعتداء لحد ' + monthLabel(c.nap) };
+    if (c.rel > 55) return { ok: false, msg: 'العلاقة كويسة، الشعب مش هيقبل' };
+    m.influence = clamp(m.influence - cost, 0, 100);
+    c.atWar = true; c.rel = -80;
+    m.wars.push({ id: 'w' + S.month + id, target: id, score: 0, months: 0, stance: 'lim' });
+    m.stat.wars++;
+    m.warWear = clamp(m.warWear + 2, 0, 12);
+    for (var k in S.w) if (S.w[k].alive && CT[id].nb.indexOf(k) >= 0) S.w[k].rel = clamp(S.w[k].rel - 12, -100, 100);
+    pushLog(S, '⚔️', 'أعلنت الحرب على ' + CT[id].ar + '. جيرانهم اتضايقوا.', 'r');
+    return { ok: true, msg: 'الحرب بدأت' };
+  }
+  if (act === 'break') {
+    if (!c.ally) return { ok: false, msg: 'مفيش تحالف' };
+    c.ally = false; c.rel = clamp(c.rel - 30, -100, 100); m.influence = clamp(m.influence - 5, 0, 100);
+    pushLog(S, '💔', 'فسخت التحالف مع ' + CT[id].ar + '.', 'r');
+    return { ok: true, msg: 'تم' };
+  }
+  if (act === 'peace') {
+    var w = null;
+    for (var i = 0; i < m.wars.length; i++) if (m.wars[i].target === id) w = m.wars[i];
+    if (!w) return { ok: false, msg: 'مفيش حرب' };
+    if (w.score < 25) return { ok: false, msg: 'لازم تكون متقدم عشان يقبلوا' };
+    m.wars.splice(m.wars.indexOf(w), 1); c.atWar = false; c.rel = clamp(c.rel + 25, -100, 100);
+    m.treasury += Math.max(0, c.gdp * 0.01);
+    m.approval = clamp(m.approval + 4, 0, 100);
+    pushLog(S, '🕊️', 'هدنة مع ' + CT[id].ar + ' وتعويضات بسيطة.', 'g');
+    return { ok: true, msg: 'تم' };
+  }
+  if (act === 'annex') return annex(S, id);
+  return { ok: false, msg: 'إجراء غير معروف' };
+}
+function setStance(S, warId, st) {
+  for (var i = 0; i < S.me.wars.length; i++) if (S.me.wars[i].id === warId) {
+    if (st === 'retreat') {
+      var w = S.me.wars[i], c = S.w[w.target];
+      S.me.wars.splice(i, 1); c.atWar = false; c.rel = clamp(c.rel + 10, -100, 100);
+      S.me.approval = clamp(S.me.approval - 8, 0, 100); S.me.morale = clamp(S.me.morale - 10, 15, 100);
+      S.me.influence = clamp(S.me.influence - 4, 0, 100);
+      pushLog(S, '🏳️', 'انسحبت من حرب ' + CT[w.target].ar + '. الشعب مش مبسوط.', 'r');
+      return { ok: true, msg: 'انسحاب' };
+    }
+    S.me.wars[i].stance = st; return { ok: true, msg: 'تم' };
+  }
+  return { ok: false, msg: 'مفيش حرب' };
+}
+/*ENGINE_END*/
+function aiTick(S) {
+  var m = S.me, d = DIFFS[S.diff], total = worldGDP(S), myShare = m.gdp / total;
+  var ids = Object.keys(S.w);
+  for (var i = 0; i < ids.length; i++) {
+    var id = ids[i], c = S.w[id];
+    if (c.sanction > 0) c.sanction--;
+    if (!c.alive) continue;
+    var rate = (0.0016 + 0.0045 / (1 + Math.sqrt(c.gdp) / 22)) * d.aiGrow;
+    if (c.sanction > 0) rate -= 0.004;
+    if (c.atWar) rate -= 0.004;
+    c.gdp *= (1 + rate);
+    c.tech = Math.min(94, c.tech + 0.05 * d.aiGrow);
+    var cap = TUNE.armyK * Math.sqrt(c.gdp) * (0.85 + 0.30 * c.tech / 100);
+    c.army += (cap - c.army) * 0.05;
+    var threat = (m.gdp / (c.gdp * 2.5 + 1));
+    var base = c.ally ? 68 : (c.trade ? 38 : 6);
+    base -= clamp((threat - 1) * 16, 0, 42);
+    base -= c.sanction > 0 ? 20 : 0;
+    base += (c.nap > S.month) ? 8 : 0;
+    if (CT[m.id].nb.indexOf(id) >= 0 && myShare > 0.06) base -= 10;
+    c.rel = clamp(c.rel + (base - c.rel) * 0.05 + rr(S, -2.5, 2.5), -100, 100);
+    if (myShare > 0.05 && CT[m.id].nb.indexOf(id) >= 0 && c.rel < 20) c.coalition = true;
+    if (c.rel > 25) c.coalition = false;
+  }
+  // AI offers
+  if (rnd(S) < 0.55) {
+    var cands = ids.filter(function (k) { return S.w[k].alive && !S.w[k].atWar && S.w[k].rel > 18 && !S.w[k].trade; });
+    if (cands.length && rnd(S) < 0.30) {
+      var k1 = cands[Math.floor(rnd(S) * cands.length)];
+      S.offers.push({ kind: 'trade', from: k1, text: 'يقترح ' + CT[k1].ar + ' معاهدة تجارة: بضائعهم في سوقك وسوقهم مفتوح لك.' });
+    } else {
+      var c2 = ids.filter(function (k) { return S.w[k].alive && !S.w[k].atWar && S.w[k].rel > 62 && !S.w[k].ally; });
+      if (c2.length && rnd(S) < 0.22) {
+        var k2 = c2[Math.floor(rnd(S) * c2.length)];
+        S.offers.push({ kind: 'ally', from: k2, text: CT[k2].ar + ' عايزين تحالف دفاعي معاك. هيدافعوا معاك لو حد هاجمك.' });
+      }
+    }
+  }
+  // AI vs AI land grabs
+  if (rnd(S) < 0.05) {
+    var pairs = [];
+    for (var a = 0; a < ids.length; a++) {
+      var A = S.w[ids[a]]; if (!A.alive) continue;
+      var nbz = CT[ids[a]].nb;
+      for (var b = 0; b < nbz.length; b++) {
+        var B = S.w[nbz[b]]; if (!B || !B.alive) continue;
+        if (A.gdp > B.gdp * 3.2 && A.army > B.army * 2.5) pairs.push([ids[a], nbz[b]]);
+      }
+    }
+    if (pairs.length) {
+      var pr = pairs[Math.floor(rnd(S) * pairs.length)];
+      var big = S.w[pr[0]], small = S.w[pr[1]];
+      big.gdp += small.gdp * 0.45; big.army += small.army * 0.3;
+      small.alive = false; small.annexed = true;
+      if (S.me.occ[pr[1]]) delete S.me.occ[pr[1]];
+      pushLog(S, '🌍', CT[pr[0]].ar + ' ضمت ' + CT[pr[1]].ar + ' بعد حرب قصيرة. الخريطة بتتغير لوحدها.', '');
+      if (S.w[pr[0]].rel !== undefined) S.w[pr[0]].rel = clamp(S.w[pr[0]].rel - 5, -100, 100);
+    }
+  }
+  // war declarations on the player
+  var aggro = d.aiAggro;
+  for (var q = 0; q < ids.length; q++) {
+    var e = S.w[ids[q]];
+    if (!e.alive || e.atWar || e.nap > S.month || e.ally) continue;
+    if (e.rel > -25) continue;
+    if (e.army < m.army * 0.85) continue;
+    var isNb = CT[m.id].nb.indexOf(ids[q]) >= 0;
+    var p = (isNb ? 0.020 : 0.006) * aggro * (1 + Math.max(0, myShare * 3));
+    if (rnd(S) < p) {
+      e.atWar = true; e.rel = -85;
+      m.wars.push({ id: 'd' + S.month + ids[q], target: ids[q], score: -8, months: 0, stance: 'def', defensive: true });
+      m.warWear = clamp(m.warWear + 2, 0, 12);
+      pushLog(S, '🚨', CT[ids[q]].ar + ' أعلنت الحرب عليك! لازم تدافع.', 'r');
+      break;
+    }
+  }
+  // neighbours demand tribute
+  if (rnd(S) < 0.035) {
+    var strong = ids.filter(function (k) { return S.w[k].alive && !S.w[k].atWar && S.w[k].rel < 10 && S.w[k].army > m.army * 1.1 && CT[m.id].nb.indexOf(k) >= 0; });
+    if (strong.length) {
+      var sid = strong[Math.floor(rnd(S) * strong.length)];
+      S.pending.push({ id: 'ultimatum', arg: sid, text: CT[sid].ar + ' بتبعت إنذار: ادفع جزية سنوية أو العلاقات هتنهار والحرب بقت قريبة.' });
+    }
+  }
+}
+var EVENTS = [
+  { id: 'recession', ic: '📉', w: 7, when: function (S) { return true; }, auto: function (S) {
+      S.globalMods = { growth: -0.004 * DIFFS[S.diff].sev, trade: -0.02, months: 6, name: 'ركود عالمي' };
+      S.me.gdp *= 1 - 0.012 * DIFFS[S.diff].sev;
+      pushLog(S, '📉', 'ركود عالمي: الطلب على الصادرات قل، والنمو هيبطأ 6 شهور.', 'r');
+    } },
+  { id: 'oil', ic: '🛢️', w: 6, when: function (S) { return true; }, auto: function (S) {
+      var ex = !!OIL[S.me.id];
+      if (ex) { S.me.gdp *= 1.045; pushLog(S, '🛢️', 'صدمة نفطية: أسعار النفط طارت، وانت مصدّر. مكاسب سريعة.', 'g'); }
+      else { S.me.gdp *= 0.978; S.me.inflation += 4; pushLog(S, '🛢️', 'صدمة نفطية: فاتورة الطاقة زادت والتضخم اتحرك.', 'r'); }
+    } },
+  { id: 'pandemic', ic: '🦠', w: 5, when: function (S) { return true; }, auto: function (S) {
+      var sev = DIFFS[S.diff].sev * (1 - Math.min(0.55, S.me.alloc.hea / 90));
+      S.me.gdp *= 1 - 0.035 * sev; S.me.pop *= 1 - 0.004 * sev;
+      S.me.approval = clamp(S.me.approval - 6 * sev, 0, 100); S.me.unrest = clamp(S.me.unrest + 5 * sev, 0, 100);
+      pushLog(S, '🦠', 'وباء: الاقتصاد اتخنق والصحة اتحملت ضغط. صرفك على الصحة خفف الضربة.', 'r');
+    } },
+  { id: 'protest', ic: '📢', w: 7, when: function (S) { return S.me.approval < 48 || S.me.unrest > 45; },
+    title: 'مظاهرات في العاصمة', text: function (S) { return 'الشارع مش راضي. آلاف نزلوا بيطالبوا بتحسين المعيشة، والكاميرات شغالة. لازم تقرر بسرعة.'; },
+    choices: [
+      { label: 'حوار ومكاسب سريعة', ef: function (S) { var c = Math.min(S.me.treasury, S.me.gdp * 0.008); S.me.treasury -= c; S.me.approval = clamp(S.me.approval + 7, 0, 100); S.me.unrest = clamp(S.me.unrest - 12, 0, 100); return 'دفعت ' + fmtB(c) + ' مليار مكاسب وهدّيت الشارع.'; } },
+      { label: 'قمع أمني', ef: function (S) { S.me.unrest = clamp(S.me.unrest + 8, 0, 100); S.me.approval = clamp(S.me.approval - 9, 0, 100); S.me.influence = clamp(S.me.influence - 3, 0, 100); return 'الشارع سكت، بس الغضب اتخزن.'; } },
+      { label: 'اسيبها تعدي', ef: function (S) { S.me.unrest = clamp(S.me.unrest + 3, 0, 100); S.me.approval = clamp(S.me.approval - 3, 0, 100); return 'المظاهرات فضلت أسبوع وبعدها خفت.'; } }
+    ] },
+  { id: 'coup', ic: '🎖️', w: 6, when: function (S) { return S.me.approval < 32 && S.me.army > 40; },
+    title: 'تحرك عسكري', text: function (S) { return 'قادة الوحدات الكبيرة بيعقدوا اجتماعات من غيرك. حد فيهم بيجهز بيان. الجيش أقوى من إنك تتجاهله.'; },
+    choices: [
+      { label: 'زوّد ميزانية الجيش وارفع رواتبهم', ef: function (S) { S.me.alloc.mil = Math.min(40, S.me.alloc.mil + 6); S.me.alloc.hea = Math.max(5, S.me.alloc.hea - 6); S.me.approval = clamp(S.me.approval + 4, 0, 100); return 'الجيش اتهدّى، بس الصحة دفعت الفاتورة.'; } },
+      { label: 'اقيل القيادات واعمل قيادة جديدة', ef: function (S) { S.me.army *= 0.82; S.me.approval = clamp(S.me.approval + 6, 0, 100); S.me.unrest = clamp(S.me.unrest + 4, 0, 100); return 'القيادة اتغيرت. الجيش أضعف شوية بس بقى تحت السيطرة.'; } },
+      { label: 'استنى وشوف', ef: function (S) { if (rnd(S) < 0.5) { S.me.unrest = clamp(S.me.unrest + 18, 0, 100); S.me.approval = clamp(S.me.approval - 12, 0, 100); return 'الانقلاب فشل، بس البلد اتهز.'; } return 'الفرصة عدت من غير ما يحصل حاجة.'; } }
+    ] },
+  { id: 'civilwar', ic: '🔥', w: 6, when: function (S) { return CT[S.me.id].nb.some(function (k) { return S.w[k] && S.w[k].alive && S.w[k].gdp < S.me.gdp * 0.8; }); },
+    title: 'حرب أهلية على حدودك', text: function (S) { var n = CT[S.me.id].nb.filter(function (k) { return S.w[k] && S.w[k].alive; }); var k = n[Math.floor(rnd(S) * n.length)]; S._cw = k; return 'في ' + CT[k].ar + ' القتال بين الفصائل وصل للحدود. الحكومة فقدت السيطرة على محافظات كاملة.'; },
+    choices: [
+      { label: 'تدخل عسكري واحتلال المناطق', ef: function (S) { var k = S._cw; if (!k || !S.w[k]) return 'مفيش فرصة.'; S.w[k].alive = false; S.w[k].occBy = S.me.id; S.me.occ[k] = { gdp: S.w[k].gdp * 0.7, pop: CT[k].pop, since: S.month, unrest: 45, terr: CT[k].terr }; S.me.influence = clamp(S.me.influence - 8, 0, 100); S.me.unrest = clamp(S.me.unrest + 5, 0, 100); return 'دخلت ' + CT[k].ar + ' عسكريًا. الأرض بقت تحتك، والاضطراب فيها عالي.'; } },
+      { label: 'استقبل لاجئين ومساعدات', ef: function (S) { S.me.approval = clamp(S.me.approval + 5, 0, 100); S.me.unrest = clamp(S.me.unrest + 6, 0, 100); S.me.influence = clamp(S.me.influence + 5, 0, 100); S.me.treasury = Math.max(0, S.me.treasury - S.me.gdp * 0.004); return 'فتحت الحدود. صورة كويسة بره، وضغط جوه.'; } },
+      { label: 'اقفل الحدود', ef: function (S) { S.me.unrest = clamp(S.me.unrest + 2, 0, 100); return 'الحدود اتقفلت، والملف اتحول لمشكلة جيرانك.'; } }
+    ] },
+  { id: 'fdi', ic: '🏗️', w: 6, when: function (S) { return S.me.influence > 12; },
+    title: 'عرض استثمار أجنبي', text: function (S) { return 'شركة عالمية عايزة تبني مصانع ومناطق لوجستية. العرض فيه فلوس سريعة، بس بيجي بشروط.'; },
+    choices: [
+      { label: 'اقبل العرض كامل', ef: function (S) { S.me.gdp *= 1.035; S.me.treasury += S.me.gdp * 0.006; S.me.influence = clamp(S.me.influence - 3, 0, 100); S.me.unrest = clamp(S.me.unrest + 3, 0, 100); return 'الاستثمار دخل. أرقام أحسن، وسيطرة أقل على الاقتصاد.'; } },
+      { label: 'شروطك: توطين تقنية', ef: function (S) { S.me.tech = clamp(S.me.tech + 2.5, 0, 100); S.me.gdp *= 1.012; return 'وافقوا ينقلوا جزء من التقنية. مكسب أبطأ وأنضف.'; } },
+      { label: 'ارفض', ef: function (S) { S.me.approval = clamp(S.me.approval + 2, 0, 100); return 'رفضت. الشارع شايفك بتحمي البلد.'; } }
+    ] },
+  { id: 'debt', ic: '🏦', w: 5, when: function (S) { return S.me.debt > S.me.gdp * 0.35; },
+    title: 'أزمة ديون', text: function (S) { return 'الدائنين بيطالبوا بجدول سداد جديد. الفوايد بقت بتاكل من الميزانية كل شهر.'; },
+    choices: [
+      { label: 'اعادة هيكلة الديون', ef: function (S) { S.me.debt *= 0.75; S.me.influence = clamp(S.me.influence - 4, 0, 100); S.me.approval = clamp(S.me.approval - 3, 0, 100); return 'اتفقت على تخفيض 25% من الدين، بس سمعتك اتأثرت.'; } },
+      { label: 'اطبع فلوس', ef: function (S) { S.me.debt *= 0.5; S.me.inflation += 22; return 'الدين قل، والتضخم ولع.'; } },
+      { label: 'تقشف', ef: function (S) { S.me.alloc.hea = Math.max(5, S.me.alloc.hea - 5); S.me.alloc.edu = Math.max(5, S.me.alloc.edu - 5); S.me.approval = clamp(S.me.approval - 8, 0, 100); S.me.debt *= 0.85; return 'قصيت من الخدمات. الحساب اتحسن والشعب زعل.'; } }
+    ] },
+  { id: 'ultimatum', ic: '⚠️', w: 0, title: 'إنذار دبلوماسي', text: function (S, arg) { return CT[arg].ar + ' بتحسب إنك بقيت خطر: يا تدفع جزية، يا العلاقات تتحول لمواجهة مفتوحة.'; },
+    choices: [
+      { label: 'ادفع الجزية', ef: function (S, arg) { var c = S.me.gdp * 0.006; S.me.treasury = Math.max(0, S.me.treasury - c); S.w[arg].rel = clamp(S.w[arg].rel + 30, -100, 100); S.me.approval = clamp(S.me.approval - 4, 0, 100); return 'دفعت ' + fmtB(c) + ' مليار. العلاقة اتحسنت والشعب اتضايق.'; } },
+      { label: 'ارفض وهدد', ef: function (S, arg) { S.w[arg].rel = clamp(S.w[arg].rel - 25, -100, 100); S.me.influence = clamp(S.me.influence + 3, 0, 100); S.me.approval = clamp(S.me.approval + 3, 0, 100); return 'رفضت الإنذار. موقف أقوى، وعلاقة أسوأ.'; } }
+    ] },
+  { id: 'tech', ic: '💡', w: 5, when: function (S) { return S.me.alloc.edu > 10; },
+    title: 'اختراق تقني', text: function (S) { return 'فريق بحثي محلي وصل لنتيجة كبيرة في الطاقة والتشغيل الآلي. العرض إنك تحتفظ بيها أو تبيعها.'; },
+    choices: [
+      { label: 'احتفظ بيها وطبّقها', ef: function (S) { S.me.tech = clamp(S.me.tech + 4.5, 0, 100); return 'التقنية دخلت الصناعة. المستوى التقني قفز.'; } },
+      { label: 'بيعها لشركة أجنبية', ef: function (S) { S.me.treasury += S.me.gdp * 0.012; S.me.influence = clamp(S.me.influence + 2, 0, 100); return 'البيع جاب كاش سريع.'; } }
+    ] },
+  { id: 'disaster', ic: '🌊', w: 5, when: function (S) { return true; }, auto: function (S) {
+      S.me.gdp *= 0.985; S.me.unrest = clamp(S.me.unrest + 6, 0, 100);
+      pushLog(S, '🌊', 'كارثة طبيعية ضربت البنية التحتية. خسائر وإعادة بناء.', 'r');
+    } },
+  { id: 'boom', ic: '📈', w: 5, when: function (S) { return S.me.approval > 58 && S.me.inflation < 15; }, auto: function (S) {
+      S.me.gdp *= 1.022; S.me.approval = clamp(S.me.approval + 3, 0, 100);
+      pushLog(S, '📈', 'موجة استثمار وثقة: الأسواق اتحركت والأرقام طلعت.', 'g');
+    } },
+  { id: 'refugee', ic: '🚶', w: 4, when: function (S) { return S.me.unrest > 55; }, auto: function (S) {
+      S.me.pop *= 0.997; S.me.approval = clamp(S.me.approval - 2, 0, 100);
+      pushLog(S, '🚶', 'هجرة داخلية وخارجية بسبب الاضطراب. ناس بتسيب البلد.', 'r');
+    } },
+  { id: 'summit', ic: '🌐', w: 4, when: function (S) { return S.me.influence > 25; }, auto: function (S) {
+      S.me.influence = clamp(S.me.influence + 4, 0, 100);
+      pushLog(S, '🌐', 'قمة إقليمية: كلمتك بقت مسموعة، ونفوذك زاد.', 'g');
+    } },
+  { id: 'arms', ic: '🔫', w: 4, when: function (S) { return S.me.tech > 35; },
+    title: 'طلب تصدير سلاح', text: function (S) { return 'دولة بعيدة عايزة تشتري منك أنظمة ومعدات. الفلوس حقيقية، والسمعة في المنظمات الدولية مش مجانية.'; },
+    choices: [
+      { label: 'وافق على التصدير', ef: function (S) { S.me.treasury += S.me.gdp * 0.015; S.me.influence = clamp(S.me.influence - 4, 0, 100); return 'الصفقة تمت. كاش في الخزينة.'; } },
+      { label: 'ارفض', ef: function (S) { S.me.influence = clamp(S.me.influence + 3, 0, 100); return 'الرفض كسبلك احترام دولي.'; } }
+    ] },
+  { id: 'election', ic: '🗳️', w: 4, when: function (S) { return S.me.approval > 62 && S.month > 24; },
+    title: 'ضغط للانتخابات', text: function (S) { return 'شعبك مبسوط، والمعارضة بتطالب بانتخابات مبكرة. القرار هيعيد ترتيب الشرعية.'; },
+    choices: [
+      { label: 'انتخابات مبكرة', ef: function (S) { if (S.me.approval > 55) { S.me.approval = clamp(S.me.approval + 8, 0, 100); S.me.influence = clamp(S.me.influence + 4, 0, 100); return 'كسبت الانتخابات بفارق مريح. شرعيتك اتقوت.'; } S.me.approval = clamp(S.me.approval - 6, 0, 100); return 'النتيجة كانت متقاربة جدًا. اتهزيت.'; } },
+      { label: 'مدد الولاية', ef: function (S) { S.me.unrest = clamp(S.me.unrest + 10, 0, 100); S.me.approval = clamp(S.me.approval - 5, 0, 100); return 'مددت الولاية. مؤيدينك فرحوا، والباقي زعل.'; } }
+    ] },
+  { id: 'trade_route', ic: '🚢', w: 4, when: function (S) { return true; }, auto: function (S) {
+      S.me.treasury += S.me.gdp * 0.005; S.me.gdp *= 1.006;
+      pushLog(S, '🚢', 'مسار تجاري جديد فتح. دخل إضافي بسيط.', 'g');
+    } }
+];
+function rollEvents(S) {
+  S.evCool = S.evCool || {};
+  if (rnd(S) > 0.52) return;
+  var pool = [], tot = 0;
+  for (var i = 0; i < EVENTS.length; i++) {
+    var e = EVENTS[i];
+    if (!e.w || !e.when(S)) continue;
+    if ((S.evCool[e.id] || 0) > S.month) continue;
+    pool.push(e); tot += e.w;
+  }
+  if (!pool.length) return;
+  var r = rnd(S) * tot, pick = pool[0];
+  for (var j = 0; j < pool.length; j++) { r -= pool[j].w; if (r <= 0) { pick = pool[j]; break; } }
+  S.evCool[pick.id] = S.month + (pick.id === 'recession' || pick.id === 'oil' || pick.id === 'pandemic' ? 24 : 12);
+  if (pick.auto) { pick.auto(S); return; }
+  S.pending.push({ id: pick.id, text: typeof pick.text === 'function' ? pick.text(S) : pick.text });
+}
+function resolveEvent(S, idx) {
+  var p = S.pending[0]; if (!p) return { ok: false, msg: 'مفيش حدث' };
+  var ev = null;
+  for (var i = 0; i < EVENTS.length; i++) if (EVENTS[i].id === p.id) ev = EVENTS[i];
+  if (!ev) { S.pending.shift(); return { ok: false, msg: 'حدث غير معروف' }; }
+  var ch = ev.choices[idx] || ev.choices[0];
+  var msg = ch.ef(S, p.arg);
+  pushLog(S, ev.ic || '📌', (ev.title || '') + ': ' + msg, '');
+  S.pending.shift();
+  return { ok: true, msg: msg };
+}
+function acceptOffer(S, i) {
+  var o = S.offers[i]; if (!o) return { ok: false };
+  var c = S.w[o.from];
+  if (o.kind === 'trade') { c.trade = true; c.rel = clamp(c.rel + 10, -100, 100); S.me.influence = clamp(S.me.influence + 2, 0, 100); S.me.stat.trade++; pushLog(S, '🤝', 'معاهدة تجارة مع ' + CT[o.from].ar + '.', 'g'); }
+  if (o.kind === 'ally') { c.ally = true; c.rel = clamp(c.rel + 8, -100, 100); S.me.influence = clamp(S.me.influence + 3, 0, 100); S.me.stat.allies++; pushLog(S, '🛡️', 'تحالف جديد مع ' + CT[o.from].ar + '.', 'g'); }
+  S.offers.splice(i, 1);
+  return { ok: true };
+}
+function rejectOffer(S, i) {
+  var o = S.offers[i]; if (!o) return { ok: false };
+  S.w[o.from].rel = clamp(S.w[o.from].rel - 6, -100, 100);
+  S.offers.splice(i, 1);
+  return { ok: true };
+}
+/*ENGINE_END*/
+var MILESTONES = [
+  { id: 'trade1', name: 'أول صفقة', desc: 'وقّع أول معاهدة تجارة', when: function (S) { return S.me.stat.trade >= 1; }, reward: function (S) { S.me.influence = clamp(S.me.influence + 4, 0, 100); } },
+  { id: 'ally1', name: 'أول حليف', desc: 'تحالف دفاعي مع دولة', when: function (S) { return S.me.stat.allies >= 1; }, reward: function (S) { S.me.influence = clamp(S.me.influence + 5, 0, 100); } },
+  { id: 'army150', name: 'جيش محترم', desc: 'قوة الجيش توصل 150', when: function (S) { return S.me.army >= 150; }, reward: function (S) { S.me.morale = clamp(S.me.morale + 8, 15, 100); } },
+  { id: 'gdp2', name: 'ضعف الاقتصاد', desc: 'الاقتصاد يوصل ضعف بدايته', when: function (S) { return S.me.gdp >= S.me.startGdp * 2; }, reward: function (S) { S.me.influence = clamp(S.me.influence + 6, 0, 100); } },
+  { id: 'tech50', name: 'دولة تقنية', desc: 'المستوى التقني 50', when: function (S) { return S.me.tech >= 50; }, reward: function (S) { S.me.gdp *= 1.01; } },
+  { id: 'inf40', name: 'صوت مسموع', desc: 'النفوذ يوصل 40', when: function (S) { return S.me.influence >= 40; }, reward: function (S) { S.me.approval = clamp(S.me.approval + 4, 0, 100); } },
+  { id: 'occ1', name: 'أول احتلال', desc: 'احتلال دولة بعد حرب', when: function (S) { return S.me.stat.won >= 1; }, reward: function (S) { S.me.influence = clamp(S.me.influence + 3, 0, 100); } },
+  { id: 'occ3', name: 'قوة إقليمية', desc: '3 دول تحت سيطرتك', when: function (S) { return S.me.stat.won + S.me.stat.annexed >= 3; }, reward: function (S) { S.me.army *= 1.05; } },
+  { id: 'share5', name: '5% من العالم', desc: 'نصيبك من الاقتصاد العالمي 5%', when: function (S) { return S.me.gdp / worldGDP(S) >= 0.05; }, reward: function (S) { S.me.influence = clamp(S.me.influence + 8, 0, 100); } },
+  { id: 'share12', name: 'قوة عظمى', desc: 'نصيبك من الاقتصاد العالمي 12%', when: function (S) { return S.me.gdp / worldGDP(S) >= 0.12; }, reward: function (S) { S.me.influence = clamp(S.me.influence + 12, 0, 100); } },
+  { id: 'app70', name: 'شعب راضي', desc: 'الرضا يوصل 70', when: function (S) { return S.me.approval >= 70; }, reward: function (S) { S.me.treasury += S.me.gdp * 0.005; } },
+  { id: 'clean', name: 'حساب نضيف', desc: 'صفر دين وتضخم أقل من 6%', when: function (S) { return S.me.debt < 0.5 && S.me.inflation < 6 && S.month > 12; }, reward: function (S) { S.me.influence = clamp(S.me.influence + 5, 0, 100); } },
+  { id: 'annex1', name: 'حدود جديدة', desc: 'ضم دولة بالكامل', when: function (S) { return S.me.stat.annexed >= 1; }, reward: function (S) { S.me.approval = clamp(S.me.approval + 3, 0, 100); } },
+  { id: 'army500', name: 'جيش ضخم', desc: 'قوة الجيش 500', when: function (S) { return S.me.army >= 500; }, reward: function (S) { S.me.influence = clamp(S.me.influence + 6, 0, 100); } },
+  { id: 'allies5', name: 'شبكة تحالفات', desc: '5 تحالفات في نفس الوقت', when: function (S) { var n = 0; for (var k in S.w) if (S.w[k].alive && S.w[k].ally) n++; return n >= 5; }, reward: function (S) { S.me.influence = clamp(S.me.influence + 6, 0, 100); } }
+];
+function checkMilestones(S) {
+  for (var i = 0; i < MILESTONES.length; i++) {
+    var m = MILESTONES[i];
+    if (S.ms[m.id]) continue;
+    if (m.when(S)) {
+      S.ms[m.id] = S.month;
+      m.reward(S);
+      pushLog(S, '🏆', 'إنجاز: ' + m.name + ' — ' + m.desc, 'g');
+      S.pending.push({ id: '__ms', text: m.name + '|' + m.desc });
+    }
+  }
+}
+function territories(S) { return 1 + Object.keys(S.me.occ).length + S.me.stat.annexed; }
+function victoryProgress(S) {
+  var share = S.me.gdp / worldGDP(S);
+  return [
+    { key: 'econ', name: 'الهيمنة الاقتصادية', desc: '6% من الاقتصاد العالمي لمدة 6 شهور متصلة', pct: Math.min(100, share / 0.06 * 100), extra: (share * 100).toFixed(1) + '%' },
+    { key: 'emp', name: 'الإمبراطورية', desc: '10 دول تحت سيطرتك', pct: Math.min(100, territories(S) / 10 * 100), extra: territories(S) + '/10' },
+    { key: 'dip', name: 'الزعامة الدبلوماسية', desc: '6 تحالفات + نفوذ 60', pct: Math.min(100, (S.me.stat.allies / 6 * 0.5 + S.me.influence / 60 * 0.5) * 100), extra: S.me.stat.allies + ' تحالف' },
+    { key: 'score', name: 'نهاية المشوار', desc: 'أعلى تقييم في نهاية 12 سنة', pct: Math.min(100, S.month / 144 * 100), extra: S.month + '/144 شهر' }
+  ];
+}
+function scoreOf(S) {
+  var share = S.me.gdp / worldGDP(S);
+  return Math.round(share * 900 + territories(S) * 9 + S.me.tech * 0.7 + S.me.influence * 1.1 + S.me.approval * 0.5 + S.me.stat.won * 12 + (S.month / 12) * 2);
+}
+function rankOf(sc) { return sc > 900 ? 'S' : sc > 600 ? 'A' : sc > 380 ? 'B' : sc > 200 ? 'C' : 'D'; }
+function checkEnd(S) {
+  if (S.ended) return;
+  var m = S.me, share = m.gdp / worldGDP(S);
+  if (share >= 0.06) S.econStreak = (S.econStreak || 0) + 1; else S.econStreak = 0;
+  if (S.econStreak >= 6) return endGame(S, true, 'economic', 'الهيمنة الاقتصادية', 'اقتصادك بقى ربع العالم ست شهور متصلة. مفيش قرار كبير بيتاخد من غيرك.');
+  if (territories(S) >= 10) return endGame(S, true, 'empire', 'الإمبراطورية', '18 دولة تحت سيطرتك. الخريطة بقت بتترسم بلونك.');
+  if (m.stat.allies >= 6 && m.influence >= 60) return endGame(S, true, 'diplo', 'الزعامة الدبلوماسية', 'تحالفاتك ونفوذك خلوا العالم يمشي وراك من غير حرب.');
+  if (m.approval < 10 && m.unrest > 88) S.revStreak = (S.revStreak || 0) + 1; else S.revStreak = 0;
+  if (S.revStreak >= 4) return endGame(S, false, 'revolution', 'ثورة', 'الشارع نزل بكل قوته. الحكم سقط من غير حرب.');
+  if (m.debt > m.gdp * 2 && m.inflation > 150) S.bankStreak = (S.bankStreak || 0) + 1; else S.bankStreak = 0;
+  if (S.bankStreak >= 3) return endGame(S, false, 'bankrupt', 'انهيار مالي', 'العملة انهارت والدين بقى مستحيل. الحكومة مش قادرة تدفع مرتبات.');
+  if (S.month >= 144) return endGame(S, true, 'time', 'نهاية المشوار', 'مرت 12 سنة. العالم اتغير، واسمك بقى جزء من حساباته.');
+}
+function endGame(S, win, type, title, text) {
+  S.ended = { win: win, type: type, title: title, text: text, score: scoreOf(S), rank: rankOf(scoreOf(S)), month: S.month };
+  pushLog(S, win ? '🎉' : '💀', title + ' — ' + text, win ? 'g' : 'r');
+}
+function nextMonth(S) {
+  if (S.ended) return S;
+  S.month++;
+  S.offers = [];
+  if (S.globalMods.months > 0) { S.globalMods.months--; if (!S.globalMods.months) S.globalMods = { growth: 0, trade: 0, months: 0, name: '' }; }
+  else S.globalMods = { growth: 0, trade: 0, months: 0, name: '' };
+  var prevGdp = S.me.gdp;
+  applyEcon(S);
+  tickWars(S);
+  tickOcc(S);
+  aiTick(S);
+  rollEvents(S);
+  checkMilestones(S);
+  var m = S.me;
+  m.hist.gdp.push(m.gdp); m.hist.app.push(m.approval); m.hist.army.push(m.army); m.hist.inf.push(m.influence);
+  ['gdp', 'app', 'army', 'inf'].forEach(function (k) { if (m.hist[k].length > 48) m.hist[k].shift(); });
+  var gpc = (S.me.gdp / prevGdp - 1) * 100;
+  pushLog(S, gpc >= 0 ? '📊' : '📉', 'ملخص الشهر: الناتج ' + (gpc >= 0 ? '+' : '') + gpc.toFixed(1) + '% • التضخم ' + S.me.inflation.toFixed(0) +
+    '% • الرضا ' + S.me.approval.toFixed(0) + ' • الجيش ' + S.me.army.toFixed(0) + ' • النفوذ ' + S.me.influence.toFixed(0), gpc >= 0 ? 'g' : 'r');
+  checkEnd(S);
+  return S;
+}
+function countryVM(S, id) {
+  var c = S.w[id], me = S.me;
+  var v = { id: id, name: CT[id].ar, flag: flagOf(id), terr: TERRAIN[CT[id].terr] ? TERRAIN[CT[id].terr].ar : 'سهول' };
+  if (!c) return v;
+  v.gdp = c.gdp; v.army = c.army; v.tech = c.tech; v.rel = c.rel; v.alive = c.alive;
+  v.trade = c.trade; v.ally = c.ally; v.nap = c.nap > S.month; v.sanction = c.sanction > 0;
+  v.occ = !!me.occ[id]; v.annexed = !!c.annexed; v.atWar = c.atWar;
+  v.isMe = id === me.id; v.nb = CT[me.id].nb.indexOf(id) >= 0;
+  v.relWord = c.rel > 55 ? 'ودية' : c.rel > 20 ? 'طيبة' : c.rel > -20 ? 'محايدة' : c.rel > -55 ? 'متوترة' : 'عدائية';
+  v.power = c.army / Math.max(1, me.army);
+  return v;
+}
+/*ENGINE_END*/
+'use strict';
+var S = null, tab = 'map', view = { x: 0, y: 0, k: 1 }, selDiff = 'normal', selCountry = 'EGY', pendingEv = null;
+var $ = function (s) { return document.querySelector(s); };
+function el(tag, cls, html) { var d = document.createElement(tag); if (cls) d.className = cls; if (html !== undefined) d.innerHTML = html; return d; }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+function toast(msg, cls) {
+  var t = el('div', 'toast ' + (cls || ''), esc(msg)); $('#toasts').appendChild(t);
+  setTimeout(function () { t.style.opacity = '0'; t.style.transition = 'opacity .4s'; }, 2200);
+  setTimeout(function () { t.remove(); }, 2700);
+}
+var KEY = 'rais_el_dawla_v1';
+function save() {
+  try {
+    var raw = JSON.stringify(S);
+    localStorage.setItem(KEY, raw);
+    if (window.AndroidStore && window.AndroidStore.save) window.AndroidStore.save(KEY, raw);
+  } catch (e) { }
+}
+function loadSave() {
+  var raw = null;
+  try { if (window.AndroidStore && window.AndroidStore.load) raw = window.AndroidStore.load(KEY); } catch (e) { }
+  if (!raw) { try { raw = localStorage.getItem(KEY); } catch (e) { } }
+  if (!raw) return null;
+  try { var o = JSON.parse(raw); if (o && o.me && o.me.id && CT[o.me.id]) return o; } catch (e) { }
+  return null;
+}
+function clearSave() { try { localStorage.removeItem(KEY); } catch (e) { } try { if (window.AndroidStore) window.AndroidStore.clear(KEY); } catch (e) { } }
+
+/* ---------- start screen ---------- */
+function renderStart() {
+  var dl = $('#diffList'); dl.innerHTML = '';
+  Object.keys(DIFFS).forEach(function (k) {
+    var d = DIFFS[k], b = el('button', 'diff' + (k === selDiff ? ' sel' : ''),
+      '<div class="n">' + d.name + '</div><div class="d">' + d.d + '</div>');
+    b.onclick = function () { selDiff = k; renderStart(); };
+    dl.appendChild(b);
+  });
+  var cl = $('#countryList'); cl.innerHTML = '';
+  STARTS.forEach(function (st) {
+    var c = CT[st.id], d = DIFFS[selDiff];
+    var gdp = c.gdp;
+    var b = el('button', 'ccard' + (st.id === selCountry ? ' sel' : ''),
+      '<div class="fl">' + flagOf(st.id) + '</div><div class="info"><div class="nm">' + esc(c.ar) + '</div>' +
+      '<div class="meta">' + st.tag + ' • ناتج ' + fmtB(gdp) + ' • ' + TERRAIN[c.terr].ar + '</div></div>' +
+      '<div class="st">' + '★'.repeat(st.stars) + '☆'.repeat(5 - st.stars) + '<div class="tiny">' + st.note + '</div></div>');
+    b.onclick = function () { selCountry = st.id; renderStart(); };
+    cl.appendChild(b);
+  });
+  var cb = $('#continueBox');
+  var sv = loadSave();
+  cb.innerHTML = '';
+  if (sv) {
+    var row = el('div', 'card');
+    row.innerHTML = '<div style="display:flex;align-items:center;gap:8px"><div style="font-size:22px">' + flagOf(sv.me.id) + '</div>' +
+      '<div style="flex:1"><b>' + CT[sv.me.id].ar + '</b><div class="tiny">' + monthLabel(sv.month) + ' • ' + DIFFS[sv.diff].name + '</div></div></div>';
+    var b1 = el('button', 'btn gold sm', 'كمّل اللعبة'); b1.style.marginTop = '8px'; b1.style.width = '100%';
+    b1.onclick = function () { S = sv; startUI(); };
+    var b2 = el('button', 'btn ghost sm', 'ابدأ من جديد'); b2.style.marginTop = '6px'; b2.style.width = '100%';
+    b2.onclick = function () { clearSave(); cb.innerHTML = ''; toast('تم مسح الحفظ'); };
+    row.appendChild(b1); row.appendChild(b2); cb.appendChild(row);
+  }
+}
+function startGame() {
+  S = newGame(selCountry, selDiff, Date.now() % 100000);
+  save(); startUI();
+}
+function startUI() {
+  $('#start').classList.add('hidden'); $('#app').classList.remove('hidden');
+  buildMap(); focusHome(); setTab('map'); renderAll();
+  if (S.pending.length) showNextEvent();
+}
+
+/* ---------- top strip ---------- */
+function renderTop() {
+  $('#myFlag').textContent = flagOf(S.me.id);
+  $('#myName').textContent = CT[S.me.id].ar;
+  $('#dateM').textContent = monthLabel(S.month);
+  var e = calcEcon(S), sp = e.sp;
+  var gpc = sp.rev / Math.max(1, S.me.gdp) * 100;
+  var items = [
+    { k: 'الناتج', v: fmtB(S.me.gdp), d: fmtPct(e.g * 100, 2), cls: e.g > 0 ? 'up' : 'down' },
+    { k: 'الخزينة', v: fmtB(S.me.treasury), d: '\u200e' + (sp.balance >= 0 ? '+' : '') + fmtB(sp.balance), cls: sp.balance >= 0 ? 'up' : 'down' },
+    { k: 'الرضا', v: S.me.approval.toFixed(0) + '%', d: '\u200e' + (e.dApp >= 0 ? '+' : '') + e.dApp.toFixed(1), cls: e.dApp >= 0 ? 'up' : 'down' },
+    { k: 'الجيش', v: S.me.army.toFixed(0), d: '/' + e.cap.toFixed(0), cls: 'flat' }
+  ];
+  $('#strip').innerHTML = items.map(function (i) {
+    return '<div class="kpi"><div class="k">' + i.k + '</div><div class="v num">' + i.v + '</div><div class="d num ' + i.cls + '">' + i.d + '</div></div>';
+  }).join('');
+  var wb = $('#warBadge'), db = $('#dipBadge');
+  if (S.me.wars.length) { wb.classList.remove('hidden'); wb.textContent = S.me.wars.length; } else wb.classList.add('hidden');
+  var off = S.offers.length + S.pending.length;
+  if (off) { db.classList.remove('hidden'); db.textContent = off; } else db.classList.add('hidden');
+}
+
+/* ---------- map ---------- */
+function buildMap() {
+  var g = $('#mapg');
+  if (g.childNodes.length) return;
+  var html = '';
+  for (var i = 0; i < MAP.length; i++) {
+    var c = MAP[i];
+    html += '<path class="land" id="p-' + c.id + '" d="' + c.d + '"></path>';
+  }
+  g.innerHTML = html;
+  MAP.forEach(function (c) {
+    var p = document.getElementById('p-' + c.id);
+    p.addEventListener('click', function (ev) { ev.stopPropagation(); if (!dragMoved) openCountry(c.id); });
+  });
+  applyView();
+  var svg = $('#mapsvg');
+  var pts = {}, dragging = false, start = null, pinch = null;
+  function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+  svg.addEventListener('pointerdown', function (e) {
+    svg.setPointerCapture(e.pointerId); pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var keys = Object.keys(pts);
+    if (keys.length === 1) { dragging = true; start = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y }; dragMoved = false; }
+    else if (keys.length === 2) { pinch = dist(pts[keys[0]], pts[keys[1]]); }
+  });
+  svg.addEventListener('pointermove', function (e) {
+    if (!pts[e.pointerId]) return;
+    pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var keys = Object.keys(pts);
+    if (keys.length >= 2 && pinch) {
+      var d = dist(pts[keys[0]], pts[keys[1]]);
+      var k = Math.min(6, Math.max(1, view.k * d / pinch)); pinch = d;
+      view.k = k; applyView(); dragMoved = true; return;
+    }
+    if (dragging && start) {
+      var dx = e.clientX - start.x, dy = e.clientY - start.y;
+      if (Math.abs(dx) + Math.abs(dy) > 6) dragMoved = true;
+      view.x = start.vx + dx; view.y = start.vy + dy; applyView();
+    }
+  });
+  function up(e) {
+    delete pts[e.pointerId];
+    if (Object.keys(pts).length < 2) pinch = null;
+    if (!Object.keys(pts).length) { dragging = false; start = null; }
+    setTimeout(function () { dragMoved = false; }, 60);
+  }
+  svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+}
+var dragMoved = false;
+function focusHome() {
+  var c = CT[S.me.id]; view.k = 2.6;
+  view.x = 500 - c.cx * view.k; view.y = 250 - c.cy * view.k;
+  applyView();
+}
+function applyView() {
+  view.k = Math.min(6, Math.max(1, view.k));
+  var g = $('#mapg');
+  g.setAttribute('transform', 'translate(' + view.x + ' ' + view.y + ') scale(' + view.k + ')');
+}
+function zoomBy(f) {
+  var cx = 500, cy = 250;
+  view.x = cx - (cx - view.x) * f; view.y = cy - (cy - view.y) * f; view.k *= f; applyView();
+}
+function mapColor() {
+  if (!S) return;
+  for (var i = 0; i < MAP.length; i++) {
+    var c = MAP[i], p = document.getElementById('p-' + c.id); if (!p) continue;
+    var w = S.w[c.id], cls = 'land';
+    if (c.id === S.me.id) cls += ' mine';
+    else if (S.me.occ[c.id]) cls += ' occ';
+    else if (!w || (!w.alive && !w.annexed)) cls += ' dead';
+    else if (w.atWar) cls += ' war';
+    else if (w.ally) cls += ' ally';
+    else if (w.sanction > 0) cls += ' sanction';
+    else cls += ' neutral';
+    p.setAttribute('class', cls);
+  }
+}
+/* ---------- tabs ---------- */
+function setTab(t) {
+  tab = t;
+  ['map', 'budget', 'dip', 'war', 'prog'].forEach(function (k) {
+    document.getElementById('sc-' + k).classList.toggle('on', k === t);
+  });
+  [].forEach.call(document.querySelectorAll('.nb'), function (b) { b.classList.toggle('on', b.dataset.tab === t); });
+  renderTab();
+}
+function renderTab() {
+  if (!S) return;
+  if (tab === 'budget') renderBudget();
+  if (tab === 'dip') renderDip();
+  if (tab === 'war') renderWar();
+  if (tab === 'prog') renderProg();
+}
+function renderAll() { renderTop(); mapColor(); renderTab(); }
+function bar(pct, col) { return '<div class="pbar"><i style="width:' + Math.max(0, Math.min(100, pct)) + '%;' + (col ? 'background:' + col : '') + '"></i></div>'; }
+function chart(arr, col) {
+  if (!arr || arr.length < 2) return '';
+  var w = 300, h = 52, mn = Math.min.apply(null, arr), mx = Math.max.apply(null, arr);
+  var rg = (mx - mn) || 1;
+  var pts = arr.map(function (v, i) { return (i / (arr.length - 1) * w).toFixed(1) + ',' + (h - 4 - (v - mn) / rg * (h - 8)).toFixed(1); }).join(' ');
+  return '<svg class="chart" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none"><polyline points="' + pts +
+    '" fill="none" stroke="' + (col || '#d9a441') + '" stroke-width="2"/></svg>';
+}
+
+/* ---------- budget ---------- */
+var SECT = [
+  { k: 'eco', n: 'الاقتصاد', c: '#3ecf8e', d: 'نمو الناتج' },
+  { k: 'mil', n: 'الجيش', c: '#e06868', d: 'قوة الجيش والأمن' },
+  { k: 'edu', n: 'التعليم', c: '#5b9bf0', d: 'المستوى التقني' },
+  { k: 'hea', n: 'الصحة', c: '#c98ae0', d: 'الرضا والاستقرار' },
+  { k: 'inf', n: 'البنية التحتية', c: '#e8b95c', d: 'الإيرادات والنمو' }
+];
+function renderBudget() {
+  var m = S.me, e = calcEcon(S), sp = e.sp, tot = m.alloc.eco + m.alloc.mil + m.alloc.edu + m.alloc.hea + m.alloc.inf;
+  var h = '<div class="card"><div class="budget-head"><div class="big">' + fmtB(sp.rev) + '</div><div class="lbl">مليار إيرادات الشهر<br>' +
+    '<span class="tiny">صرف ' + fmtB(sp.total) + ' • ' + (sp.balance >= 0 ? 'فايض ' + fmtB(sp.balance) : 'عجز ' + fmtB(-sp.balance)) + '</span></div></div>';
+  h += '<div class="bar">' + SECT.map(function (s) { return '<i style="width:' + (m.alloc[s.k] / Math.max(100, tot) * 100) + '%;background:' + s.c + '"></i>'; }).join('') + '</div>';
+  h += '<div class="sum"><span>مجموع التوزيع</span><b class="' + (tot > 100 ? 'down' : 'up') + '">' + tot + '%</b></div>';
+  if (tot > 100) h += '<div class="warn">صرفك أعلى من إيرادك. العجز بيتحول لدين وتضخم، والتضخم بياكل الرضا.</div>';
+  h += '</div>';
+  h += '<div class="card">';
+  SECT.forEach(function (s) {
+    var v = m.alloc[s.k], amt = sp[s.k];
+    h += '<div class="alloc"><div class="top"><span class="nm" style="color:' + s.c + '">' + s.n + '</span>' +
+      '<span class="eff">' + s.d + '</span><span class="amt">' + fmtB(amt) + '</span><span class="val">' + v + '%</span></div>' +
+      '<input type="range" class="' + s.k + '" min="0" max="45" step="1" value="' + v + '" data-k="' + s.k + '"></div>';
+  });
+  h += '</div>';
+  h += '<div class="card"><h3>لو أنهيت الشهر كده<span class="tag">توقع</span></h3><div class="bigstat">' +
+    '<div class="b"><div class="k">الناتج</div><div class="v num ' + (e.g >= 0 ? 'up' : 'down') + '">' + fmtPct(e.g * 100, 2) + '</div></div>' +
+    '<div class="b"><div class="k">التضخم</div><div class="v num">' + (m.inflation + e.dInfl).toFixed(1) + '%</div></div>' +
+    '<div class="b"><div class="k">الرضا</div><div class="v num ' + (e.dApp >= 0 ? 'up' : 'down') + '">' + (m.approval + e.dApp).toFixed(0) + '%</div></div>' +
+    '<div class="b"><div class="k">الاضطراب</div><div class="v num ' + (e.dUnrest > 0 ? 'down' : 'up') + '">' + (m.unrest + e.dUnrest).toFixed(0) + '%</div></div>' +
+    '<div class="b"><div class="k">التقنية</div><div class="v num">' + m.tech.toFixed(1) + ' <span class="tiny">+' + e.dTech.toFixed(2) + '</span></div></div>' +
+    '<div class="b"><div class="k">النفوذ</div><div class="v num">' + m.influence.toFixed(0) + ' <span class="tiny">+' + e.dInf.toFixed(2) + '</span></div></div>' +
+    '</div><div class="sep"></div><div class="muted">الدين: ' + fmtB(m.debt) + ' • النمو السنوي: ' + (e.g * 1200).toFixed(1) + '%</div>' +
+    (chart(m.hist.gdp) ? '<div class="tiny" style="margin-top:8px">الناتج آخر ' + m.hist.gdp.length + ' شهر</div>' + chart(m.hist.gdp, '#3ecf8e') : '') + '</div>';
+  $('#sc-budget').innerHTML = h;
+  [].forEach.call(document.querySelectorAll('#sc-budget input[type=range]'), function (inp) {
+    inp.oninput = function () {
+      S.me.alloc[inp.dataset.k] = +inp.value;
+      save(); renderBudget();
+    };
+  });
+}
+
+/* ---------- diplomacy ---------- */
+function relCls(r) { return r > 55 ? 'up' : r > 20 ? 'flat' : r > -20 ? 'flat' : 'down'; }
+function renderDip() {
+  var h = '';
+  if (S.offers.length) {
+    h += '<div class="card"><h3>عروض على المكتب<span class="tag">' + S.offers.length + '</span></h3>';
+    S.offers.forEach(function (o, i) {
+      h += '<div style="margin-bottom:8px"><div style="font-size:13px;line-height:1.6">' + esc(o.text) + '</div>' +
+        '<div class="row" style="margin-top:6px"><button class="btn green sm" data-offer="' + i + '" data-acc="1">موافق</button>' +
+        '<button class="btn ghost sm" data-offer="' + i + '" data-acc="0">رفض</button></div></div>';
+    });
+    h += '</div>';
+  }
+  var ids = Object.keys(S.w).filter(function (k) { return S.w[k].alive || S.me.occ[k]; });
+  ids.sort(function (a, b) {
+    var na = CT[S.me.id].nb.indexOf(a) >= 0 ? 1 : 0, nb2 = CT[S.me.id].nb.indexOf(b) >= 0 ? 1 : 0;
+    if (nb2 !== na) return nb2 - na;
+    return S.w[b].rel - S.w[a].rel;
+  });
+  h += '<div class="card"><h3>الدول<span class="tag">' + ids.length + ' دولة</span></h3><div class="list">';
+  ids.forEach(function (id) {
+    var c = S.w[id];
+    var pills = '';
+    if (c.ally) pills += '<span class="pill g">حليف</span>';
+    if (c.trade) pills += '<span class="pill">تجارة</span>';
+    if (c.nap > S.month) pills += '<span class="pill">عدم اعتداء</span>';
+    if (c.atWar) pills += '<span class="pill r">حرب</span>';
+    if (S.me.occ[id]) pills += '<span class="pill y">محتلة</span>';
+    if (c.sanction > 0) pills += '<span class="pill p">عقوبات</span>';
+    h += '<button class="item" data-country="' + id + '"><span class="fl">' + flagOf(id) + '</span>' +
+      '<span class="info"><span class="nm">' + CT[id].ar + '</span><span class="sub">' + pills + '</span></span>' +
+      '<span class="end"><span class="rel ' + relCls(c.rel) + '">' + c.rel.toFixed(0) + '</span><br><span class="tiny">' + c.army.toFixed(0) + ' جيش</span></span></button>';
+  });
+  h += '</div></div>';
+  $('#sc-dip').innerHTML = h;
+  [].forEach.call(document.querySelectorAll('#sc-dip [data-country]'), function (b) { b.onclick = function () { openCountry(b.dataset.country); }; });
+  [].forEach.call(document.querySelectorAll('#sc-dip [data-offer]'), function (b) {
+    b.onclick = function () {
+      var i = +b.dataset.offer;
+      if (b.dataset.acc === '1') { acceptOffer(S, i); toast('تم قبول العرض', 'gold'); }
+      else { rejectOffer(S, i); toast('تم الرفض'); }
+      save(); renderAll();
+    };
+  });
+}
+
+/* ---------- war ---------- */
+function renderWar() {
+  var m = S.me, h = '';
+  if (!m.wars.length) {
+    h += '<div class="card"><h3>مفيش حروب</h3><div class="muted">الحرب مش نزهة: كل شهر بيستهلك جيشك ورضا شعبك، والاحتلال بيجيب اضطراب. بس هي أسرع طريق للنفوذ.</div></div>';
+    var nb = CT[m.id].nb.filter(function (k) { return S.w[k] && S.w[k].alive && !S.w[k].atWar; })
+      .sort(function (a, b) { return S.w[a].army - S.w[b].army; }).slice(0, 5);
+    h += '<div class="card"><h3>أضعف جيرانك<span class="tag">قارن قبل ما تقرر</span></h3><div class="list">';
+    nb.forEach(function (id) {
+      var c = S.w[id], ratio = m.army / Math.max(1, c.army);
+      h += '<div class="item"><span class="fl">' + flagOf(id) + '</span><span class="info"><span class="nm">' + CT[id].ar + '</span>' +
+        '<span class="sub">جيش ' + c.army.toFixed(0) + ' • ' + TERRAIN[CT[id].terr].ar + ' • نسبة قوتك ' + ratio.toFixed(1) + 'x</span></span>' +
+        '<span class="end"><button class="btn red sm" data-war="' + id + '">حرب</button></span></div>';
+    });
+    h += '</div><div class="tiny" style="margin-top:8px">إعلان الحرب بيستهلك نفوذ. لو النفوذ مش كفاية هيقولك كام بالظبط.</div></div>';
+  } else {
+    m.wars.forEach(function (w) {
+      var c = S.w[w.target], terr = TERRAIN[c.terr];
+      var pct = (w.score + 100) / 2;
+      h += '<div class="card"><h3>' + (w.rebel ? 'تمرد في ' : 'حرب مع ') + CT[w.target].ar + '<span class="tag">' + w.months + ' شهر</span></h3>' +
+        '<div class="frontlbl"><span>هم متقدمين</span><span>' + (w.score >= 0 ? '+' : '') + w.score.toFixed(0) + '</span><span>انت متقدم</span></div>' +
+        '<div class="front"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="statline"><span>جيشك</span><b>' + m.army.toFixed(0) + '</b></div>' +
+        '<div class="statline"><span>جيشهم</span><b>' + c.army.toFixed(0) + '</b></div>' +
+        '<div class="statline"><span>أرض المعركة</span><b>' + terr.ar + ' (دفاع ×' + terr.def + ')</b></div>' +
+        '<div class="warseg">' +
+        [['all', 'هجوم شامل'], ['lim', 'هجوم محدود'], ['def', 'دفاع'], ['retreat', 'انسحاب']].map(function (s) {
+          return '<button class="btn ' + (w.stance === s[0] ? 'gold' : 'ghost') + ' sm" data-stance="' + w.id + '|' + s[0] + '">' + s[1] + '</button>';
+        }).join('') + '</div>';
+      if (w.score >= 55) h += '<button class="btn green" style="margin-top:8px;width:100%" data-occ="' + w.id + '">احتلال ' + CT[w.target].ar + '</button>';
+      else if (w.score >= 25) h += '<button class="btn ghost" style="margin-top:8px;width:100%" data-peace="' + w.target + '">اطلب هدنة</button>';
+      h += '</div>';
+    });
+  }
+  var occ = Object.keys(m.occ);
+  if (occ.length) {
+    h += '<div class="card"><h3>أراضي محتلة<span class="tag">' + occ.length + '</span></h3><div class="list">';
+    occ.forEach(function (id) {
+      var o = m.occ[id];
+      h += '<div class="item"><span class="fl">' + flagOf(id) + '</span><span class="info"><span class="nm">' + CT[id].ar + '</span>' +
+        '<span class="sub">اضطراب ' + o.unrest.toFixed(0) + '% • ' + o.months + ' شهر</span></span>' +
+        '<span class="end"><button class="btn ' + (o.months >= 6 && o.unrest <= 40 ? 'green' : 'ghost') + ' sm" data-annex="' + id + '">ضم</button></span></div>' +
+        bar(o.unrest, '#c4453f');
+    });
+    h += '</div><div class="tiny" style="margin-top:8px">الاحتلال بياكل من جيشك. لو الاضطراب زاد عن 82% هيقوم تمرد.</div></div>';
+  }
+  $('#sc-war').innerHTML = h;
+  [].forEach.call(document.querySelectorAll('#sc-war [data-stance]'), function (b) {
+    b.onclick = function () { var p = b.dataset.stance.split('|'); setStance(S, p[0], p[1]); save(); renderAll(); toast('تم تغيير الخطة'); };
+  });
+  [].forEach.call(document.querySelectorAll('#sc-war [data-occ]'), function (b) {
+    b.onclick = function () { var r = occupy(S, b.dataset.occ); toast(r.msg, r.ok ? 'gold' : 'bad'); save(); renderAll(); };
+  });
+  [].forEach.call(document.querySelectorAll('#sc-war [data-peace]'), function (b) {
+    b.onclick = function () { var r = dipAction(S, b.dataset.peace, 'peace'); toast(r.ok ? 'تمت الهدنة' : r.msg, r.ok ? 'gold' : 'bad'); save(); renderAll(); };
+  });
+  [].forEach.call(document.querySelectorAll('#sc-war [data-annex]'), function (b) {
+    b.onclick = function () { var r = annex(S, b.dataset.annex); toast(r.ok ? 'تم الضم' : r.msg, r.ok ? 'gold' : 'bad'); save(); renderAll(); };
+  });
+  [].forEach.call(document.querySelectorAll('#sc-war [data-war]'), function (b) {
+    b.onclick = function () { var r = dipAction(S, b.dataset.war, 'war'); toast(r.ok ? 'الحرب بدأت' : r.msg, r.ok ? 'gold' : 'bad'); save(); renderAll(); setTab('war'); };
+  });
+}
+
+/* ---------- progress ---------- */
+function renderProg() {
+  var m = S.me, h = '';
+  h += '<div class="card"><h3>طريق النصر<span class="tag">' + rankOf(scoreOf(S)) + ' • ' + scoreOf(S) + ' نقطة</span></h3>';
+  victoryProgress(S).forEach(function (v) {
+    h += '<div class="ms"><div class="nm">' + v.name + '<span class="tiny" style="margin-inline-start:auto">' + v.extra + '</span></div>' +
+      '<div class="ds">' + v.desc + '</div>' + bar(v.pct) + '</div>';
+  });
+  h += '<div class="tiny">أي شرط منهم يكفي. لو خلصت 12 سنة من غير شرط، بتقفل بتقييم من D لـ S.</div></div>';
+  h += '<div class="card"><h3>الإنجازات<span class="tag">' + Object.keys(S.ms).length + '/' + MILESTONES.length + '</span></h3>';
+  MILESTONES.forEach(function (ms) {
+    var done = S.ms[ms.id];
+    h += '<div class="ms ' + (done ? 'done' : '') + '"><div class="nm">' + (done ? '<span class="tick">✔</span>' : '◻') + ' ' + ms.name + '</div>' +
+      '<div class="ds">' + ms.desc + (done ? ' • شهر ' + done : '') + '</div></div>';
+  });
+  h += '</div>';
+  h += '<div class="card"><h3>السجل<span class="tag">آخر ' + Math.min(30, S.log.length) + '</span></h3>';
+  S.log.slice(-30).reverse().forEach(function (l) {
+    h += '<div class="logline"><span class="ic">' + l.ic + '</span><span class="tx">' + esc(l.tx) + '</span></div>';
+  });
+  h += '</div>';
+  h += '<div class="card"><h3>إدارة اللعبة</h3><div class="row"><button class="btn ghost sm" id="btnNewGame">لعبة جديدة</button>' +
+    '<button class="btn ghost sm" id="btnHelp">إزاي تلعب</button></div></div>';
+  $('#sc-prog').innerHTML = h;
+  $('#btnNewGame').onclick = function () {
+    showModal('<h2>لعبة جديدة؟</h2><div class="desc">هتخسر التقدم الحالي نهائيًا.</div>' +
+      '<button class="choice" data-x="new"><b>ابدأ من جديد</b></button><button class="choice" data-x="cancel"><b>رجوع</b></button>');
+  };
+  $('#btnHelp').onclick = showHelp;
+}
+/* ---------- country sheet ---------- */
+function openCountry(id) {
+  if (!S) return;
+  var c = S.w[id];
+  if (!c && id !== S.me.id) return;
+  var vm = countryVM(S, id);
+  $('#shFlag').textContent = flagOf(id);
+  $('#shTitle').textContent = vm.name;
+  $('#shSub').textContent = (id === S.me.id ? 'دولتك' : vm.nb ? 'جار' : 'بعيد') + ' • ' + vm.terr;
+  var h = '';
+  h += '<div class="bigstat">' +
+    '<div class="b"><div class="k">الناتج</div><div class="v num">' + fmtB(vm.gdp) + '</div></div>' +
+    '<div class="b"><div class="k">الجيش</div><div class="v num">' + vm.army.toFixed(0) + '</div></div>' +
+    '<div class="b"><div class="k">التقنية</div><div class="v num">' + vm.tech.toFixed(0) + '</div></div>' +
+    '<div class="b"><div class="k">' + (id === S.me.id ? 'رضا الشعب' : 'العلاقة') + '</div><div class="v ' + (id === S.me.id ? '' : relCls(vm.rel)) + '">' +
+    (id === S.me.id ? S.me.approval.toFixed(0) + '%' : (vm.rel > 0 ? '+' : '') + vm.rel.toFixed(0)) + '</div></div></div>';
+  if (id !== S.me.id) {
+    h += '<div class="sep"></div><div class="statline"><span>حالتهم معاك</span><b>' + vm.relWord + '</b></div>' +
+      '<div class="statline"><span>قوة جيشهم مقابل جيشك</span><b>' + (vm.army / Math.max(1, S.me.army)).toFixed(2) + 'x</b></div>' +
+      '<div class="statline"><span>أرضهم</span><b>' + vm.terr + ' (دفاع ×' + TERRAIN[CT[id].terr].def + ')</b></div>';
+    var pills = '';
+    if (vm.ally) pills += '<span class="pill g">حليف</span>';
+    if (vm.trade) pills += '<span class="pill">تجارة</span>';
+    if (vm.nap) pills += '<span class="pill">عدم اعتداء</span>';
+    if (vm.sanction) pills += '<span class="pill p">عقوبات</span>';
+    if (vm.atWar) pills += '<span class="pill r">حرب</span>';
+    if (vm.occ) pills += '<span class="pill y">محتلة</span>';
+    if (pills) h += '<div style="margin-top:6px">' + pills + '</div>';
+    var acts = [
+      ['trade', 'معاهدة تجارة', 'green'], ['ally', 'تحالف', 'green'], ['nap', 'عدم اعتداء', 'ghost'],
+      ['aid', 'مساعدة اقتصادية', 'ghost'], ['sanction', 'عقوبات', 'ghost'],
+      ['war', vm.atWar ? '—' : 'إعلان حرب', 'red'], ['peace', 'طلب هدنة', 'ghost'], ['annex', 'ضم', 'gold']
+    ];
+    h += '<div class="sep"></div><div class="act">';
+    acts.forEach(function (a) {
+      if (a[0] === 'war' && vm.atWar) return;
+      if (a[0] === 'peace' && !vm.atWar) return;
+      if (a[0] === 'annex' && !vm.occ) return;
+      h += '<button class="btn ' + a[2] + '" data-act="' + a[0] + '" data-id="' + id + '">' + a[1] + '</button>';
+    });
+    h += '</div><div class="tiny" style="margin-top:8px">لو الشرط مش متحقق، هتقولك السبب بالظبط لما تدوس.</div>';
+  } else {
+    h += '<div class="sep"></div>' +
+      '<div class="statline"><span>الخزينة</span><b>' + fmtB(S.me.treasury) + '</b></div>' +
+      '<div class="statline"><span>الدين</span><b>' + fmtB(S.me.debt) + '</b></div>' +
+      '<div class="statline"><span>التضخم</span><b>' + S.me.inflation.toFixed(1) + '%</b></div>' +
+      '<div class="statline"><span>الاضطراب</span><b>' + S.me.unrest.toFixed(0) + '%</b></div>' +
+      '<div class="statline"><span>النفوذ</span><b>' + S.me.influence.toFixed(0) + '</b></div>' +
+      '<div class="statline"><span>الأراضي</span><b>' + territories(S) + '</b></div>' +
+      '<div class="statline"><span>المستوى التقني</span><b>' + S.me.tech.toFixed(0) + '</b></div>';
+  }
+  $('#shBody').innerHTML = h;
+  [].forEach.call(document.querySelectorAll('#shBody [data-act]'), function (b) {
+    b.onclick = function () { doAct(b.dataset.act, b.dataset.id); };
+  });
+  $('#scrim').classList.add('on'); $('#sheet').classList.add('on');
+}
+function closeSheet() { $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on'); }
+function doAct(act, id) {
+  if (act === 'war') {
+    showModal('<h2>إعلان حرب على ' + CT[id].ar + '؟</h2><div class="desc">الحرب بتستهلك نفوذ، وبترفع الاضطراب وبتشغل جيشك. جيرانهم هيتضايقوا. تقدر تنسحب بعدين بس بخسارة.</div>' +
+      '<button class="choice" data-x="dowar" data-id="' + id + '"><b>أعلن الحرب</b></button><button class="choice" data-x="cancel"><b>رجوع</b></button>');
+    return;
+  }
+  var r = dipAction(S, id, act);
+  toast(r.ok ? 'تم' : r.msg, r.ok ? 'gold' : 'bad');
+  if (r.ok) { save(); renderAll(); closeSheet(); }
+}
+
+/* ---------- modal ---------- */
+function showModal(html) {
+  $('#modalBox').innerHTML = html; $('#modal').classList.add('on');
+  [].forEach.call(document.querySelectorAll('#modalBox [data-x]'), function (b) {
+    b.onclick = function () {
+      var x = b.dataset.x;
+      if (x === 'cancel') return closeModal();
+      if (x === 'new') { clearSave(); S = null; closeModal(); $('#app').classList.add('hidden'); $('#start').classList.remove('hidden'); renderStart(); return; }
+      if (x === 'dowar') { var r = dipAction(S, b.dataset.id, 'war'); toast(r.ok ? 'الحرب بدأت' : r.msg, r.ok ? 'gold' : 'bad'); closeModal(); closeSheet(); save(); renderAll(); setTab('war'); return; }
+      if (x === 'event') { resolveEvent(S, +b.dataset.i); closeModal(); save(); renderAll(); setTimeout(showNextEvent, 220); return; }
+      if (x === 'ms') { S.pending.shift(); closeModal(); save(); renderAll(); setTimeout(showNextEvent, 220); return; }
+      if (x === 'end') { closeModal(); return; }
+      if (x === 'restart') { clearSave(); S = null; closeModal(); $('#app').classList.add('hidden'); $('#start').classList.remove('hidden'); renderStart(); return; }
+    };
+  });
+}
+function closeModal() { $('#modal').classList.remove('on'); }
+function showNextEvent() {
+  if (!S) return;
+  if (S.ended) return showEnd();
+  if (!S.pending.length) return;
+  var p = S.pending[0];
+  if (p.id === '__ms') {
+    var parts = String(p.text).split('|');
+    showModal('<h2>🏆 إنجاز</h2><div class="desc"><b>' + esc(parts[0]) + '</b><br>' + esc(parts[1] || '') + '</div>' +
+      '<button class="choice" data-x="ms"><b>تمام</b></button>');
+    return;
+  }
+  var ev = null;
+  for (var i = 0; i < EVENTS.length; i++) if (EVENTS[i].id === p.id) ev = EVENTS[i];
+  if (!ev) { S.pending.shift(); return; }
+  var h = '<h2>' + (ev.ic || '📌') + ' ' + esc(ev.title || 'حدث') + '</h2><div class="desc">' + esc(p.text || '') + '</div>';
+  ev.choices.forEach(function (c, i) {
+    h += '<button class="choice" data-x="event" data-i="' + i + '"><b>' + esc(c.label) + '</b></button>';
+  });
+  showModal(h);
+}
+function showEnd() {
+  var e = S.ended;
+  showModal('<h2>' + (e.win ? '🎉' : '💀') + ' ' + e.title + '</h2><div class="desc">' + esc(e.text) + '</div>' +
+    '<div class="bigstat"><div class="b"><div class="k">التقييم</div><div class="v">' + e.rank + '</div></div>' +
+    '<div class="b"><div class="k">النقاط</div><div class="v">' + e.score + '</div></div>' +
+    '<div class="b"><div class="k">الناتج النهائي</div><div class="v">' + fmtB(S.me.gdp) + '</div></div>' +
+    '<div class="b"><div class="k">الأراضي</div><div class="v">' + territories(S) + '</div></div></div>' +
+    '<button class="choice" data-x="end"><b>اتفرج على النتيجة</b></button>' +
+    '<button class="choice" data-x="restart"><b>لعبة جديدة</b></button>');
+}
+function showHelp() {
+  showModal('<h2>إزاي تلعب</h2><div class="desc" style="line-height:1.9">' +
+    '١. كل شهر بتوزّع الإيرادات على ٥ بنود، وبعدها بتدوس <b>أنهي الشهر</b>.<br>' +
+    '٢. الاقتصاد بيغذي كل حاجة: صرف زيادة على الاقتصاد والبنية = نمو أسرع للناتج، وده بيرفع الإيرادات كلها.<br>' +
+    '٣. الجيش بيحميك ويحافظ على الأمن، بس بياكل من ميزانية الصحة والتعليم.<br>' +
+    '٤. دوس على أي دولة على الخريطة: تجارة، تحالف، عدم اعتداء، مساعدة، عقوبات، أو حرب.<br>' +
+    '٥. إعلان الحرب محتاج <b>نفوذ</b> — والنفوذ بيجي من حجم اقتصادك، التجارة، والتحالفات.<br>' +
+    '٦. اللي تحرره بيتحول لأرض محتلة: بتستفيد من اقتصادها بس لازم تمسك الأمن، وبعد ٦ شهور استقرار تقدر تضمها.<br>' +
+    '٧. في ٤ طرق للفوز: اقتصاد، إمبراطورية، تحالفات، أو أعلى تقييم في آخر ١٢ سنة. أي واحدة تكفي.<br>' +
+    '٨. خلي بالك من الرضا والتضخم: أهم من الجيش. جيش قوي وشعب جعان = ثورة.</div>' +
+    '<button class="choice" data-x="end"><b>فهمت</b></button>');
+}
+/* ---------- find ---------- */
+function showFind() {
+  showModal('<h2>دوّر على دولة</h2><input id="findInput" placeholder="اكتب اسم الدولة" style="width:100%;padding:11px;border-radius:11px;border:1px solid #2a3b58;background:#0d1626;color:#e8eef8;font-size:15px;margin-bottom:8px">' +
+    '<div id="findList" style="max-height:52vh;overflow-y:auto"></div>');
+  var inp = document.getElementById('findInput');
+  function draw() {
+    var q = inp.value.trim();
+    var list = MAP.filter(function (c) { return !q || c.ar.indexOf(q) >= 0; }).slice(0, 40);
+    document.getElementById('findList').innerHTML = list.map(function (c) {
+      return '<button class="item" data-f="' + c.id + '" style="width:100%;margin-bottom:5px"><span class="fl">' + flagOf(c.id) + '</span>' +
+        '<span class="info"><span class="nm">' + c.ar + '</span><span class="sub">' + (S && S.me.occ[c.id] ? 'محتلة' : S && S.w[c.id] ? 'علاقة ' + S.w[c.id].rel.toFixed(0) : '') + '</span></span></button>';
+    }).join('');
+    [].forEach.call(document.querySelectorAll('#findList [data-f]'), function (b) {
+      b.onclick = function () { closeModal(); openCountry(b.dataset.f); };
+    });
+  }
+  inp.oninput = draw; draw();
+  setTimeout(function () { try { inp.focus(); } catch (e) { } }, 100);
+}
+/* ---------- turn ---------- */
+function doTurn() {
+  if (!S || S.ended) { if (S && S.ended) showEnd(); return; }
+  nextMonth(S);
+  save(); renderAll();
+  if (S.ended) return showEnd();
+  if (S.pending.length) return showNextEvent();
+  var e = calcEcon(S);
+  toast('شهر ' + monthLabel(S.month) + ': الناتج ' + fmtPct(e.g * 100, 2) + ' • الرضا ' + S.me.approval.toFixed(0) + '%', 'gold');
+}
+/* ---------- back ---------- */
+window.__onBack = function () {
+  if ($('#modal').classList.contains('on')) { closeModal(); return 'stay'; }
+  if ($('#sheet').classList.contains('on')) { closeSheet(); return 'stay'; }
+  if (tab !== 'map') { setTab('map'); return 'stay'; }
+  return 'exit';
+};
+/* ---------- init ---------- */
+document.addEventListener('DOMContentLoaded', function () {
+  renderStart();
+  $('#btnStart').onclick = startGame;
+  [].forEach.call(document.querySelectorAll('.nb'), function (b) { b.onclick = function () { setTab(b.dataset.tab); }; });
+  $('#btnTurn').onclick = doTurn;
+  $('#shClose').onclick = closeSheet;
+  $('#scrim').onclick = closeSheet;
+  $('#modalBack').onclick = closeModal;
+  $('#zoomIn').onclick = function () { zoomBy(1.4); };
+  $('#zoomOut').onclick = function () { zoomBy(1 / 1.4); };
+  $('#zoomReset').onclick = function () { view = { x: 0, y: 0, k: 1 }; applyView(); };
+  $('#btnFind').onclick = showFind;
+});
+if (document.readyState !== 'loading') {
+  setTimeout(function () { if (!$('#diffList').childNodes.length) { renderStart(); } }, 0);
+}
+
+</script>
+</body>
+</html>
