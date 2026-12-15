@@ -73,16 +73,16 @@ input{font-family:inherit}
 .screen.map{padding:0;overflow:hidden}
 
 /* ---------- map ---------- */
-#mapwrap{position:absolute;inset:0;overflow:hidden;background:#0a1424}
+#mapwrap{position:absolute;inset:0;overflow:hidden;background:#06101d}
 #mapsvg{display:block;width:100%;height:100%;touch-action:none}
-.land{stroke:#0a1424;stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer}
-.land.mine{fill:#d9a441}
-.land.ally{fill:#2f9c74}
-.land.war{fill:#c4453f}
-.land.occ{fill:#c9813a}
-.land.sanction{fill:#7a5aa8}
-.land.neutral{fill:#33496b}
-.land.dead{fill:#243149}
+.land{stroke:#0a1a2c;stroke-width:.85;vector-effect:non-scaling-stroke;cursor:pointer}
+.land.mine{fill:#f0b64b}
+.land.ally{fill:#38b982}
+.land.war{fill:#d95047}
+.land.occ{fill:#dd9440}
+.land.sanction{fill:#8f6cc9}
+.land.neutral{fill:#41608f}
+.land.dead{fill:#2b3c58}
 .land.sel{stroke:#f4d58d;stroke-width:2}
 .mapui{position:absolute;top:8px;inset-inline-start:8px;display:flex;flex-direction:column;gap:6px;z-index:5}
 .mbtn{width:40px;height:40px;border-radius:11px;background:#111b2cdd;border:1px solid #2a3b58;display:flex;
@@ -141,7 +141,7 @@ input[type=range].inf::-webkit-slider-thumb{background:#e8b95c}
 .warn{background:#3a1616;border:1px solid #6b2a2a;color:#f5b0b0;border-radius:10px;padding:8px 10px;font-size:12px;margin-bottom:8px}
 
 /* ---------- sheets & modals ---------- */
-#scrim{position:fixed;inset:0;background:#000a;z-index:40;opacity:0;pointer-events:none;transition:.2s}
+#scrim{position:fixed;inset:0;background:#0000005c;z-index:40;opacity:0;pointer-events:none;transition:.2s}
 #scrim.on{opacity:1;pointer-events:auto}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:45;background:#0f1828;border-top:1px solid #2a3b58;
   border-radius:18px 18px 0 0;max-height:82vh;display:flex;flex-direction:column;
@@ -344,6 +344,7 @@ function fmtB(v) { // billions -> "303.4"
   if (v >= 10) return v.toFixed(1);
   return v.toFixed(2);
 }
+function ltr(s){return '\u200e'+s;}
 function fmtPct(v, d) { var s = '\u200e' + (v >= 0 ? '+' : '') + v.toFixed(d === undefined ? 1 : d) + '%'; return s; }
 function monthLabel(m) { var y = 2026 + Math.floor(m / 12); return MONTHS[m % 12] + ' ' + y; }
 function worldGDP(S) {
@@ -999,7 +1000,7 @@ function nextMonth(S) {
   m.hist.gdp.push(m.gdp); m.hist.app.push(m.approval); m.hist.army.push(m.army); m.hist.inf.push(m.influence);
   ['gdp', 'app', 'army', 'inf'].forEach(function (k) { if (m.hist[k].length > 48) m.hist[k].shift(); });
   var gpc = (S.me.gdp / prevGdp - 1) * 100;
-  pushLog(S, gpc >= 0 ? '📊' : '📉', 'ملخص الشهر: الناتج ' + (gpc >= 0 ? '+' : '') + gpc.toFixed(1) + '% • التضخم ' + S.me.inflation.toFixed(0) +
+  pushLog(S, gpc >= 0 ? '📊' : '📉', 'ملخص الشهر: الناتج ' + ltr((gpc >= 0 ? '+' : '') + gpc.toFixed(1) + '%') + ' • التضخم ' + S.me.inflation.toFixed(0) +
     '% • الرضا ' + S.me.approval.toFixed(0) + ' • الجيش ' + S.me.army.toFixed(0) + ' • النفوذ ' + S.me.influence.toFixed(0), gpc >= 0 ? 'g' : 'r');
   checkEnd(S);
   return S;
@@ -1246,7 +1247,7 @@ function renderBudget() {
     '<div class="b"><div class="k">الاضطراب</div><div class="v num ' + (e.dUnrest > 0 ? 'down' : 'up') + '">' + (m.unrest + e.dUnrest).toFixed(0) + '%</div></div>' +
     '<div class="b"><div class="k">التقنية</div><div class="v num">' + m.tech.toFixed(1) + ' <span class="tiny">+' + e.dTech.toFixed(2) + '</span></div></div>' +
     '<div class="b"><div class="k">النفوذ</div><div class="v num">' + m.influence.toFixed(0) + ' <span class="tiny">+' + e.dInf.toFixed(2) + '</span></div></div>' +
-    '</div><div class="sep"></div><div class="muted">الدين: ' + fmtB(m.debt) + ' • النمو السنوي: ' + (e.g * 1200).toFixed(1) + '%</div>' +
+    '</div><div class="sep"></div><div class="muted">الدين: ' + fmtB(m.debt) + ' • النمو السنوي: <span dir="ltr" style="unicode-bidi:isolate;display:inline-block">' + (e.g * 1200).toFixed(1) + '%</span></div>' +
     (chart(m.hist.gdp) ? '<div class="tiny" style="margin-top:8px">الناتج آخر ' + m.hist.gdp.length + ' شهر</div>' + chart(m.hist.gdp, '#3ecf8e') : '') + '</div>';
   $('#sc-budget').innerHTML = h;
   [].forEach.call(document.querySelectorAll('#sc-budget input[type=range]'), function (inp) {
@@ -1288,7 +1289,7 @@ function renderDip() {
     if (c.sanction > 0) pills += '<span class="pill p">عقوبات</span>';
     h += '<button class="item" data-country="' + id + '"><span class="fl">' + flagOf(id) + '</span>' +
       '<span class="info"><span class="nm">' + CT[id].ar + '</span><span class="sub">' + pills + '</span></span>' +
-      '<span class="end"><span class="rel ' + relCls(c.rel) + '">' + c.rel.toFixed(0) + '</span><br><span class="tiny">' + c.army.toFixed(0) + ' جيش</span></span></button>';
+      '<span class="end"><span class="rel ' + relCls(c.rel) + '" dir="ltr" style="unicode-bidi:isolate;display:inline-block">' + ltr(c.rel.toFixed(0)) + '</span><br><span class="tiny">' + c.army.toFixed(0) + ' جيش</span></span></button>';
   });
   h += '</div></div>';
   $('#sc-dip').innerHTML = h;
@@ -1323,7 +1324,7 @@ function renderWar() {
       var c = S.w[w.target], terr = TERRAIN[c.terr];
       var pct = (w.score + 100) / 2;
       h += '<div class="card"><h3>' + (w.rebel ? 'تمرد في ' : 'حرب مع ') + CT[w.target].ar + '<span class="tag">' + w.months + ' شهر</span></h3>' +
-        '<div class="frontlbl"><span>هم متقدمين</span><span>' + (w.score >= 0 ? '+' : '') + w.score.toFixed(0) + '</span><span>انت متقدم</span></div>' +
+        '<div class="frontlbl"><span>هم متقدمين</span><span class="num">' + ltr((w.score >= 0 ? '+' : '') + w.score.toFixed(0)) + '</span><span>انت متقدم</span></div>' +
         '<div class="front"><i style="width:' + pct + '%"></i></div>' +
         '<div class="statline"><span>جيشك</span><b>' + m.army.toFixed(0) + '</b></div>' +
         '<div class="statline"><span>جيشهم</span><b>' + c.army.toFixed(0) + '</b></div>' +
@@ -1398,8 +1399,17 @@ function renderProg() {
   $('#btnHelp').onclick = showHelp;
 }
 /* ---------- country sheet ---------- */
+function centerOn(id, fracY) {
+  var svg = $('#mapsvg'), r = svg.getBoundingClientRect(), c = CT[id];
+  var sc = Math.min(r.width / 1000, r.height / 500);
+  var offY = (r.height - 500 * sc) / 2, offX = (r.width - 1000 * sc) / 2;
+  view.y = ((fracY === undefined ? 0.3 : fracY) * r.height - offY) / sc - c.cy * view.k;
+  view.x = (r.width / 2 - offX) / sc - c.cx * view.k;
+  applyView();
+}
 function openCountry(id) {
   if (!S) return;
+  try { centerOn(id, 0.28); } catch (e) { }
   var c = S.w[id];
   if (!c && id !== S.me.id) return;
   var vm = countryVM(S, id);
@@ -1412,7 +1422,7 @@ function openCountry(id) {
     '<div class="b"><div class="k">الجيش</div><div class="v num">' + vm.army.toFixed(0) + '</div></div>' +
     '<div class="b"><div class="k">التقنية</div><div class="v num">' + vm.tech.toFixed(0) + '</div></div>' +
     '<div class="b"><div class="k">' + (id === S.me.id ? 'رضا الشعب' : 'العلاقة') + '</div><div class="v ' + (id === S.me.id ? '' : relCls(vm.rel)) + '">' +
-    (id === S.me.id ? S.me.approval.toFixed(0) + '%' : (vm.rel > 0 ? '+' : '') + vm.rel.toFixed(0)) + '</div></div></div>';
+    (id === S.me.id ? S.me.approval.toFixed(0) + '%' : ltr((vm.rel > 0 ? '+' : '') + vm.rel.toFixed(0))) + '</div></div></div>';
   if (id !== S.me.id) {
     h += '<div class="sep"></div><div class="statline"><span>حالتهم معاك</span><b>' + vm.relWord + '</b></div>' +
       '<div class="statline"><span>قوة جيشهم مقابل جيشك</span><b>' + (vm.army / Math.max(1, S.me.army)).toFixed(2) + 'x</b></div>' +
