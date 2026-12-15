@@ -107,6 +107,10 @@ main{flex:1;padding:6px 12px 132px}
 .btn.ghost{background:rgba(255,255,255,.05)}
 .btn.sm{padding:6px 10px;font-size:11.5px;border-radius:10px}
 .btn[disabled]{opacity:.42;filter:grayscale(.3)}
+.btn.off{opacity:.42;filter:grayscale(.45);box-shadow:none}
+.btn.off:active{transform:none}
+.opt.off,.evopt.off{opacity:.45}
+.opt.off:active,.evopt.off:active{transform:none;background:rgba(240,192,64,.07)}
 .btn.full{width:100%}
 
 #endmonth{position:fixed;left:0;right:0;bottom:56px;z-index:30;padding:0 12px}
@@ -488,7 +492,7 @@ main{flex:1;padding:6px 12px 132px}
     var price = s.prices[id];
     if (!price || !(shares > 0)) return 'عدد مش صحيح';
     var cost = price * shares;
-    if (cost > s.cash) return 'الكاش مش كفاية';
+    if (cost > s.cash) return 'محتاج ' + fmt(cost) + ' ج، معاك ' + fmt(s.cash) + ' ج';
     s.cash -= cost;
     s.shares[id] = (s.shares[id] || 0) + shares;
     s.cost[id] = (s.cost[id] || 0) + cost;
@@ -507,19 +511,19 @@ main{flex:1;padding:6px 12px 132px}
   }
   function depositSavings(s, amount) {
     amount = Math.min(amount, s.cash);
-    if (!(amount > 0)) return 'مبلغ مش صحيح';
+    if (!(amount > 0)) return 'معندكش كاش تحطه';
     s.cash -= amount; s.savings += amount; return null;
   }
   function withdrawSavings(s, amount) {
     amount = Math.min(amount, s.savings);
-    if (!(amount > 0)) return 'مبلغ مش صحيح';
+    if (!(amount > 0)) return 'معندكش مدخرات تسحبها';
     s.savings -= amount; s.cash += amount; return null;
   }
   function buyCertificate(s, amount) {
     var d = DIFFS[s.diff];
     if (s.level < 2) return 'الشهادات بتفتح من المستوى 2';
     if (!(amount >= 10000)) return 'الحد الأدنى 10,000 ج';
-    if (amount > s.cash) return 'الكاش مش كفاية';
+    if (amount > s.cash) return 'محتاج ' + fmt(amount) + ' ج، معاك ' + fmt(s.cash) + ' ج';
     s.cash -= amount;
     s.certs.push({ amount: amount, rate: d.saveRate + 0.06 + (hasPerk(s, 'save') ? 0.02 : 0), endMonth: s.month + 12 });
     return null;
@@ -528,8 +532,8 @@ main{flex:1;padding:6px 12px 132px}
     var type = BIZ.filter(function (x) { return x.id === typeId; })[0];
     if (!type) return 'مش موجود';
     if (s.level < type.lvl) return 'المشروع ده بيفتح في المستوى ' + type.lvl;
-    if (s.biz.length >= bizSlots(s)) return 'مفيش مكان لمشروع جديد';
-    if (s.cash < type.cost) return 'الكاش مش كفاية';
+    if (s.biz.length >= bizSlots(s)) return 'مفيش مكان فاضي — لازم مستوى أعلى أو تبيع مشروع';
+    if (s.cash < type.cost) return 'محتاج ' + fmt(type.cost) + ' ج، معاك ' + fmt(s.cash) + ' ج';
     s.cash -= type.cost;
     s.biz.push({ type: typeId, level: 1, months: 0, book: type.cost, manager: false, health: 1, name: type.name });
     s.stats.bizStarted++;
@@ -537,10 +541,9 @@ main{flex:1;padding:6px 12px 132px}
   }
   function upgradeBusiness(s, idx) {
     var b = s.biz[idx]; if (!b) return 'مفيش مشروع';
-    if (s.level < 4) return 'التطوير بيفتح من المستوى 4';
     var type = BIZ.filter(function (x) { return x.id === b.type; })[0];
     var cost = type.cost * 0.45 * b.level;
-    if (s.cash < cost) return 'الكاش مش كفاية';
+    if (s.cash < cost) return 'التطوير محتاج ' + fmt(cost) + ' ج، معاك ' + fmt(s.cash) + ' ج';
     s.cash -= cost; b.level += 1; b.book += cost; b.health = 1;
     return null;
   }
@@ -552,10 +555,9 @@ main{flex:1;padding:6px 12px 132px}
   }
   function hireManager(s, idx) {
     var b = s.biz[idx]; if (!b) return 'مفيش مشروع';
-    if (s.level < 4) return 'المدير بيفتح من المستوى 4';
-    if (b.manager) return 'عنده مدير خلاص';
+    if (b.manager) return 'المشروع ده عنده مدير خلاص';
     var cost = BIZ.filter(function (x) { return x.id === b.type; })[0].profit * 2;
-    if (s.cash < cost) return 'الكاش مش كفاية';
+    if (s.cash < cost) return 'المدير محتاج ' + fmt(cost) + ' ج، معاك ' + fmt(s.cash) + ' ج';
     s.cash -= cost; b.manager = true;
     return null;
   }
@@ -564,7 +566,7 @@ main{flex:1;padding:6px 12px 132px}
     if (!type) return 'مش موجود';
     if (s.level < 5) return 'العقارات بتفتح من المستوى 5';
     var down = type.price * 0.25;
-    if (s.cash < down) return 'محتاج ' + fmt(down) + ' ج مقدم على الأقل';
+    if (s.cash < down) return 'المقدم ' + fmt(down) + ' ج، معاك ' + fmt(s.cash) + ' ج';
     s.cash -= down;
     s.props.push({ type: typeId, price: type.price, rent: type.rent, mortgage: type.price - down, rented: true, months: 0 });
     return null;
@@ -578,7 +580,7 @@ main{flex:1;padding:6px 12px 132px}
   function investStartup(s, amount) {
     if (s.level < 5) return 'الاستثمار في الشركات بيفتح من المستوى 5';
     if (!(amount >= 20000)) return 'الحد الأدنى 20,000 ج';
-    if (amount > s.cash) return 'الكاش مش كفاية';
+    if (amount > s.cash) return 'محتاج ' + fmt(amount) + ' ج، معاك ' + fmt(s.cash) + ' ج';
     s.cash -= amount;
     s.startups.push({ amount: amount, endMonth: s.month + ri(s, 12, 30), roll: rnd(s) });
     return null;
@@ -595,7 +597,7 @@ main{flex:1;padding:6px 12px 132px}
   }
   function repayLoan(s, amount) {
     amount = Math.min(amount, s.loan.principal, s.cash);
-    if (!(amount > 0)) return 'مبلغ مش صحيح';
+    if (!(amount > 0)) return s.loan.principal <= 0 ? 'معندكش دين تسدده' : 'معاك ' + fmt(s.cash) + ' ج، مفيش حاجة تسددها';
     s.cash -= amount; s.loan.principal -= amount;
     return null;
   }
@@ -978,7 +980,7 @@ main{flex:1;padding:6px 12px 132px}
     var q = quickList(s)[idx];
     if (!q) return 'مفيش';
     if (s.quickUsed) return 'خدت فرصة الشهر ده خلاص';
-    if (q.cost && q.cost > s.cash) return 'الكاش مش كفاية';
+    if (q.cost && q.cost > s.cash) return 'محتاج ' + fmt(q.cost) + ' ج، معاك ' + fmt(s.cash) + ' ج';
     if (q.cost) s.cash -= q.cost;
     var msg = q.run(s) || q.result || 'تم';
     s.quickUsed = true;
@@ -1327,6 +1329,16 @@ main{flex:1;padding:6px 12px 132px}
   function fs(n) { return '<span class="n">' + E.fmtShort(n) + '</span>'; }
   function pn(x, d) { return '<span class="n">' + E.pct(x, d) + '</span>'; }
   function raw(n) { return E.fmt(n); }
+  // زر مش متاح: بيبان مقفول، ولما تتضغط بيقول ناقص إيه بالظبط
+  function offBtn(cls, label, reason) {
+    return '<button class="' + cls + ' off" data-block="' + esc(reason) + '">' + label + '</button>';
+  }
+  function actBtn(cls, attr, label, block) {
+    if (block) return offBtn(cls, label, block);
+    return '<button class="' + cls + '" ' + attr + '>' + label + '</button>';
+  }
+  function needMoney(cost) { return 'محتاج ' + E.fmt(cost) + ' ج، معاك ' + E.fmt(S.cash) + ' ج'; }
+  function needLevel(lv) { return 'بيفتح في المستوى ' + lv + ' (ثروتك لسه أقل)'; }
   function ltr(x) { return '<span dir="ltr" style="unicode-bidi:isolate">' + x + '</span>'; }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -1433,9 +1445,10 @@ main{flex:1;padding:6px 12px 132px}
       html += '<div class="card quick' + (S.quickUsed ? ' done' : '') + '"><div class="card-title"><h3>فرصة الشهر</h3><span class="hint">' + (S.quickUsed ? 'خدت فرصتك' : 'اختار واحدة') + '</span></div>' +
         ql.map(function (q, i) {
           var canPay = !q.cost || q.cost <= S.cash;
-          return '<button class="opt" data-quick="' + i + '" ' + (S.quickUsed || !canPay ? 'disabled' : '') + '>' +
-            '<span class="ico">' + q.icon + '</span><span class="t">' + esc(q.title) +
-            '<span class="d">' + esc(q.desc) + (q.cost ? ' · ' + f(q.cost) + ' ج' : '') + '</span></span></button>';
+          var lbl = '<span class="ico">' + q.icon + '</span><span class="t">' + esc(q.title) +
+            '<span class="d">' + esc(q.desc) + (q.cost ? ' · ' + f(q.cost) + ' ج' : '') + '</span></span>';
+          return actBtn('opt', 'data-quick="' + i + '"', lbl,
+            S.quickUsed ? 'خدت فرصة الشهر ده خلاص' : (!canPay ? needMoney(q.cost) : null));
         }).join('') + '</div>';
     }
 
@@ -1502,8 +1515,12 @@ main{flex:1;padding:6px 12px 132px}
           '<div class="mid"><div class="name">' + type.name + ' <span class="tag">مستوى <span class="n">' + b.level + '</span></span></div>' +
           '<div class="sub">' + f(bizProfitOf(b)) + ' ج/شهر' + (b.manager ? ' · 👔 مدير' : '') + (b.boost > 0 ? ' · 📣 إعلان' : '') + '</div></div></div>' +
           '<div class="grid3" style="margin-top:8px">' +
-          '<button class="btn sm ghost" data-bizup="' + i + '" ' + (S.level < 4 || S.cash < upCost ? 'disabled' : '') + '>تطوير ' + fs(upCost) + '</button>' +
-          (b.manager ? '<button class="btn sm ghost" disabled>فيه مدير</button>' : '<button class="btn sm ghost" data-bizmgr="' + i + '" ' + (S.level < 4 || S.cash < mgrCost ? 'disabled' : '') + '>مدير ' + fs(mgrCost) + '</button>') +
+          actBtn('btn sm ghost', 'data-bizup="' + i + '"', 'تطوير ' + fs(upCost),
+            S.cash < upCost ? needMoney(upCost) : null) +
+          (b.manager
+            ? offBtn('btn sm ghost', 'فيه مدير', 'المشروع ده عنده مدير خلاص')
+            : actBtn('btn sm ghost', 'data-bizmgr="' + i + '"', 'مدير ' + fs(mgrCost),
+              S.cash < mgrCost ? needMoney(mgrCost) : null)) +
           '<button class="btn sm red" data-bizsell="' + i + '">بيع</button>' +
           '</div></div>';
       });
@@ -1522,7 +1539,8 @@ main{flex:1;padding:6px 12px 132px}
         '<div class="tiny muted">' + type.desc + '</div></div>' +
         '<div class="end">' + (locked
           ? '<span class="lockmsg">🔒 مستوى ' + type.lvl + '</span>'
-          : '<button class="btn sm gold" data-biznew="' + type.id + '" ' + (!afford || slotsFull ? 'disabled' : '') + '>افتح</button>') +
+          : actBtn('btn sm gold', 'data-biznew="' + type.id + '"', 'افتح',
+            slotsFull ? 'مفيش مكان فاضي — لازم مستوى أعلى أو تبيع مشروع' : (!afford ? needMoney(type.cost) : null))) +
         '</div></div>';
     });
     html += '</div>';
@@ -1548,9 +1566,9 @@ main{flex:1;padding:6px 12px 132px}
     html += '<div class="card"><div class="card-title"><h3>🏦 المدخرات</h3><span class="hint">فايدة ' + pn(E.DIFFS[S.diff].saveRate) + ' في السنة</span></div>' +
       '<div class="li"><span class="k">الرصيد</span><span class="v">' + f(S.savings) + ' ج</span></div>' +
       '<div class="grid3" style="margin-top:8px">' +
-      '<button class="btn sm ghost" data-sav="dep:10000">حط 10 آلاف</button>' +
-      '<button class="btn sm ghost" data-sav="dep:all">حط الكل</button>' +
-      '<button class="btn sm ghost" data-sav="wd:all">اسحب الكل</button>' +
+      actBtn('btn sm ghost', 'data-sav="dep:10000"', 'حط 10 آلاف', S.cash < 10000 ? needMoney(10000) : null) +
+      actBtn('btn sm ghost', 'data-sav="dep:all"', 'حط الكل', S.cash <= 0 ? 'معندكش كاش تحطه' : null) +
+      actBtn('btn sm ghost', 'data-sav="wd:all"', 'اسحب الكل', S.savings <= 0 ? 'معندكش مدخرات تسحبها' : null) +
       '</div></div>';
 
     html += '<div class="card"><div class="card-title"><h3>📜 شهادة ادخار</h3><span class="hint">' + (S.level < 2 ? '🔒 مستوى 2' : 'فايدة ' + pn(E.DIFFS[S.diff].saveRate + 0.06) + ' · تتقفل سنة') + '</span></div>' +
@@ -1558,9 +1576,9 @@ main{flex:1;padding:6px 12px 132px}
         return '<div class="li"><span class="k">شهادة ' + f(c.amount) + ' ج</span><span class="v">تستحق بعد ' + Math.max(0, c.endMonth - S.month) + ' شهر</span></div>';
       }).join('') : '<div class="small muted">مفيش شهادات. الشهادة بتقفل فلوسك سنة كاملة بفايدة أعلى.</div>') +
       '<div class="grid3" style="margin-top:8px">' +
-      '<button class="btn sm gold" data-cert="10000" ' + (S.level < 2 || S.cash < 10000 ? 'disabled' : '') + '>10 آلاف</button>' +
-      '<button class="btn sm gold" data-cert="50000" ' + (S.level < 2 || S.cash < 50000 ? 'disabled' : '') + '>50 ألف</button>' +
-      '<button class="btn sm gold" data-cert="max" ' + (S.level < 2 || S.cash < 10000 ? 'disabled' : '') + '>أقصى مبلغ</button>' +
+      actBtn('btn sm gold', 'data-cert="10000"', '10 آلاف', S.level < 2 ? needLevel(2) : (S.cash < 10000 ? needMoney(10000) : null)) +
+      actBtn('btn sm gold', 'data-cert="50000"', '50 ألف', S.level < 2 ? needLevel(2) : (S.cash < 50000 ? needMoney(50000) : null)) +
+      actBtn('btn sm gold', 'data-cert="max"', 'أقصى مبلغ', S.level < 2 ? needLevel(2) : (S.cash < 10000 ? needMoney(10000) : null)) +
       '</div></div>';
 
     html += '<div class="card"><div class="card-title"><h3>💳 القروض</h3><span class="hint">فايدة ' + pn(S.loan.rate) + ' في السنة</span></div>' +
@@ -1568,9 +1586,12 @@ main{flex:1;padding:6px 12px 132px}
       '<div class="li"><span class="k">القسط الشهري</span><span class="v">' + f(S.loan.principal * (S.loan.rate / 12 + 0.02)) + ' ج</span></div>' +
       '<div class="small muted" style="margin-top:6px">أقصى مبلغ تقدر تقترضه: ' + f(E.loanMax(S)) + ' ج</div>' +
       '<div class="grid3" style="margin-top:8px">' +
-      '<button class="btn sm ghost" data-loan="25000" ' + (S.level < 2 || E.loanMax(S) < 25000 ? 'disabled' : '') + '>اقترض 25 ألف</button>' +
-      '<button class="btn sm ghost" data-loan="max" ' + (S.level < 2 || E.loanMax(S) < 5000 ? 'disabled' : '') + '>أقصى مبلغ</button>' +
-      '<button class="btn sm green" data-repay="all" ' + (S.loan.principal <= 0 ? 'disabled' : '') + '>سدّد</button>' +
+      actBtn('btn sm ghost', 'data-loan="25000"', 'اقترض 25 ألف',
+        S.level < 2 ? needLevel(2) : (E.loanMax(S) < 25000 ? 'أقصى مبلغ تقدر تقترضه ' + f(E.loanMax(S)) + ' ج' : null)) +
+      actBtn('btn sm ghost', 'data-loan="max"', 'أقصى مبلغ',
+        S.level < 2 ? needLevel(2) : (E.loanMax(S) < 5000 ? 'مفيش حد يقرضك دلوقتي — ثروتك ومرتبك لسه قليلين' : null)) +
+      actBtn('btn sm green', 'data-repay="all"', 'سدّد',
+        S.loan.principal <= 0 ? 'معندكش دين تسدده' : (S.cash <= 0 ? 'معاك 0 ج، مفيش حاجة تسددها' : null)) +
       '</div></div>';
 
     html += '<div class="card"><div class="card-title"><h3>🏘️ العقارات</h3><span class="hint">' + (S.level < 5 ? '🔒 مستوى 5' : 'مقدم 25%') + '</span></div>';
@@ -1586,7 +1607,7 @@ main{flex:1;padding:6px 12px 132px}
       var down = type.price * 0.25;
       html += '<div class="row ' + (S.level < 5 ? 'locked' : '') + '"><span class="ico">' + type.icon + '</span>' +
         '<div class="mid"><div class="name">' + type.name + '</div><div class="sub">' + f(type.price) + ' ج · مقدم ' + f(down) + ' · إيجار ' + f(type.rent) + '/شهر</div></div>' +
-        '<div class="end">' + (S.level < 5 ? '<span class="lockmsg">🔒</span>' : '<button class="btn sm gold" data-propbuy="' + type.id + '" ' + (S.cash < down ? 'disabled' : '') + '>اشتري</button>') + '</div></div>';
+        '<div class="end">' + (S.level < 5 ? '<span class="lockmsg">🔒</span>' : actBtn('btn sm gold', 'data-propbuy="' + type.id + '"', 'اشتري', S.cash < down ? needMoney(down) : null)) + '</div></div>';
     });
     html += '</div>';
 
@@ -1596,9 +1617,9 @@ main{flex:1;padding:6px 12px 132px}
         return '<div class="li"><span class="k">استثمار ' + f(x.amount) + ' ج</span><span class="v">بعد ' + Math.max(0, x.endMonth - S.month) + ' شهر</span></div>';
       }).join('') : '') +
       '<div class="grid3" style="margin-top:8px">' +
-      '<button class="btn sm ghost" data-startup="20000" ' + (S.level < 5 || S.cash < 20000 ? 'disabled' : '') + '>20 ألف</button>' +
-      '<button class="btn sm ghost" data-startup="50000" ' + (S.level < 5 || S.cash < 50000 ? 'disabled' : '') + '>50 ألف</button>' +
-      '<button class="btn sm ghost" data-startup="100000" ' + (S.level < 5 || S.cash < 100000 ? 'disabled' : '') + '>100 ألف</button>' +
+      actBtn('btn sm ghost', 'data-startup="20000"', '20 ألف', S.level < 5 ? needLevel(5) : (S.cash < 20000 ? needMoney(20000) : null)) +
+      actBtn('btn sm ghost', 'data-startup="50000"', '50 ألف', S.level < 5 ? needLevel(5) : (S.cash < 50000 ? needMoney(50000) : null)) +
+      actBtn('btn sm ghost', 'data-startup="100000"', '100 ألف', S.level < 5 ? needLevel(5) : (S.cash < 100000 ? needMoney(100000) : null)) +
       '</div></div>';
     return html;
   }
@@ -1709,8 +1730,8 @@ main{flex:1;padding:6px 12px 132px}
     ev.options.forEach(function (o, i) {
       var dis = o.cost && o.cost > S.cash;
       if (!dis) anyOk = true;
-      html += '<button class="evopt" data-ev="' + i + '" ' + (dis ? 'disabled' : '') + '>' + esc(o.label) +
-        (o.cost ? '<span class="cost">' + (dis ? 'الكاش مش كفاية' : 'تكلفة: ' + f(o.cost) + ' ج') + '</span>' : '') + '</button>';
+      var body = esc(o.label) + (o.cost ? '<span class="cost">' + (dis ? 'الكاش مش كفاية' : 'تكلفة: ' + f(o.cost) + ' ج') + '</span>' : '');
+      html += dis ? offBtn('evopt', body, needMoney(o.cost)) : '<button class="evopt" data-ev="' + i + '">' + body + '</button>';
     });
     if (!anyOk) html += '<button class="evopt" data-ev="0">كمّل</button>';
     openSheet(html);
@@ -1859,6 +1880,8 @@ main{flex:1;padding:6px 12px 132px}
   // ---------- الأحداث ----------
   function bind() {
     document.addEventListener('click', function (e) {
+      var blocked = e.target.closest ? e.target.closest('[data-block]') : null;
+      if (blocked) { toast(blocked.getAttribute('data-block')); return; }
       var t = e.target.closest ? e.target.closest('[data-diff],[data-chal],[data-work],[data-quick],[data-stock],[data-biznew],[data-bizup],[data-bizmgr],[data-bizsell],[data-sav],[data-cert],[data-loan],[data-repay],[data-propbuy],[data-propsell],[data-startup],[data-perk],[data-ev]') : null;
       if (!t) return;
       var g = function (k) { return t.getAttribute(k); };
@@ -1942,9 +1965,9 @@ main{flex:1;padding:6px 12px 132px}
       '<div class="hr"></div>' +
       '<div class="small muted">كاش عندك: ' + f(S.cash) + ' ج</div>' +
       '<div class="grid3" style="margin-top:8px">' +
-      '<button class="btn sm green" data-buy="1">اشتري 1</button>' +
-      '<button class="btn sm green" data-buy="10">اشتري 10</button>' +
-      '<button class="btn sm green" data-buy="max">أقصى</button>' +
+      actBtn('btn sm green', 'data-buy="1"', 'اشتري 1', S.cash < price ? needMoney(price) : null) +
+      actBtn('btn sm green', 'data-buy="10"', 'اشتري 10', S.cash < price * 10 ? needMoney(price * 10) : null) +
+      actBtn('btn sm green', 'data-buy="max"', 'أقصى', S.cash < price ? needMoney(price) : null) +
       '</div>' +
       (qty ? '<div class="grid3" style="margin-top:6px">' +
         '<button class="btn sm red" data-sell="1">بيع 1</button>' +
